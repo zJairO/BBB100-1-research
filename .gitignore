@@ -1,0 +1,28 @@
+# Local, potentially sensitive device artifacts
+/private/
+/local/
+/firmware/
+/dumps/
+/artifacts/private/
+*.img
+*.mbn
+*.elf
+*.bin
+*.raw
+*.dump
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Build and editor output
+/target/
+/build/
+/dist/
+*.log
+.DS_Store
+.idea/
+.vscode/

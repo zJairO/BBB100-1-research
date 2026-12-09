@@ -1,0 +1,40 @@
+# Agent instructions
+
+This repository is **BBB100-1 security research only**. Do not implement a Rust Shell, launcher, alternate OS, or unrelated apps here.
+
+## Working conventions
+
+- Work in English in source files, documentation, commits, and reports.
+- Prefer the smallest verifiable task. Remove unnecessary code, files, and abstractions.
+- Use existing inspection and analysis tools before writing utilities. Prefer Rust for new tools where practical.
+- Commit and push validated, non-sensitive changes directly to `main`. No `dev` branch.
+- Record significant outcomes, sources, exact versions, and unresolved questions without duplicating material.
+- Distinguish vendor bulletins, third-party claims, own observations, and hypotheses. Do not invent CVEs, proof, device properties, or exploit compatibility.
+- Avoid claiming to have inspected the developer's local ThinkTosh files or attached a device unless access was actually available.
+
+## Authorized routine actions
+
+Public documentation research; repository maintenance; local static analysis; safe tool development; compilation/tests in an isolated environment; verified public commits and direct pushes.
+
+Read-only ADB interrogation is authorized **only when the current task needs the phone**. Review output for identifiers before storage.
+
+## Require explicit approval
+
+- Running any exploit or active fuzzing on the physical phone.
+- Firmware flashing, EDL, partition or bootloader changes.
+- Destructive, persistence-oriented, or device-instability-prone operations.
+- Publicly releasing sensitive dumps, private identifiers, credentials, unreviewed exploit code, or unpublished actionable vulnerability details.
+
+Do not copy third-party exploit source into this public repository by default. Use links and high-level assessments instead. Keep sensitive material outside Git or in ignored local paths.
+
+Direct-`main` authorization never overrides these restrictions.
+
+## Maintain
+
+- `GOAL.md` — current objective, verified progress, blockers, and next action.
+- `docs/device.md` — device-reported profile only once actually collected.
+- `docs/findings.md` — evidence and compatibility assessment with source URLs.
+- `docs/decisions.md` — brief important decisions.
+- `README.md` — concise project overview and links.
+
+At the end of each finite work session, report actual files changed, checks performed, commit SHA/push status, outstanding blockers, and next smallest action. Do not claim background execution.
