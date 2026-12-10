@@ -26,3 +26,5 @@
 .DS_Store
 .idea/
 .vscode/
+
+/android_kernel_common/
