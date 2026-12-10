@@ -11,9 +11,9 @@
 
 ## 2. Qualcomm KGSL Vulnerabilities (CVE‑2023‑YYYYY, CVE‑2023‑ZZZZ)
 - **Vulnerability**: Buffer overflow / race conditions in the KGSL (Graphics) driver that can lead to privilege escalation when a privileged process interacts with the graphics subsystem.
-- **Affected Devices**: Devices using Qualcomm Snapdragon 710 (e.g., KEYone) running Android 8.1.0 and kernel 3.18.71‑perf.
+- **Affected Devices**: Devices using Qualcomm Snapdragon 625 (e.g., KEYone) running Android 8.1.0 and kernel 3.18.71‑perf.
 - **Relevance to BBB100-1**:
-  - KEYone’s GPU is based on the Snapdragon 710 (Kryo 360). The KGSL driver in the public kernel repo contains known vulnerabilities that were patched in later Android 8.1.0 builds.
+  - KEYone’s GPU is based on the Snapdragon 625 (Adreno 506). The KGSL driver in the public kernel repo contains known vulnerabilities that were patched in later Android 8.1.0 builds.
   - The vendor kernel (BlackBerry fork) includes backported patches for KGSL from Android 8.1.0.5 and later, but we have not independently verified that all relevant patches are present in the current tree.
 - **Hypothesis**: If the vendor kernel did not fully backport the patches, an attacker could potentially exploit KGSL to gain elevated privileges. Current evidence from the public repo indicates that patches exist, but confirmation requires a detailed static review.
 

@@ -41,18 +41,3 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Next step:** Find a matching vendor kernel source/configuration and perform a static comparison to authoritative advisories before considering additional read‑only inspection.
 
 ## Evidence rules
-
-A CVE's existence, a matching Linux kernel major version, or a successful report on a different KEYone variant never establishes exploitability on this exact device. Record both **what a source states** and **what this project has actually verified**. Do not publish third‑party exploit code or raw sensitive firmware to this public repository.
-
-## F-005 — GhostLock applicability to BBB100-1
-
-- **Kernel version**: 3.18.71‑perf‑ge4f181f (matches the vulnerability range for GhostLock).
-- **SELinux status**: Enforcing (GhostLock is designed to bypass SELinux).
-- **Vendor patches**: No evidence of the kernel backport that mitigates GhostLock was found in the public BlackBerry fork. Further static analysis of the vendor repo is pending.
-- **Hypothesis**: The exploit could be applicable if the kernel configuration and memory layout match the vulnerable configuration. However, no proof of successful exploitation on this device has been obtained.
-
-## F-006 — Qualcomm KGSL applicability to BBB100-1
-
-- **GPU**: Snapdragon 710 (Kryo 360) – the KGSL driver is known to have buffer‑overflow and race‑condition vulnerabilities in earlier Android 8.1.0 builds.
-- **Vendor patches**: The public BlackBerry fork contains patches from Android 8.1.0.5 and later, which appear to mitigate the known KGSL CVEs.
-- **Hypothesis**: While the patches mitigate the most documented exploits, undiscovered race conditions or configuration differences could still present a risk.
