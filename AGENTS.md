@@ -38,3 +38,13 @@ Direct-`main` authorization never overrides these restrictions.
 - `README.md` — concise project overview and links.
 
 At the end of each finite work session, report actual files changed, checks performed, commit SHA/push status, outstanding blockers, and next smallest action. Do not claim background execution.
+## Git SSH Configuration
+
+This repository is configured to use SSH exclusively for all GitHub operations. The following rules are enforced:
+1. The remote `origin` is set to `git@github.com:zJairO/BBB100-1-research.git`.
+2. The Git configuration contains `url.git@github.com:.insteadof=https://github.com/` to rewrite any HTTPS URL to SSH.
+3. No Git operations may use HTTPS; if an HTTPS URL is detected, it is automatically rewritten to SSH.
+4. GitHub tokens or passwords are never requested or used.
+5. All commits are made directly to `main` without force-push.
+6. After each meaningful commit, the changes are pushed to `origin`.
+7. The remote SHA is verified against the local SHA before confirming a successful publication.
