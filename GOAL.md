@@ -46,3 +46,7 @@ Development and documentation can proceed autonomously. Physical-device exploita
 ## Next action
 - Perform a detailed static analysis of the vendor kernel’s KGSL driver to confirm whether all backported patches are present and fully applied.
 
+
+## Next action
+- Perform a detailed static analysis of the vendor kernel’s KGSL driver to confirm that all backported patches are present and fully applied.
+
