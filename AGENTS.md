@@ -18,6 +18,16 @@ Public documentation research; repository maintenance; local static analysis; sa
 
 Read-only ADB interrogation is authorized **only when the current task needs the phone**. Review output for identifiers before storage.
 
+## Execution Reliability
+
+- **Verify tool outputs**: After each tool call, check the exit code and, if applicable, confirm that the output matches expected patterns or non-empty results. Do not proceed if verification fails.
+- **Minimal retries**: Retry a failing command no more than twice before documenting the issue and pausing the current goal.
+- **Keep logs concise**: Record only essential information needed for verification or debugging; avoid storing large payloads or sensitive identifiers.
+- **Error handling**: On error, log the command, exit status, and a short description. Do not attempt arbitrary workarounds; instead, pause and seek clarification or additional permissions.
+- **No hidden state**: Ensure that any temporary files or environment changes are cleaned up or documented to prevent side‑effects between steps.
+
+These practices help maintain reproducibility, traceability, and safety throughout the development lifecycle.
+
 ## Require explicit approval
 
 - Running any exploit or active fuzzing on the physical phone.
