@@ -28,3 +28,5 @@
 .vscode/
 
 /android_kernel_common/
+blackberry-kernel.tar.gz
+blackberry-kernel/

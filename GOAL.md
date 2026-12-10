@@ -42,3 +42,7 @@ Do not conflate lack of proof with proof of impossibility. Never declare root ac
 ## Boundaries
 
 Development and documentation can proceed autonomously. Physical-device exploitation, aggressive fuzzing, partition changes, EDL/flashing, or bootloader changes require explicit approval. Public pushes must not disclose sensitive artifacts or unpublished actionable vulnerabilities.
+
+## Next action
+- Perform a detailed static analysis of the vendor kernel’s KGSL driver to confirm whether all backported patches are present and fully applied.
+
