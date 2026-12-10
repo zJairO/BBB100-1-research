@@ -20,14 +20,19 @@ Details and sources: [findings](docs/findings.md).
 
 ## Blockers and unknowns
 
-- Readable source or authorized firmware artifacts matching kernel **3.18.71-perf-ge4f181f** / build **ABG366** for patch-level comparison.
+- **Vendor kernel source missing**: No public repository or archive for kernel **3.18.71‑perf‑ge4f181f** / build **ABG366** is currently available in the repository. The `blackberry-kernel.tar.gz` placeholder is empty.
 - Verified Boot state is unknown because the queried property returned an empty value; do not interpret it as disabled.
 - Whether disclosed vulnerability fixes or affected code paths exist in this exact vendor kernel and driver.
 - No authorized test or independently replicated temporary root result on the target.
 
 ## Next concrete action
 
-Perform **static, non-destructive comparison** of public kernel sources and advisories with **ABG366 / 3.18.71-perf-ge4f181f**, beginning with the applicability of the GhostLock and Qualcomm Display findings. Seek the actual vendor source/configuration before making a vulnerable/not-vulnerable determination. Use further read-only ADB only if a concrete gap requires it. No exploit execution is authorized in this step.
+**Locate a vendor-provided kernel source tree for the exact build**:
+
+* Target: Android 8.1.0, build **ABG366**, kernel **3.18.71‑perf‑ge4f181f** (built 2018‑08‑30).
+* Search publicly available repositories or vendor download portals for a tarball or git archive matching the kernel version and build ID.
+* Once obtained, perform a static comparison of the `drivers/gpu/qualcomm` KGSL driver and other relevant modules against the security advisories listed in `docs/findings.md`.
+* No device interaction or code execution is required for this step.
 
 ## Completion criteria
 
