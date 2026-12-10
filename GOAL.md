@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** ACTIVE — initial public-source review completed (2026-12-09). **No root access has been demonstrated on the target BBB100-1.**
+**Status:** ACTIVE — owner-supplied read-only ADB profile reviewed (2026-12-09). **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -11,6 +11,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 ## Verified progress
 
 - Created the public project repository documentation.
+- Owner-supplied ADB transcript confirms **BBB100-1**, **ABG366**, Android **8.1.0 / API 27**, kernel **3.18.71-perf-ge4f181f** (built **2018-08-30**), and Android security patch **2018-09-01**. The reported ADB session had SELinux **Enforcing** and `uid=2000(shell)`; the reported flash lock property was **1**. The verified-boot-state property was empty (status unknown). This project has **not independently run ADB**.
 - Located two separate third-party reports **claiming** temporary root on **BBB100-2**, using distinct vulnerability families. No independent replication was performed by this project.
 - Confirmed public vendor/Android bulletins for selected vulnerability identifiers.
 - Identified a separate public **BBB100-3 / Android 7.1.1** research project reporting a GPU driver issue, not a root result for our target.
@@ -19,14 +20,14 @@ Details and sources: [findings](docs/findings.md).
 
 ## Blockers and unknowns
 
-- Exact BBB100-1 Android build identifier and fingerprint.
-- Running kernel build, Android security patch level, SELinux mode, and verified-boot state.
-- Availability of a matching publicly auditable kernel source or signed stock firmware for static comparison.
-- Whether any disclosed vulnerability is present, reachable, and relevant on this exact firmware.
+- Readable source or authorized firmware artifacts matching kernel **3.18.71-perf-ge4f181f** / build **ABG366** for patch-level comparison.
+- Verified Boot state is unknown because the queried property returned an empty value; do not interpret it as disabled.
+- Whether disclosed vulnerability fixes or affected code paths exist in this exact vendor kernel and driver.
+- No authorized test or independently replicated temporary root result on the target.
 
 ## Next concrete action
 
-When the physical device is available and the information is needed, perform only the **read-only ADB profile commands** documented in [device.md](docs/device.md). Sanitize the output before publishing. Then compare the results with the documented research profiles. No exploit execution is part of this step.
+Perform **static, non-destructive comparison** of public kernel sources and advisories with **ABG366 / 3.18.71-perf-ge4f181f**, beginning with the applicability of the GhostLock and Qualcomm Display findings. Seek the actual vendor source/configuration before making a vulnerable/not-vulnerable determination. Use further read-only ADB only if a concrete gap requires it. No exploit execution is authorized in this step.
 
 ## Completion criteria
 

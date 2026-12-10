@@ -1,28 +1,36 @@
 # Device profile — BlackBerry KEYone BBB100-1
 
-**Collection status: NOT YET VERIFIED FROM THE PHYSICAL DEVICE (2026-12-09).**
+**Evidence:** Owner-provided terminal transcript of read-only ADB output, recorded on **2026-12-09**. Information was supplied in conversation; the repository agent did **not** independently access the phone. The locally saved raw report remains on the owner's machine under the Git-ignored `private/` directory and is not uploaded here.
 
-## Owner-reported
+## ADB-reported profile (sanitized)
 
-| Field | Current value | Evidence |
-| --- | --- | --- |
-| Device | BlackBerry KEYone | Owner report |
-| Model variant | BBB100-1 | Owner report |
-| Android release | 8.1.0 | Owner report |
+| Field | Reported value |
+| --- | --- |
+| Model | `BBB100-1` |
+| Device codename | `bbb100` |
+| CPU ABI | `arm64-v8a` |
+| Android build | `ABG366` |
+| Build fingerprint | `blackberry/bbb100global/bbb100:8.1.0/OPM1.171019.026/ABG366:user/release-keys` |
+| Android release / API level | `8.1.0` / `27` |
+| Security patch level | `2018-09-01` |
+| Kernel release | `3.18.71-perf-ge4f181f` |
+| Kernel build time | `2018-08-30 01:21:17 EDT` |
+| Kernel architecture | `aarch64` |
+| SELinux | `Enforcing` |
+| ADB shell identity | `uid=2000(shell)`, SELinux context `u:r:shell:s0` |
+| `ro.boot.flash.locked` | `1` (reports locked) |
+| `ro.boot.verifiedbootstate` | empty / **unknown**, not evidence of disabled verification |
 
-The owner-reported properties are starting information, **not** an independently acquired ADB or firmware fingerprint.
+**Privacy:** No USB device serial, IMEI, user account information, or raw unreviewed logs are included. The build fingerprint identifies a firmware build and is not a handset serial. Shell group memberships and vendor build-host names are omitted as unnecessary for this summary.
 
-## Unknown — do not infer
+## Still unknown
 
-- Android build ID and complete fingerprint
-- Android security patch date
-- Kernel version, build timestamp, architecture and relevant config
-- Device-reported model identifier
-- SELinux enforcing/permissive state
-- Verified boot and flash lock state
-- Relevant driver/patch applicability
+- Exact matching public vendor kernel source tree, patch delta, and configuration.
+- Whether relevant Qualcomm KGSL and kernel locking code is vulnerable or vendor-patched in this build.
+- Verified Boot state beyond the reported flash-lock property.
+- Reproducible, authorized proof of any temporary root escalation.
 
-Do **not** copy Android build values from published BBB100-2 or BBB100-3 reports into this table.
+**Important:** Android release and kernel version alone do not establish vulnerability. Published BBB100-2 / BBB100-3 results use different builds and must not be treated as verified on ABG366.
 
 ## Read-only inspection when needed
 

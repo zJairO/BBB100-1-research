@@ -1,6 +1,6 @@
 # Security research findings
 
-**Snapshot date:** 2026-12-09. These findings are from **public source review only**. The project's BBB100-1 has not been connected, analyzed, exploited, or verified.
+**Snapshot date:** 2026-12-09. Public-source findings plus **owner-provided read-only ADB profile** for the actual BBB100-1. The repository agent has not independently connected to or exploited the phone. The root outcome is **unverified**.
 
 ## F-001 — BBB100-2 temporary root report (GhostLock)
 
@@ -8,7 +8,7 @@
 - **Category:** Third-party researcher claim, not an independent result from this project.
 - **Claimed target:** KEYone **BBB100-2**, Android 8.1, build **ABS154**, kernel **3.18.71-perf-gc924168**.
 - **Reported result:** Temporary root by leveraging **CVE-2026-43499**; researcher warns of reboot/instability and no bootloader unlock.
-- **BBB100-1 applicability:** **UNKNOWN**; no matching build/kernel profile or device verification.
+- **BBB100-1 applicability:** **UNKNOWN**. Owner-provided target profile: **ABG366 / 3.18.71-perf-ge4f181f / 2018-09-01**, which is **not** the reported ABS154/kernel build. Verify the actual affected code and patches in a matching vendor source before inferring susceptibility.
 - **Risk:** Published exploit is build-dependent and can destabilize the device. Do not execute or transplant it without explicit approval and target-specific assessment.
 
 The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security/vulnerabilities/RHSB-2026-010) is corroborated by a vendor security notice, but that notice **does not validate root on BBB100-1**.
@@ -19,7 +19,7 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Category:** Third-party researcher claim.
 - **Claimed target:** KEYone **BBB100-2**, Android 8.1, build **ABT975**, kernel **3.18.71-perf-g0f5ce2e**.
 - **Reported result:** Per-boot privilege escalation using a KGSL driver issue associated by the author with **CVE-2021-1905**, without bootloader unlock.
-- **BBB100-1 applicability:** **UNKNOWN**; the report states it depends on exact kernel/build properties and warns about crashes.
+- **BBB100-1 applicability:** **UNKNOWN**. Target **ABG366 / ge4f181f** differs from reported **ABT975 / g0f5ce2e**; exact driver revision and vendor patch status have not been determined. Third-party code is build-specific and may crash a different device.
 - **Independent bulletin:** [Android Security Bulletin, May 2021](https://source.android.com/docs/security/bulletin/2021-05-01) lists CVE-2021-1905 as a high-severity Qualcomm Display issue. A bulletin entry is **not** confirmation that this BBB100-1 is affected.
 
 ## F-003 — BBB100-3 GPU-driver research (different Android release)
@@ -31,12 +31,14 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **BBB100-1 applicability:** **UNKNOWN**; both variant and OS/build differ.
 - **Independent bulletins:** [January 2021](https://source.android.com/docs/security/bulletin/2021-01-01) lists CVE-2020-11261, and [December 2023](https://source.android.com/docs/security/bulletin/2023-12-01) lists CVE-2023-33107. The researcher's comparison to those vulnerability classes is not evidence that BBB100-1 has either flaw.
 
-## F-004 — No verified result for this BBB100-1
+## F-004 — First actual BBB100-1 profile (ABG366)
 
-- **Category:** Local evidence status.
-- **Observation:** This project has not collected a firmware fingerprint, compared its vendor patches, or performed an authorized proof on the owner's device.
-- **Conclusion:** Root feasibility remains **unresolved**, not proved and not ruled out.
-- **Next step:** Gather sanitized, read-only device properties described in [device.md](device.md), then revisit F-001 through F-003 against the exact build.
+- **Category:** Owner-provided ADB observations; source transcript supplied 2026-12-09. Not independently collected by this agent.
+- **Device:** BBB100-1, Android 8.1 / API 27, **ABG366**, kernel **3.18.71-perf-ge4f181f** (built 2018-08-30), security patch **2018-09-01**.
+- **Security posture reported:** SELinux enforcing, ADB shell uid 2000, flash lock property `1`; verified boot state returned blank (**unknown**).
+- **Comparison:** Neither the **ABS154** nor the **ABT975** BBB100-2 report targets this same kernel build. Do **not** execute their binaries on ABG366.
+- **Conclusion:** Root feasibility remains **unresolved**. No root test has been run and no candidate's patch state is verified for this vendor firmware.
+- **Next step:** Find a matching vendor kernel source/configuration and perform a static comparison to authoritative advisories before considering additional read-only inspection.
 
 ## Evidence rules
 
