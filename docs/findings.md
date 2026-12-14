@@ -151,4 +151,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **The conditional map-user-memory-to-SVM path resolves to the concrete IOMMU implementation in the exact image.** This removes the remaining ambiguity about which backend is selected by the indirect MMU operation. It still does not prove that the target’s runtime driver initialized this table, that a caller can reach the branch with accepted arguments, or that the code is exploitable or yields temporary root.
 - **Safety boundary:** Only offline ELF data decoding and symbol analysis were performed. No ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
 
+## F-020 — Exact ABG366 VMA lifecycle connects `mmap` to the close handler
+
+- **VMA operation table:** The recovered `kgsl_gpumem_vm_ops` object at `0xffffffc00154a2d0` contains pointers to `kgsl_gpumem_vm_open` (`0xffffffc00050f414`), `kgsl_gpumem_vm_close` (`0xffffffc000511914`), and `kgsl_gpumem_vm_fault` (`0xffffffc00050f45c`).
+- **Assignment evidence:** In the exact `kgsl_mmap` disassembly, the code constructs `0xffffffc00154a2d0` and stores it at the VMA operation-field offset used by the surrounding mapping code. This statically connects the mapped VMA lifecycle to the recovered close function that clears `entry->memdesc.useraddr`.
+- **Assessment:** **The CVE-2021-1905-related close pattern is connected to the exact image’s `mmap` lifecycle, not merely present as an unused function.** This still does not prove multiple-VMA timing, reference-count failure, use-after-free, memory corruption, or temporary root.
+- **Safety boundary:** Only offline ELF data decoding and AArch64 disassembly were performed. No mmap, ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
+
 ## Evidence rules
