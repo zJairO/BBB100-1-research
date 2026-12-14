@@ -20,6 +20,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Located two public records for an ABG366 KeyOne autoloader: HalabTech’s `bbry_qc8953_autoloader_user-common-ABG366` record and an independent AndroidFileHost `ABG366.7z` record with MD5 `15d995f8f836d7d1f8f8f7c3d37c8ed6`. They are firmware records, not kernel source.
 - Downloaded the AndroidFileHost archive in an isolated temporary workspace and verified its published MD5. Its `boot.img` contains `build_number=ABG366`, `3.18.71-perf-ge4f181f`, and the exact 2018-08-30 kernel build timestamp; the embedded kernel configuration confirms KGSL/IOMMU and the relevant hardening options.
 - Reconstructed the exact ARM64 kernel’s KALLSYMS table offline. The binary contains `kgsl_gpumem_vm_close` and `kgsl_iommu_set_svm_region`; disassembly confirms the pre-fix `useraddr` clearing pattern and the CVE-2020-11261-style endpoint checks. Reachability, exploitability, and temporary-root feasibility remain unverified.
+- Extracted the exact ABG366 boot ramdisk SELinux policy and queried its compiled allow rules offline. `/dev/kgsl-3d0` is labeled `gpu_device`, and `untrusted_app`, `untrusted_app_25`, `priv_app`, `platform_app`, and `shell` each have `open`, `read`, `write`, `ioctl`, `map`, and related `chr_file` permissions to that type. This establishes a policy-level access boundary, not exploitability or root.
 - Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
 - Reviewed additional authoritative vulnerability records. ABY299 matches the published pre-fix SVM range-check pattern for CVE-2020-11261; CVE-2020-11239 is not directly transferable because its published analysis is tied to the 4.14/post-4.12 ION path. Both remain unverified for ABG366.
 - Extracted additional provenance from the exact ABG366 kernel: internal Code Aurora/TCL MSM8953 source-path strings, KALLSYMS enabled, and global KGSL names. Public searches found no matching source snapshot; no function addresses were recoverable with the available host tools.
@@ -30,16 +31,17 @@ Details and sources: [findings](docs/findings.md).
 
 - **Exact vendor kernel source missing, exact kernel binary now available**: The public ABG366 boot artifact verifies the target kernel release/date and build number, but no public source tree or patch delta for that exact binary was verified. The local `blackberry-kernel.tar.gz` is a 9-byte `Not Found` placeholder, not a kernel archive.
 - Verified Boot state is unknown because the queried property returned an empty value; do not interpret it as disabled.
-- Whether the confirmed code paths are reachable by an unprivileged ABG366 application under the actual SELinux/device policy, and whether the required race or memory conditions can be achieved.
+- Whether the confirmed code paths are reachable in the running target with the actual device node, runtime transitions, and required race or memory conditions. The extracted policy permits the relevant character-device operations, but no device-node observation or code execution has been performed.
 - No authorized test or independently replicated temporary root result on the target.
 
 ## Next concrete action
 
-**Resolve the ABG366-versus-ABY299 source delta**:
+**Resolve the remaining ABG366 reachability and source-delta questions**:
 
 * Target: Android 8.1.0, build **ABG366**, kernel **3.18.71‑perf‑ge4f181f** (built 2018‑08‑30).
 * Search remaining public vendor download/archive sources for a source archive matching ABG366 and the 2018-08-30 kernel build.
-* Compare the recovered exact-binary functions against the public patch diffs and determine which reachability and mitigation facts remain necessary for a feasibility assessment.
+* Compare the recovered exact-binary functions against the public patch diffs and determine which runtime reachability, race, allocation, and mitigation facts remain necessary for a feasibility assessment.
+* Treat the SELinux result as static policy evidence only; do not infer that the device node exists or that an unprivileged app can successfully trigger the paths without authorized read-only device inspection.
 * Continue searching for the exact ABG366 vendor source or a patch-bearing source snapshot; do not infer source equivalence from model, build label, or kernel version alone.
 * Do not infer source equivalence from model, build label, or kernel version alone; pursue only new public source/archive evidence or a reproducible function-level binary comparison.
 * No device interaction or code execution is required for this step.

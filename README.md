@@ -2,7 +2,7 @@
 
 Research into the feasibility of **temporary root from the running Android environment** on a BlackBerry KEYone **BBB100-1**, without unlocking the bootloader or permanently modifying firmware.
 
-**Status (2026-12-14):** The exact ABG366 kernel binary has been recovered and its KGSL disassembly confirms code patterns associated with CVE-2020-11261 and CVE-2021-1905; exact vendor source, unprivileged reachability, exploitability, and temporary root remain unverified. The closest official source is ABY299. Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**.
+**Status (2026-12-14):** The exact ABG366 kernel binary has been recovered and its KGSL disassembly confirms code patterns associated with CVE-2020-11261 and CVE-2021-1905. The extracted SELinux policy permits the relevant character-device operations for the standard app and shell domains, but runtime reachability, exploitability, and temporary root remain unverified. The closest official source is ABY299. Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**.
 
 ## Project documents
 
