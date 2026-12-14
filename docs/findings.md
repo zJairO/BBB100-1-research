@@ -78,4 +78,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Security interpretation:** The configuration confirms meaningful kernel hardening and KGSL/IOMMU enablement, but these mitigations do not establish that a memory-management vulnerability is absent or unexploitable. CVE-2021-1905 applicability remains **plausible but unverified** until the exact KGSL implementation or a sufficiently discriminating binary analysis is established.
 - **Safety boundary:** Analysis was offline/static. No boot image was flashed, booted, or modified; the large archive and extracted artifacts remain outside the repository.
 
+## F-010 — ABG366 binary-level KGSL comparison limit
+
+- **Reference behavior:** [Project Zero’s CVE-2021-1905 analysis](https://googleprojectzero.github.io/0days-in-the-wild/0day-RCAs/2021/CVE-2021-1905.html) identifies two relevant changes: `kgsl_gpumem_vm_close()` must account for shared VMAs, and KGSL memory-descriptor state needs locking. The public Android kernel history also shows the later locking change adding a lock to `struct kgsl_memdesc` and protecting GPU-address state in the SVM path ([commit diff](https://android.googlesource.com/kernel/msm/+/ec3c8cf016991818ca286c4fd92255393c211405^!/)).
+- **ABG366 observations:** The exact decompressed kernel (`3fc20560a9d46408024597b0cf5657112082100913f53ca5e0084f587b4bba60`) contains `kgsl_get_unmapped_area`, `kgsl_mem_entry_destroy`, and `useraddr` trace strings. It does not expose a usable `kgsl_gpumem_vm_close` symbol/string through ordinary `strings` inspection. Host availability was limited to generic `objdump`/`readelf`; the raw decompressed image has no recovered symbol table or verified load address for a function-level disassembly.
+- **Assessment:** **No binary patch verdict.** These observations neither prove that ABG366 retains the ABY299 flaw nor prove that the relevant fixes were backported. The exact source/patch delta remains the minimum missing evidence for a definitive static determination; root feasibility therefore remains unresolved.
+- **Safety boundary:** Only offline extraction and inspection were performed. No kernel code, exploit, fuzzing, device interaction, or firmware modification was used.
+
 ## Evidence rules
