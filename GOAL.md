@@ -18,12 +18,13 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Located the official BlackBerry MSM8953 source branch `msm8953/ABY299` at commit `a3ca3a86…`. It includes BBB100-1 board support, kernel 3.18.71, and KGSL, but no public `ABG366` branch was found.
 - Static review of the ABY299 KGSL source found the code pattern described for CVE-2021-1905: `kgsl_gpumem_vm_close()` clears shared `useraddr` state without the later locking/accounting changes. This is a related-source observation only; ABG366 applicability remains unverified.
 - Located two public records for an ABG366 KeyOne autoloader: HalabTech’s `bbry_qc8953_autoloader_user-common-ABG366` record and an independent AndroidFileHost `ABG366.7z` record with MD5 `15d995f8f836d7d1f8f8f7c3d37c8ed6`. They are firmware leads, not kernel source; contents remain unverified.
+- Downloaded the AndroidFileHost archive in an isolated temporary workspace and verified its published MD5. Its `boot.img` contains `build_number=ABG366`, `3.18.71-perf-ge4f181f`, and the exact 2018-08-30 kernel build timestamp; the embedded kernel configuration confirms KGSL/IOMMU and the relevant hardening options.
 
 Details and sources: [findings](docs/findings.md).
 
 ## Blockers and unknowns
 
-- **Exact vendor kernel source missing**: The official repository provides the closest public source (`msm8953/ABY299`, commit `a3ca3a86…`), but no public repository or archive for kernel **3.18.71‑perf‑ge4f181f** / build **ABG366** was verified. The local `blackberry-kernel.tar.gz` is a 9-byte `Not Found` placeholder, not a kernel archive.
+- **Exact vendor kernel source missing, exact kernel binary now available**: The public ABG366 boot artifact verifies the target kernel release/date and build number, but no public source tree or patch delta for that exact binary was verified. The local `blackberry-kernel.tar.gz` is a 9-byte `Not Found` placeholder, not a kernel archive.
 - Verified Boot state is unknown because the queried property returned an empty value; do not interpret it as disabled.
 - Whether disclosed vulnerability fixes or affected code paths exist in this exact vendor kernel and driver.
 - No authorized test or independently replicated temporary root result on the target.
@@ -34,8 +35,8 @@ Details and sources: [findings](docs/findings.md).
 
 * Target: Android 8.1.0, build **ABG366**, kernel **3.18.71‑perf‑ge4f181f** (built 2018‑08‑30).
 * Search remaining public vendor download/archive sources for a source archive matching ABG366 and the 2018-08-30 kernel build.
-* Obtain an authorized copy matching the AndroidFileHost MD5, then inspect only its kernel metadata or extracted boot image in an isolated analysis workspace.
-* Compare the ABG366-relevant KGSL objects against the ABY299 baseline and the CVE-2021-1905 patch changes; do not infer equivalence from model or kernel version alone.
+* Compare the exact ABG366 kernel binary/configuration against the ABY299 source baseline and the CVE-2021-1905 patch changes using only offline analysis.
+* Continue searching for the matching vendor source or patch delta; do not infer source equivalence from model, build label, or kernel version alone.
 * No device interaction or code execution is required for this step.
 
 ## Completion criteria
