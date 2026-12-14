@@ -138,4 +138,10 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **The relevant vulnerable-code routes are statically connected from KGSL file operations through generic ioctl dispatch in the exact ABG366 image.** This is materially stronger than symbol presence alone. It still does not establish that `/dev/kgsl-3d0` is present on the running phone, that a caller’s arguments pass all checks, that the required race or memory conditions are achievable, or that the route provides temporary root.
 - **Safety boundary:** This was offline ELF data decoding and disassembly only. No ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
 
+## F-018 — Exact ABG366 map-user-memory route reaches SVM setup
+
+- **Direct call-chain evidence:** In the exact `kgsl_ioctl_map_user_mem` disassembly, conditional branches call `kgsl_setup_dmabuf_useraddr` and `kgsl_setup_anon_useraddr`. The recovered `kgsl_setup_anon_useraddr` at `0xffffffc0005110c8` directly calls `kgsl_mmu_set_svm_region` at `0xffffffc000525e5c`. That MMU function dispatches to backend operations through an indirect function pointer; the exact image separately contains `kgsl_iommu_set_svm_region` at `0xffffffc00052a084`.
+- **Assessment:** **The confirmed SVM code is statically connected to the registered `IOCTL_KGSL_MAP_USER_MEM` route for the relevant branch.** This is a code-reachability result, not runtime reachability: the required memory type, flags, addresses, allocation state, backend initialization, and argument checks were not exercised. It does not establish memory corruption, privilege escalation, or temporary root.
+- **Safety boundary:** Only offline AArch64 disassembly and symbol/call-target analysis were performed. No ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
+
 ## Evidence rules
