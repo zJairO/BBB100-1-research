@@ -16,3 +16,4 @@
 | 2026-12-14 | Do not assign a CVE-2021-1905 binary verdict to ABG366. | Offline inspection found relevant KGSL strings but no recoverable function symbols or verified load address; exact source/patch evidence is still required. |
 | 2026-12-14 | Remove unsupported source/CVE claims from auxiliary analysis notes. | The claimed `blackberry-keyone-kernel` repository and `ge4f181f` source commit were not verified, and placeholder CVE identifiers violated the project’s evidence rules. |
 | 2026-12-14 | Track CVE-2020-11261 as a second plausible ABY299 KGSL pattern, while keeping ABG366 unknown. | The related source contains the documented SVM endpoint checks, but the exact ABG366 implementation and device exposure remain unavailable. |
+| 2026-12-14 | Treat ABG366’s embedded Code Aurora/TCL source path as provenance metadata only. | The string identifies an internal build line but produced no public source match or commit; it cannot substitute for exact vendor source. |

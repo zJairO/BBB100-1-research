@@ -14,4 +14,4 @@ Determine, using public source and offline artifacts only, whether the exact ABG
 
 ## Current result
 
-Steps 1–4 have been attempted. The ABY299 baseline is consistent with the pre-fix pattern, while the stripped ABG366 binary does not provide a discriminating function-level comparison. See `docs/findings.md`, F-005, F-006, and F-008–F-010.
+Steps 1–4 have been attempted. The ABY299 baseline is consistent with the pre-fix pattern, while the ABG366 Image exposes KALLSYMS configuration and build-path metadata but does not yet provide a discriminating function-level comparison. See `docs/findings.md`, F-005, F-006, and F-008–F-013.

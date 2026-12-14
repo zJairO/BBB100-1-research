@@ -22,6 +22,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Performed an offline binary-level KGSL check. The exact kernel exposes relevant KGSL strings but no recoverable `kgsl_gpumem_vm_close` symbol or verified function mapping; available evidence is insufficient to decide whether the CVE-2021-1905 fixes were backported.
 - Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
 - Reviewed additional authoritative vulnerability records. ABY299 matches the published pre-fix SVM range-check pattern for CVE-2020-11261; CVE-2020-11239 is not directly transferable because its published analysis is tied to the 4.14/post-4.12 ION path. Both remain unverified for ABG366.
+- Extracted additional provenance from the exact ABG366 kernel: internal Code Aurora/TCL MSM8953 source-path strings, KALLSYMS enabled, and global KGSL names. Public searches found no matching source snapshot; no function addresses were recoverable with the available host tools.
 
 Details and sources: [findings](docs/findings.md).
 

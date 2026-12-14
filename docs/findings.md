@@ -101,4 +101,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **CVE-2021-1905:** The [May 2021 Android bulletin](https://source.android.com/docs/security/bulletin/2021-05-01) lists it as a high-severity Qualcomm Display issue and notes indications of limited targeted exploitation. Its exact ABG366 applicability remains the separate F-006/F-010 assessment: plausible from the ABY299 pattern, unverified for the target binary.
 - **Assessment boundary:** These advisories identify candidate code paths and patch dates. They do not establish that ABG366 retained any specific flaw, that `/dev/kgsl-3d0` is usable by an unprivileged app on this device, or that temporary root is feasible.
 
+## F-013 — ABG366 binary build-lineage strings
+
+- **Direct observations:** The exact decompressed ABG366 kernel contains DWARF/source-path strings under `drivers/gpu/msm/` naming the internal path `codeaurora-bb_release_avengers_tcl_2018_mr_aospo-msm8953-tcl_sfi_Main`. It also contains `CONFIG_KALLSYMS=y` and `CONFIG_KALLSYMS_ALL=y` in the embedded configuration.
+- **Symbol evidence:** Ordinary string extraction exposes global KGSL names including `kgsl_get_unmapped_area`, `kgsl_mem_entry_destroy`, `kgsl_mmu_svm_range`, and `kgsl_mmu_*` helpers, but not a usable `kgsl_gpumem_vm_close` or `kgsl_iommu_set_svm_region` symbol. The raw Android ARM64 Image is not an ELF file, and the available host `objdump` lacks AArch64 support; no verified symbol addresses or function disassembly were obtained.
+- **Source-discovery check:** Exact searches for the internal build-lineage string produced no public source result. It is a useful provenance lead, not a public source reference or commit identifier.
+- **Assessment:** The binary preserves more build metadata than previously recorded and may support future kallsyms-aware analysis, but it still does not establish whether ABG366 contains the ABY299 CVE-2020-11261/CVE-2021-1905 patterns or their fixes.
+
 ## Evidence rules
