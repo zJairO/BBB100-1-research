@@ -14,4 +14,4 @@ Determine, using public source and offline artifacts only, whether the exact ABG
 
 ## Current result
 
-Steps 1–4 have been attempted. The ABY299 baseline is consistent with the pre-fix pattern, and KALLSYMS-aware reconstruction now confirms matching function-level patterns in the exact ABG366 Image. Reachability and exploitability remain outside what static code alone proves. See `docs/findings.md`, F-005, F-006, and F-008–F-014.
+Steps 1–4 have been attempted. The ABY299 baseline is consistent with the pre-fix pattern, and KALLSYMS-aware reconstruction plus ELF data/call-chain analysis confirms the matching function-level patterns and connected ioctl/VMA routes in the exact ABG366 image. Static policy permits the relevant device operations, but runtime node existence, scheduling, allocation behavior, exploitability, and root impact remain unproven. See `docs/findings.md`, F-005, F-006, and F-008–F-021.

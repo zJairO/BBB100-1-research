@@ -26,7 +26,7 @@
 ## Still unknown
 
 - Exact matching public vendor kernel source tree, patch delta, and configuration.
-- Whether relevant Qualcomm KGSL and kernel locking code is vulnerable or vendor-patched in this build.
+- Whether the confirmed pre-fix KGSL code patterns are exploitable or mitigated by runtime behavior/vendor changes outside the recovered functions.
 - Verified Boot state beyond the reported flash-lock property.
 - Reproducible, authorized proof of any temporary root escalation.
 

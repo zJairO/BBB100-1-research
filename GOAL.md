@@ -16,7 +16,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Confirmed public vendor/Android bulletins for selected vulnerability identifiers.
 - Identified a separate public **BBB100-3 / Android 7.1.1** research project reporting a GPU driver issue, not a root result for our target.
 - Located the official BlackBerry MSM8953 source branch `msm8953/ABY299` at commit `a3ca3a86…`. It includes BBB100-1 board support, kernel 3.18.71, and KGSL, but no public `ABG366` branch was found.
-- Static review of the ABY299 KGSL source found the code pattern described for CVE-2021-1905: `kgsl_gpumem_vm_close()` clears shared `useraddr` state without the later locking/accounting changes. This is a related-source observation only; ABG366 applicability remains unverified.
+- Static review of the ABY299 KGSL source found the code pattern described for CVE-2021-1905, and exact ABG366 KALLSYMS reconstruction/disassembly now confirms the corresponding pre-fix mapping-state sequence in the target image.
 - Located two public records for an ABG366 KeyOne autoloader: HalabTech’s `bbry_qc8953_autoloader_user-common-ABG366` record and an independent AndroidFileHost `ABG366.7z` record with MD5 `15d995f8f836d7d1f8f8f7c3d37c8ed6`. They are firmware records, not kernel source.
 - Downloaded the AndroidFileHost archive in an isolated temporary workspace and verified its published MD5. Its `boot.img` contains `build_number=ABG366`, `3.18.71-perf-ge4f181f`, and the exact 2018-08-30 kernel build timestamp; the embedded kernel configuration confirms KGSL/IOMMU and the relevant hardening options.
 - Reconstructed the exact ARM64 kernel’s KALLSYMS table offline. The binary contains `kgsl_gpumem_vm_close` and `kgsl_iommu_set_svm_region`; disassembly confirms the pre-fix `useraddr` clearing pattern and the CVE-2020-11261-style endpoint checks. Reachability, exploitability, and temporary-root feasibility remain unverified.
@@ -52,6 +52,18 @@ Details and sources: [findings](docs/findings.md).
 * Do not infer source equivalence from model, build label, or kernel version alone; pursue only new public source/archive evidence or a reproducible function-level binary comparison.
 * No device interaction or code execution is required for this step.
 
+## Evidence-based feasibility assessment
+
+**Conclusion: UNRESOLVED for temporary root on the exact BBB100-1 ABG366 target.** No root result has been demonstrated, and the available evidence is not sufficient to claim either exploitability or impossibility.
+
+- **Exact source:** Not found in the public search. The authenticated official `msm8953/ABY299` tree is the closest vendor-family baseline, not an ABG366 substitute. The exact ABG366 boot artifact and recovered ELF are the authoritative target-specific static evidence.
+- **CVE-2021-1905 candidate:** The exact image contains the pre-fix `useraddr` state transition, the mapped-VMA callback table, the `mmap` assignment, the busy check, and the reference-count sequence. The route is connected in code, but scheduling, multiple-VMA behavior, memory lifetime, and any privilege primitive were not reproduced.
+- **CVE-2020-11261 candidate:** The exact image contains the relevant SVM endpoint-check pattern, and the generic `IOCTL_KGSL_MAP_USER_MEM` route is statically connected through the IOMMU backend. Runtime argument acceptance, device exposure, and impact remain unverified.
+- **Privilege boundary:** The exact compiled SELinux policy permits basic character-device operations from standard app and shell domains for `gpu_device`, but the explicit ramdisk mode rule is for `/dev/kgsl`, not `/dev/kgsl-3d0`; the running node and its actual mode were not observed.
+- **Other candidates:** CVE-2018-5838 remains an advisory lead without target-specific binary proof. CVE-2020-11239 is not directly transferable from its analyzed 4.14/post-4.12 ION path. BBB100-2 and BBB100-3 reports remain different-build claims.
+
+The minimum additional evidence to change this conclusion is either (a) an exact ABG366 source/patch-bearing snapshot that resolves vendor deltas, or (b) authorized read-only runtime evidence proving the relevant node and device configuration, followed—only with explicit approval—by a controlled reproduction of the race or malformed mapping behavior. No such reproduction was authorized or performed.
+
 ## Completion criteria
 
 Conclude with one of:
@@ -67,5 +79,5 @@ Do not conflate lack of proof with proof of impossibility. Never declare root ac
 Development and documentation can proceed autonomously. Physical-device exploitation, aggressive fuzzing, partition changes, EDL/flashing, or bootloader changes require explicit approval. Public pushes must not disclose sensitive artifacts or unpublished actionable vulnerabilities.
 
 ## Next action
-- Perform a detailed static analysis of the vendor kernel’s KGSL driver to confirm whether all backported patches are present and fully applied.
+- Preserve the unresolved assessment and seek only new exact-source evidence or explicitly authorized runtime verification; do not execute third-party exploit code or infer root from the static candidate routes.
 

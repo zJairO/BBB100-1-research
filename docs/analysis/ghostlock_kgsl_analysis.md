@@ -8,12 +8,12 @@ This document is a research-status note, not an exploit analysis. No exploit imp
 - The exact ABG366 boot artifact has been extracted and hashed, and its embedded configuration confirms KGSL and IOMMU support.
 - The closest official source is BlackBerry’s MSM8953 `ABY299` branch, not an exact ABG366 source tree.
 - Static inspection of ABY299 shows the pre-fix code pattern discussed in [Project Zero’s CVE-2021-1905 analysis](https://googleprojectzero.github.io/0days-in-the-wild/0day-RCAs/2021/CVE-2021-1905.html).
-- Offline inspection of the stripped ABG366 kernel did not recover enough symbol or load-address information to determine whether that code or the later fixes are present.
+- KALLSYMS-aware reconstruction of the exact ABG366 kernel recovered the relevant functions. The image contains the pre-fix `kgsl_gpumem_vm_close` shared-state sequence, the connected `mmap`/VMA lifecycle, and the pre-fix SVM endpoint-check pattern. The exact generic ioctl route and IOMMU backend are also connected in the recovered ELF.
 
 ## Assessment
 
-CVE-2021-1905 applicability to ABG366 is plausible but unverified. Kernel version, security-patch date, configuration, and a related source tree are not sufficient to prove a vulnerability or a temporary-root path. BBB100-2/BBB100-3 reports remain separate, build-specific leads.
+CVE-2021-1905’s relevant pre-fix code pattern is confirmed in the exact ABG366 image, and the affected mapping lifecycle is statically connected. Exploitability and temporary-root impact remain unresolved because runtime scheduling, memory lifetime, device-node exposure, and privilege impact were not tested. Kernel version, security-patch date, configuration, and a related source tree are not sufficient on their own. BBB100-2/BBB100-3 reports remain separate, build-specific leads.
 
 ## Next evidence required
 
-Find an exact ABG366 kernel source archive or patch-bearing source snapshot, or obtain a reproducible function-level binary comparison with a verified symbol map. Physical-device testing and exploit execution remain outside the current authorization.
+Find an exact ABG366 kernel source archive or patch-bearing source snapshot, or obtain authorized runtime evidence for the device node and a controlled, approved reproduction. Physical-device testing and exploit execution remain outside the current authorization.
