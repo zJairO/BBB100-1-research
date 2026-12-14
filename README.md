@@ -2,7 +2,7 @@
 
 Research into the feasibility of **temporary root from the running Android environment** on a BlackBerry KEYone **BBB100-1**, without unlocking the bootloader or permanently modifying firmware.
 
-**Status (2026-12-09): Read-only ADB device profile received and recorded. Temporary root has not been demonstrated on the project's BBB100-1.** Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**. Applicability of third-party research remains unknown.
+**Status (2026-12-14): Read-only ADB device profile received and recorded; closest official vendor source located, but exact ABG366 source remains unverified. Temporary root has not been demonstrated on the project's BBB100-1.** Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**. Applicability of third-party research remains unknown.
 
 ## Project documents
 

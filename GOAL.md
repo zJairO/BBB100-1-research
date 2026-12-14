@@ -15,23 +15,26 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Located two separate third-party reports **claiming** temporary root on **BBB100-2**, using distinct vulnerability families. No independent replication was performed by this project.
 - Confirmed public vendor/Android bulletins for selected vulnerability identifiers.
 - Identified a separate public **BBB100-3 / Android 7.1.1** research project reporting a GPU driver issue, not a root result for our target.
+- Located the official BlackBerry MSM8953 source branch `msm8953/ABY299` at commit `a3ca3a86…`. It includes BBB100-1 board support, kernel 3.18.71, and KGSL, but no public `ABG366` branch was found.
+- Static review of the ABY299 KGSL source found the code pattern described for CVE-2021-1905: `kgsl_gpumem_vm_close()` clears shared `useraddr` state without the later locking/accounting changes. This is a related-source observation only; ABG366 applicability remains unverified.
 
 Details and sources: [findings](docs/findings.md).
 
 ## Blockers and unknowns
 
-- **Vendor kernel source missing**: No public repository or archive for kernel **3.18.71‑perf‑ge4f181f** / build **ABG366** is currently available in the repository. The `blackberry-kernel.tar.gz` placeholder is empty.
+- **Exact vendor kernel source missing**: The official repository provides the closest public source (`msm8953/ABY299`, commit `a3ca3a86…`), but no public repository or archive for kernel **3.18.71‑perf‑ge4f181f** / build **ABG366** was verified. The local `blackberry-kernel.tar.gz` is a 9-byte `Not Found` placeholder, not a kernel archive.
 - Verified Boot state is unknown because the queried property returned an empty value; do not interpret it as disabled.
 - Whether disclosed vulnerability fixes or affected code paths exist in this exact vendor kernel and driver.
 - No authorized test or independently replicated temporary root result on the target.
 
 ## Next concrete action
 
-**Locate a vendor-provided kernel source tree for the exact build**:
+**Resolve the ABG366-versus-ABY299 source delta**:
 
 * Target: Android 8.1.0, build **ABG366**, kernel **3.18.71‑perf‑ge4f181f** (built 2018‑08‑30).
-* Search publicly available repositories or vendor download portals for a tarball or git archive matching the kernel version and build ID.
-* Once obtained, perform a static comparison of the `drivers/gpu/qualcomm` KGSL driver and other relevant modules against the security advisories listed in `docs/findings.md`.
+* Search remaining public vendor download/archive sources for a tarball or git archive matching ABG366 and the 2018-08-30 kernel build.
+* Obtain a trustworthy ABG366 kernel binary/configuration or source delta if the exact source remains unavailable.
+* Compare the ABG366-relevant KGSL objects against the ABY299 baseline and the CVE-2021-1905 patch changes; do not infer equivalence from model or kernel version alone.
 * No device interaction or code execution is required for this step.
 
 ## Completion criteria
