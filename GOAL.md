@@ -19,7 +19,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Static review of the ABY299 KGSL source found the code pattern described for CVE-2021-1905: `kgsl_gpumem_vm_close()` clears shared `useraddr` state without the later locking/accounting changes. This is a related-source observation only; ABG366 applicability remains unverified.
 - Located two public records for an ABG366 KeyOne autoloader: HalabTech’s `bbry_qc8953_autoloader_user-common-ABG366` record and an independent AndroidFileHost `ABG366.7z` record with MD5 `15d995f8f836d7d1f8f8f7c3d37c8ed6`. They are firmware records, not kernel source.
 - Downloaded the AndroidFileHost archive in an isolated temporary workspace and verified its published MD5. Its `boot.img` contains `build_number=ABG366`, `3.18.71-perf-ge4f181f`, and the exact 2018-08-30 kernel build timestamp; the embedded kernel configuration confirms KGSL/IOMMU and the relevant hardening options.
-- Performed an offline binary-level KGSL check. The exact kernel exposes relevant KGSL strings but no recoverable `kgsl_gpumem_vm_close` symbol or verified function mapping; available evidence is insufficient to decide whether the CVE-2021-1905 fixes were backported.
+- Reconstructed the exact ARM64 kernel’s KALLSYMS table offline. The binary contains `kgsl_gpumem_vm_close` and `kgsl_iommu_set_svm_region`; disassembly confirms the pre-fix `useraddr` clearing pattern and the CVE-2020-11261-style endpoint checks. Reachability, exploitability, and temporary-root feasibility remain unverified.
 - Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
 - Reviewed additional authoritative vulnerability records. ABY299 matches the published pre-fix SVM range-check pattern for CVE-2020-11261; CVE-2020-11239 is not directly transferable because its published analysis is tied to the 4.14/post-4.12 ION path. Both remain unverified for ABG366.
 - Extracted additional provenance from the exact ABG366 kernel: internal Code Aurora/TCL MSM8953 source-path strings, KALLSYMS enabled, and global KGSL names. Public searches found no matching source snapshot; no function addresses were recoverable with the available host tools.
@@ -30,7 +30,7 @@ Details and sources: [findings](docs/findings.md).
 
 - **Exact vendor kernel source missing, exact kernel binary now available**: The public ABG366 boot artifact verifies the target kernel release/date and build number, but no public source tree or patch delta for that exact binary was verified. The local `blackberry-kernel.tar.gz` is a 9-byte `Not Found` placeholder, not a kernel archive.
 - Verified Boot state is unknown because the queried property returned an empty value; do not interpret it as disabled.
-- Whether disclosed vulnerability fixes or affected code paths exist in this exact vendor kernel and driver.
+- Whether the confirmed code paths are reachable by an unprivileged ABG366 application under the actual SELinux/device policy, and whether the required race or memory conditions can be achieved.
 - No authorized test or independently replicated temporary root result on the target.
 
 ## Next concrete action
@@ -39,7 +39,8 @@ Details and sources: [findings](docs/findings.md).
 
 * Target: Android 8.1.0, build **ABG366**, kernel **3.18.71‑perf‑ge4f181f** (built 2018‑08‑30).
 * Search remaining public vendor download/archive sources for a source archive matching ABG366 and the 2018-08-30 kernel build.
-* Continue searching for the exact ABG366 vendor source or a patch-bearing source snapshot; the current binary-only analysis cannot establish the KGSL patch state.
+* Compare the recovered exact-binary functions against the public patch diffs and determine which reachability and mitigation facts remain necessary for a feasibility assessment.
+* Continue searching for the exact ABG366 vendor source or a patch-bearing source snapshot; do not infer source equivalence from model, build label, or kernel version alone.
 * Do not infer source equivalence from model, build label, or kernel version alone; pursue only new public source/archive evidence or a reproducible function-level binary comparison.
 * No device interaction or code execution is required for this step.
 

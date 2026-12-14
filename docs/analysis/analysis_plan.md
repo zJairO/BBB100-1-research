@@ -14,4 +14,4 @@ Determine, using public source and offline artifacts only, whether the exact ABG
 
 ## Current result
 
-Steps 1–4 have been attempted. The ABY299 baseline is consistent with the pre-fix pattern, while the ABG366 Image exposes KALLSYMS configuration and build-path metadata but does not yet provide a discriminating function-level comparison. See `docs/findings.md`, F-005, F-006, and F-008–F-013.
+Steps 1–4 have been attempted. The ABY299 baseline is consistent with the pre-fix pattern, and KALLSYMS-aware reconstruction now confirms matching function-level patterns in the exact ABG366 Image. Reachability and exploitability remain outside what static code alone proves. See `docs/findings.md`, F-005, F-006, and F-008–F-014.
