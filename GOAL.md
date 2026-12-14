@@ -21,6 +21,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Downloaded the AndroidFileHost archive in an isolated temporary workspace and verified its published MD5. Its `boot.img` contains `build_number=ABG366`, `3.18.71-perf-ge4f181f`, and the exact 2018-08-30 kernel build timestamp; the embedded kernel configuration confirms KGSL/IOMMU and the relevant hardening options.
 - Performed an offline binary-level KGSL check. The exact kernel exposes relevant KGSL strings but no recoverable `kgsl_gpumem_vm_close` symbol or verified function mapping; available evidence is insufficient to decide whether the CVE-2021-1905 fixes were backported.
 - Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
+- Reviewed additional authoritative vulnerability records. ABY299 matches the published pre-fix SVM range-check pattern for CVE-2020-11261; CVE-2020-11239 is not directly transferable because its published analysis is tied to the 4.14/post-4.12 ION path. Both remain unverified for ABG366.
 
 Details and sources: [findings](docs/findings.md).
 
