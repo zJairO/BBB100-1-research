@@ -35,7 +35,7 @@ Details and sources: [findings](docs/findings.md).
 
 - **Exact vendor kernel source missing, exact kernel binary now available**: The public ABG366 boot artifact verifies the target kernel release/date and build number, but no public source tree or patch delta for that exact binary was verified. The local `blackberry-kernel.tar.gz` is a 9-byte `Not Found` placeholder, not a kernel archive.
 - Verified Boot state is unknown because the queried property returned an empty value; do not interpret it as disabled.
-- Whether the confirmed code paths are reachable in the running target with the actual device node, runtime transitions, and required race or memory conditions. The extracted policy permits the relevant character-device operations, but no device-node observation or code execution has been performed.
+- Whether the confirmed code paths are reachable in the running target with the actual device node, runtime transitions, and required race or memory conditions. The extracted policy permits the relevant character-device operations, but the ramdisk's explicit `ueventd.rc` mode rule is for `/dev/kgsl`, not `/dev/kgsl-3d0`; no device-node observation or code execution has been performed.
 - No authorized test or independently replicated temporary root result on the target.
 
 ## Next concrete action
