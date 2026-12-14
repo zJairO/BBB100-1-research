@@ -144,4 +144,10 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **The confirmed SVM code is statically connected to the registered `IOCTL_KGSL_MAP_USER_MEM` route for the relevant branch.** This is a code-reachability result, not runtime reachability: the required memory type, flags, addresses, allocation state, backend initialization, and argument checks were not exercised. It does not establish memory corruption, privilege escalation, or temporary root.
 - **Safety boundary:** Only offline AArch64 disassembly and symbol/call-target analysis were performed. No ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
 
+## F-019 — Exact ABG366 MMU dispatch selects the IOMMU SVM backend
+
+- **Direct data evidence:** The recovered `kgsl_iommu_ops` table at `0xffffffc00154c9d0` contains the concrete function pointer `kgsl_iommu_set_svm_region` (`0xffffffc00052a084`) in its SVM operation slot. The neighboring entries resolve to the same image’s IOMMU map, unmap, range, and address helpers.
+- **Assessment:** **The conditional map-user-memory-to-SVM path resolves to the concrete IOMMU implementation in the exact image.** This removes the remaining ambiguity about which backend is selected by the indirect MMU operation. It still does not prove that the target’s runtime driver initialized this table, that a caller can reach the branch with accepted arguments, or that the code is exploitable or yields temporary root.
+- **Safety boundary:** Only offline ELF data decoding and symbol analysis were performed. No ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
+
 ## Evidence rules
