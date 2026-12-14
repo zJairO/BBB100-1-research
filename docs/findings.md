@@ -125,4 +125,10 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **Policy-level KGSL reachability is supported, but runtime reachability and exploitability remain unresolved.** The result does not prove that `/dev/kgsl-3d0` exists on the owner’s running target, that a normal application obtains one of these exact domains in all cases, that the relevant ioctls are accepted, or that the confirmed code paths yield a memory-corruption or privilege-escalation primitive. It also does not establish temporary root.
 - **Safety boundary:** This was offline extraction and policy parsing only. No application, ioctl, exploit, fuzzing, or physical-device interaction was performed.
 
+## F-016 — Exact ABG366 image contains the relevant KGSL ioctl handlers
+
+- **Direct observations:** The recovered ELF contains `kgsl_ioctl_map_user_mem` at `0xffffffc000514bc0`, `kgsl_ioctl_gpuobj_import` at `0xffffffc00051458c`, and `kgsl_ioctl_map_user_mem_compat` at `0xffffffc00052e130`. AArch64 disassembly shows the compat wrapper calling the native `kgsl_ioctl_map_user_mem` handler.
+- **Assessment:** **The relevant handlers are compiled into the exact ABG366 image.** This narrows the remaining reachability question, but does not prove that a particular ioctl number dispatches to them under the active KGSL file operations, that user-controlled arguments pass validation, or that the code yields a memory-corruption or privilege-escalation primitive. The policy result in F-015 supports basic device access, but is not a runtime ioctl test.
+- **Safety boundary:** Only offline ELF symbol inspection and disassembly were performed. No ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
+
 ## Evidence rules
