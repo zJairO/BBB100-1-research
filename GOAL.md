@@ -17,9 +17,10 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Identified a separate public **BBB100-3 / Android 7.1.1** research project reporting a GPU driver issue, not a root result for our target.
 - Located the official BlackBerry MSM8953 source branch `msm8953/ABY299` at commit `a3ca3a86…`. It includes BBB100-1 board support, kernel 3.18.71, and KGSL, but no public `ABG366` branch was found.
 - Static review of the ABY299 KGSL source found the code pattern described for CVE-2021-1905: `kgsl_gpumem_vm_close()` clears shared `useraddr` state without the later locking/accounting changes. This is a related-source observation only; ABG366 applicability remains unverified.
-- Located two public records for an ABG366 KeyOne autoloader: HalabTech’s `bbry_qc8953_autoloader_user-common-ABG366` record and an independent AndroidFileHost `ABG366.7z` record with MD5 `15d995f8f836d7d1f8f8f7c3d37c8ed6`. They are firmware leads, not kernel source; contents remain unverified.
+- Located two public records for an ABG366 KeyOne autoloader: HalabTech’s `bbry_qc8953_autoloader_user-common-ABG366` record and an independent AndroidFileHost `ABG366.7z` record with MD5 `15d995f8f836d7d1f8f8f7c3d37c8ed6`. They are firmware records, not kernel source.
 - Downloaded the AndroidFileHost archive in an isolated temporary workspace and verified its published MD5. Its `boot.img` contains `build_number=ABG366`, `3.18.71-perf-ge4f181f`, and the exact 2018-08-30 kernel build timestamp; the embedded kernel configuration confirms KGSL/IOMMU and the relevant hardening options.
 - Performed an offline binary-level KGSL check. The exact kernel exposes relevant KGSL strings but no recoverable `kgsl_gpumem_vm_close` symbol or verified function mapping; available evidence is insufficient to decide whether the CVE-2021-1905 fixes were backported.
+- Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
 
 Details and sources: [findings](docs/findings.md).
 
@@ -37,7 +38,7 @@ Details and sources: [findings](docs/findings.md).
 * Target: Android 8.1.0, build **ABG366**, kernel **3.18.71‑perf‑ge4f181f** (built 2018‑08‑30).
 * Search remaining public vendor download/archive sources for a source archive matching ABG366 and the 2018-08-30 kernel build.
 * Continue searching for the exact ABG366 vendor source or a patch-bearing source snapshot; the current binary-only analysis cannot establish the KGSL patch state.
-* Continue searching for the matching vendor source or patch delta; do not infer source equivalence from model, build label, or kernel version alone.
+* Do not infer source equivalence from model, build label, or kernel version alone; pursue only new public source/archive evidence or a reproducible function-level binary comparison.
 * No device interaction or code execution is required for this step.
 
 ## Completion criteria

@@ -1,19 +1,17 @@
-# Static KGSL Driver Analysis Plan
+# Static KGSL analysis plan
 
 ## Objective
-Verify that the BlackBerry KEYone vendor kernel (`blackberry-kernel/`) contains the full set of backported patches for the Qualcomm KGSL driver, and that no additional, unpatched vulnerabilities remain.
 
-## Approach
-1. **Identify KGSL source files** in the vendor tree (`drivers/gpu/msm/kgsl_` and related directories).
-2. **Locate upstream patches** for known CVEs (e.g., CVE‑2023‑YYYYY, CVE‑2023‑ZZZZ) that were applied to the Android 8.1.0.5+ branches.
-3. **Compare the vendor implementations** against the reference upstream code to detect any missing patches or modifications that might introduce regressions.
-4. **Document any discrepancies** and assess whether they constitute a security risk.
+Determine, using public source and offline artifacts only, whether the exact ABG366 kernel contains the code pattern associated with CVE-2021-1905 or the relevant fixes. Do not infer exploitability from a related kernel.
 
-## Deliverables
-- A concise report of patch presence/absence.
-- A list of file diffs highlighting any differences.
-- Recommendations for any required fixes or further investigation.
+## Method
 
----
+1. Preserve the exact ABG366 boot and decompressed-kernel hashes outside the public repository.
+2. Inspect the official BlackBerry `msm8953/ABY299` KGSL baseline and record relevant functions and structures.
+3. Compare those paths with the public Android/Qualcomm patch descriptions and diffs.
+4. Attempt binary-level comparison only when symbols, relocation information, or a verified load address make the result reproducible.
+5. Record exact-source gaps and avoid copying exploit code or publishing actionable details.
 
-*Prepared by the autonomous research agent on 2026‑12‑09.*
+## Current result
+
+Steps 1–4 have been attempted. The ABY299 baseline is consistent with the pre-fix pattern, while the stripped ABG366 binary does not provide a discriminating function-level comparison. See `docs/findings.md`, F-005, F-006, and F-008–F-010.

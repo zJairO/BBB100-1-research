@@ -1,6 +1,6 @@
 # Security research findings
 
-**Snapshot date:** 2026-12-09. Public-source findings plus **owner-provided read-only ADB profile** for the actual BBB100-1. The repository agent has not independently connected to or exploited the phone. The root outcome is **unverified**.
+**Snapshot date:** 2026-12-14. Public-source findings plus **owner-provided read-only ADB profile** for the actual BBB100-1. The repository agent has not independently connected to or exploited the phone. The root outcome is **unverified**.
 
 ## F-001 — BBB100-2 temporary root report (GhostLock)
 
@@ -84,5 +84,13 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **ABG366 observations:** The exact decompressed kernel (`3fc20560a9d46408024597b0cf5657112082100913f53ca5e0084f587b4bba60`) contains `kgsl_get_unmapped_area`, `kgsl_mem_entry_destroy`, and `useraddr` trace strings. It does not expose a usable `kgsl_gpumem_vm_close` symbol/string through ordinary `strings` inspection. Host availability was limited to generic `objdump`/`readelf`; the raw decompressed image has no recovered symbol table or verified load address for a function-level disassembly.
 - **Assessment:** **No binary patch verdict.** These observations neither prove that ABG366 retains the ABY299 flaw nor prove that the relevant fixes were backported. The exact source/patch delta remains the minimum missing evidence for a definitive static determination; root feasibility therefore remains unresolved.
 - **Safety boundary:** Only offline extraction and inspection were performed. No kernel code, exploit, fuzzing, device interaction, or firmware modification was used.
+
+## F-011 — Additional exact-source discovery checks
+
+- **Official repository check:** An authenticated `git ls-remote --heads --tags` against [BlackBerry’s official Android kernel repository](https://github.com/blackberry/android-linux-kernel) returned the MSM8953 branch `msm8953/ABY299` at `a3ca3a86bcbb541083c47743cd26dd2be15f23e8`; no `ABG366` MSM8953 branch was returned. The repository is now archived/read-only, which limits future upstream updates but does not itself prove that no separate archive exists.
+- **Rejected candidate:** The previously suggested `blackberry/blackberry-keyone-kernel` repository returned Git “repository not found” and HTTP 404. It is not evidence of an exact source tree.
+- **Historical lead:** Official repository issue [#4](https://github.com/blackberry/android-linux-kernel/issues/4), opened 2017-12-08 under “No sources for KEYone/Motion/Aurora,” documents a contemporaneous source-availability concern. It does not prove that no later ABG366 archive was published.
+- **Identifier check:** `ge4f181f` is verified in the target kernel release string, but no public AOSP or BlackBerry commit with that identifier was verified. It must not be treated as a source commit.
+- **Assessment:** **Exact ABG366 source remains unverified.** The search strengthens the negative-source record and removes two unsupported candidates; it does not establish nonexistence or rule out a private/vendor archive.
 
 ## Evidence rules

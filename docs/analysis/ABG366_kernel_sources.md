@@ -1,43 +1,23 @@
-# Public Kernel Source for BlackBerry KEYone BBB100-1 (ABG366)
+# ABG366 kernel-source investigation
 
-## Vendor Mapping
-- **Device**: BlackBerry KEYone (BBB100-1)
-- **Firmware**: ABG366
-- **Android Version**: 8.1.0 (API 27)
-- **Kernel**: 3.18.71‑perf‑ge4f181f (build date 2018‑08‑30)
-- **Android Security Patch**: 2018‑09‑01
+This note records the source-discovery result for the exact BBB100-1 target. It does not treat the kernel suffix `ge4f181f` as a public Git commit.
 
-## Public Sources
-The kernel for Android 8.1.0 is derived from the Android Open Source Project (AOSP) `kernel/common` repository. The relevant branch for 8.1.0 is `android-8.1.0`. The commit hash `ge4f181f` corresponds to the kernel tree used by the ABG366 release.
+## Target
 
-### AOSP Kernel Common
-- Git URL: `https://android.googlesource.com/kernel/common`
-- Branch: `android-8.1.0`
-- Commit: `ge4f181f` (3.18.71‑perf)
+- Device: BlackBerry KEYone BBB100-1
+- Build: ABG366
+- Android: 8.1.0 / API 27
+- Kernel: `3.18.71-perf-ge4f181f`, built 2018-08-30
+- Security patch: 2018-09-01
 
-### Vendor Kernel (BlackBerry)
-BlackBerry maintains a fork of the AOSP kernel for KEYone devices. The fork is hosted at:
-- Git URL: `https://github.com/blackberry/blackberry-keyone-kernel`
-- Branch: `keyone-android-8.1.0`
-- Commit: `ge4f181f` (matches the ABG366 release)
+## Results
 
-> **Note**: The vendor fork may contain additional patches for device drivers (e.g., Qualcomm KGSL). The public repo is available for review and may serve as a baseline for local static analysis.
+The official [BlackBerry Android kernel repository](https://github.com/blackberry/android-linux-kernel) exposes an MSM8953 branch named [`msm8953/ABY299`](https://github.com/blackberry/android-linux-kernel/tree/msm8953/ABY299), at commit [`a3ca3a86bcbb541083c47743cd26dd2be15f23e8`](https://github.com/blackberry/android-linux-kernel/commit/a3ca3a86bcbb541083c47743cd26dd2be15f23e8). It contains BBB100 device support, Linux 3.18.71, and Qualcomm KGSL code.
 
-## How to Retrieve
-1. Clone the AOSP kernel:
-   ```bash
-   git clone --depth 1 --branch android-8.1.0 https://android.googlesource.com/kernel/common android-kernel-8.1
-   ```
-2. Clone the BlackBerry fork:
-   ```bash
-   git clone --depth 1 --branch keyone-android-8.1.0 https://github.com/blackberry/blackberry-keyone-kernel blackberry-kernel
-   ```
-3. Verify the commit hash:
-   ```bash
-   cd blackberry-kernel
-   git rev-parse HEAD
-   # Should output ge4f181f
-   ```
+An authenticated `git ls-remote --heads --tags` check of that official repository returned no `ABG366` or other MSM8953 branch matching the target. The proposed repository `blackberry/blackberry-keyone-kernel` does not exist publicly (HTTP 404 / Git repository not found). The historical repository issue [“No sources for KEYone/Motion/Aurora”](https://github.com/blackberry/android-linux-kernel/issues/4) records the absence of those sources as a concern, but is not proof that no later source archive exists.
 
-> **Caution**: Cloning large repositories may consume bandwidth and disk space. The above commands use shallow cloning to reduce size.
+The string `ge4f181f` is present in the target kernel’s Linux version string, but no verified AOSP or BlackBerry commit with that identifier was found. The exact ABG366 source and vendor patch delta therefore remain unavailable.
 
+## Transfer limits
+
+ABY299 is a related vendor-family baseline only. Its KGSL source can identify relevant code paths, but it cannot establish the contents or exploitability of ABG366. The exact ABG366 boot image and embedded configuration are documented in `docs/findings.md` findings F-008 through F-010.
