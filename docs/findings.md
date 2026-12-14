@@ -158,4 +158,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **The CVE-2021-1905-related close pattern is connected to the exact image’s `mmap` lifecycle, not merely present as an unused function.** This still does not prove multiple-VMA timing, reference-count failure, use-after-free, memory corruption, or temporary root.
 - **Safety boundary:** Only offline ELF data decoding and AArch64 disassembly were performed. No mmap, ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
 
+## F-021 — Exact ABG366 shared mapping state matches the pre-fix race shape
+
+- **State check:** In the exact `get_mmap_entry` disassembly, the shared `entry->memdesc.useraddr` field (entry offset `0x20` in the recovered layout) is tested and a nonzero value returns `-EBUSY`; a successful lookup returns a referenced `kgsl_mem_entry`.
+- **VMA/reference sequence:** The exact `kgsl_mmap` path stores the entry in `vma->vm_private_data`; `kgsl_gpumem_vm_open` atomically increments the entry reference; and `kgsl_gpumem_vm_close` stores zero to the same shared `useraddr` field before atomically dropping a reference. The related ABY299 source expresses the same sequence in `kgsl.c`.
+- **Assessment:** **ABG366 contains the complete pre-fix shared-state sequence associated with the CVE-2021-1905 race description.** This supports a target-specific vulnerable-code assessment, but not a successful race, use-after-free, arbitrary memory access, privilege escalation, or temporary root. The missing evidence is runtime scheduling/allocation behavior and a safe, authorized reproduction—which remains outside the current approval scope.
+- **Safety boundary:** Only offline ELF disassembly and comparison with the already-held related source were performed. No race, mmap, ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
+
 ## Evidence rules
