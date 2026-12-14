@@ -131,4 +131,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **The relevant handlers are compiled into the exact ABG366 image.** This narrows the remaining reachability question, but does not prove that a particular ioctl number dispatches to them under the active KGSL file operations, that user-controlled arguments pass validation, or that the code yields a memory-corruption or privilege-escalation primitive. The policy result in F-015 supports basic device access, but is not a runtime ioctl test.
 - **Safety boundary:** Only offline ELF symbol inspection and disassembly were performed. No ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
 
+## F-017 — Exact ABG366 KGSL file-operations and ioctl dispatch
+
+- **File-operations evidence:** In the recovered ELF, the `kgsl_fops` object contains pointers to `kgsl_ioctl` (`0xffffffc00051d50c`) and `kgsl_compat_ioctl` (`0xffffffc00052e2bc`); its other relevant entries point to `kgsl_mmap`, `kgsl_open`, and `kgsl_release`. This statically connects the device’s file-operations object to the generic KGSL ioctl path.
+- **Dispatch evidence:** The `kgsl_ioctl_funcs` table begins at `0xffffffc000dde838`. Its decoded entries include command `0xc0300915` at index `0x15`, targeting `kgsl_ioctl_map_user_mem`, and command `0xc0200948` at index `0x48`, targeting `kgsl_ioctl_gpuobj_import`. The `kgsl_ioctl` disassembly passes this table and length `0x4d` to the generic helper, which indexes by the ioctl number field before invoking the selected function.
+- **Assessment:** **The relevant vulnerable-code routes are statically connected from KGSL file operations through generic ioctl dispatch in the exact ABG366 image.** This is materially stronger than symbol presence alone. It still does not establish that `/dev/kgsl-3d0` is present on the running phone, that a caller’s arguments pass all checks, that the required race or memory conditions are achievable, or that the route provides temporary root.
+- **Safety boundary:** This was offline ELF data decoding and disassembly only. No ioctl, application, exploit, fuzzing, or physical-device interaction was performed.
+
 ## Evidence rules
