@@ -17,6 +17,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Identified a separate public **BBB100-3 / Android 7.1.1** research project reporting a GPU driver issue, not a root result for our target.
 - Located the official BlackBerry MSM8953 source branch `msm8953/ABY299` at commit `a3ca3a86…`. It includes BBB100-1 board support, kernel 3.18.71, and KGSL, but no public `ABG366` branch was found.
 - Static review of the ABY299 KGSL source found the code pattern described for CVE-2021-1905: `kgsl_gpumem_vm_close()` clears shared `useraddr` state without the later locking/accounting changes. This is a related-source observation only; ABG366 applicability remains unverified.
+- Located a public HalabTech record for `bbry_qc8953_autoloader_user-common-ABG366` (1.95 GB). It is a firmware archive lead, not kernel source; its contents and hashes remain unverified because the direct download endpoint returned HTTP 403/Cloudflare challenge.
 
 Details and sources: [findings](docs/findings.md).
 
@@ -32,8 +33,8 @@ Details and sources: [findings](docs/findings.md).
 **Resolve the ABG366-versus-ABY299 source delta**:
 
 * Target: Android 8.1.0, build **ABG366**, kernel **3.18.71‑perf‑ge4f181f** (built 2018‑08‑30).
-* Search remaining public vendor download/archive sources for a tarball or git archive matching ABG366 and the 2018-08-30 kernel build.
-* Obtain a trustworthy ABG366 kernel binary/configuration or source delta if the exact source remains unavailable.
+* Search remaining public vendor download/archive sources for a source archive matching ABG366 and the 2018-08-30 kernel build.
+* Obtain an authorized copy or independently published hash/metadata for the ABG366 firmware lead, then inspect only its kernel metadata or extracted boot image in an isolated analysis workspace.
 * Compare the ABG366-relevant KGSL objects against the ABY299 baseline and the CVE-2021-1905 patch changes; do not infer equivalence from model or kernel version alone.
 * No device interaction or code execution is required for this step.
 

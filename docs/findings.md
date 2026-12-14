@@ -54,4 +54,12 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **Plausible for the ABY299 source; unknown for ABG366.** The finding is a static code comparison, not exploitability proof, not evidence of a root primitive, and not evidence that ABY299 or ABG366 exposes the vulnerable device node to an unprivileged caller. The owner-reported 2018-09-01 patch level predates the public 2021-05-01 fix, but patch dates alone do not prove that the vendor image retained or backported the vulnerable code.
 - **Safety boundary:** No exploit, fuzzing, device interaction, or third-party exploit implementation was used.
 
+## F-007 — Public ABG366 firmware archive (not kernel source)
+
+- **Source:** [HalabTech file record](https://support.halabtech.com/index.php?a=downloads&b=file&id=493588), listed under its [BlackBerry KeyOne firmware directory](https://support.halabtech.com/index.php?a=downloads&b=folder&id=129132).
+- **Direct observations:** The record names `bbry_qc8953_autoloader_user-common-ABG366`, categorizes it as BlackBerry KeyOne firmware, gives a recorded date of 2021-07-23, and reports a 1.95 GB file size. The page exposes no kernel source tree, source archive, hash, boot-image listing, or kernel commit.
+- **Match assessment:** **Exact-build firmware lead, not an exact kernel-source match.** The filename matches the target build label, but the record alone does not establish which product variants are included or prove that its kernel is the owner-reported BBB100-1 image. The unauthenticated direct download request returned HTTP 403/Cloudflare challenge, so no archive contents were inspected.
+- **Transfer limits:** The archive may contain a boot image from which a kernel release string/configuration could be independently checked if obtained through an authorized, stable source. Until that happens, it cannot establish ABG366 KGSL patch state or source equivalence.
+- **Safety boundary:** No firmware was flashed or connected to a device; no archive contents were downloaded.
+
 ## Evidence rules

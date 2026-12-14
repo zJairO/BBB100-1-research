@@ -11,3 +11,4 @@
 | 2026-12-14 | Treat official `msm8953/ABY299` as the closest vendor comparison source, not an ABG366 substitute. | It matches BlackBerry BBB100/MSM8953 and kernel 3.18.71, but its build label and patch delta differ from ABG366. |
 | 2026-12-14 | Record the CVE-2021-1905 KGSL pattern as plausible in ABY299 and unknown in ABG366. | The related source shows the pre-fix mapping-state pattern, while exact target source and binary equivalence are unavailable. |
 | 2026-12-14 | Use AI-PEF snapshot `22dc1a1f0d4dab7269c5d82c0881b07c31ba4019` as the verified task-start policy evidence. | The authenticated `zJairO/AI-PEF:main` reference was resolved before repository work and read from that same snapshot. |
+| 2026-12-14 | Treat the public ABG366 autoloader record as a firmware lead, not source or patch evidence. | The record matches the build label but exposes no contents, hashes, kernel metadata, or source, and its download endpoint returned HTTP 403/Cloudflare challenge. |
