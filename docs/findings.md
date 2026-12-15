@@ -244,3 +244,9 @@ The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is 
 ## F-033 — GOAL 007–008 bounded decision
 
 The minimum useful physical follow-up is a separately approved valid in-range VMA lifecycle observation. GOAL 007 does not authorize execution. Consolidated classification remains unresolved for CVE-2021-1905 and CVE-2020-11261, and temporary root was not demonstrated.
+
+## F-034 — GOAL 009 allocation succeeds; single VMA attempt stops at EACCES
+
+- **Method:** Under the explicit one-session GOAL 009 authorization, a disposable `untrusted_app_25` process performed exactly one documented 4096-byte `IOCTL_KGSL_GPUMEM_ALLOC_ID` request, one file-backed writable `mmap` attempt using the returned ID offset, normal ID-based free, and close. No retry, malformed input, race, or exploit operation was used.
+- **Direct result:** Allocation succeeded with `id=1`, `gpuaddr=0x300000`, and `mmapsize=4096`; the address is in the exact reconstructed compatible interval. The one `mmap` returned `EACCES` (`errno=13`), and no device VMA was established. ID free and close succeeded.
+- **Assessment:** The allocation route is application-reachable and accepts a valid in-range request. The VMA lifecycle is **inconclusive**, because the diagnostic opened the descriptor read-only while requesting a writable mapping; the result is consistent with a generic file-permission boundary before driver VMA creation. The app was removed and post-test device health was verified. A permission-correct rerun requires new authorization.

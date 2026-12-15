@@ -103,6 +103,12 @@ Some properties may be blank or unavailable. A blank result must remain unknown.
 
 No commands above execute exploits, elevate privileges, or write partitions.
 
+## GOAL 009 controlled allocation/VMA attempt — 2026-12-15
+
+The exact target passed the preflight identity, SELinux, KGSL-node, boot-complete, and ADB-health checks. A disposable ordinary application in `u:r:untrusted_app_25:s0:c512,c768` (UID `10199`) opened the node and issued exactly one documented `IOCTL_KGSL_GPUMEM_ALLOC_ID` request for 4096 bytes. Allocation succeeded with sanitized result `id=1`, `gpuaddr=0x300000`, and `mmapsize=4096`; this address is inside the reconstructed compatible interval. The application made exactly one file-backed writable `mmap` attempt using the returned ID offset, and it returned `EACCES` (`errno=13`). It then freed the allocation by ID and closed the descriptor successfully. No device VMA was created, so no VMA callback or teardown was exercised.
+
+The diagnostic used a read-only device descriptor while requesting a writable mapping; therefore this single `EACCES` is consistent with a generic file-permission boundary and does not establish driver `mmap` reachability. The app was removed, package/process absence was verified, SELinux remained `Enforcing`, the node remained present, and no reboot, hang, warning, ANR, or persistent change was observed. No retry is authorized by GOAL 009. Temporary root remains unverified.
+
 ## Comparison rule
 
 Only compare a candidate vulnerability to this BBB100-1 after gathering the **actual** profile; matching the Android major version alone is insufficient.
