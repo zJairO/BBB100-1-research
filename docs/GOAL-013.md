@@ -1,12 +1,12 @@
 # GOAL 013 — Research direction and root feasibility
 
-**Status:** COMPLETE — no new route currently has stronger evidence than the bounded KGSL validation path.
+**Status:** COMPLETE — no new route currently has stronger evidence than the completed bounded KGSL validation path.
 
 ## Route decision
 
 | Candidate | Current classification | Minimum missing evidence | Direction |
 | --- | --- | --- | --- |
-| CVE-2021-1905 / KGSL VMA lifetime | **Unresolved** | One permission-correct ordinary VMA lifecycle, then separately approved security-impact evidence if warranted. | Keep at GOAL 011 gate. |
+| CVE-2021-1905 / KGSL VMA lifetime | **Unresolved** | Security-impact evidence beyond one normal lifecycle; callback-level and race behavior remain unverified. | Do not repeat GOAL 011; require a new bounded question. |
 | CVE-2020-11261 / KGSL SVM range | **Unresolved** | Exact source/patch delta or a separately approved target-specific security-impact observation. | Do not infer impact from the normal GPU allocation test. |
 | CVE-2020-11239 / KGSL ION | **Ruled out within reviewed transfer scope** | An exact ABG366 match to the published 4.14/post-4.12 ION sequence. | No further priority without new code evidence. |
 | CVE-2018-5838 / OpenGL ES | **Unresolved, low priority** | A target-specific affected component and patch correspondence. | Do not test without new evidence. |
@@ -21,4 +21,4 @@ No genuinely new public vulnerability record was found that is more target-speci
 
 ## Recommendation
 
-Do not switch to a speculative vulnerability chain. Keep the project at the single permission-correct VMA reachability gate, pending explicit owner authorization. If that authorization is not granted, retain the current unresolved assessment and continue only exact-source or patch-delta research. Temporary root has not been demonstrated and feasibility has not materially changed.
+Do not switch to a speculative vulnerability chain. The single permission-correct VMA reachability test is complete; pause physical research unless exact ABG366 source/patch evidence or a new independently justified bounded question appears. Temporary root has not been demonstrated and feasibility remains unresolved.

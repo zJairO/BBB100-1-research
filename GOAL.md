@@ -64,6 +64,10 @@ Details and sources: [findings](docs/findings.md).
 * GOAL 014 verified local artifact provenance and exact-ELF inspection; only fresh kernel-to-ELF reconstruction is `BLOCKED` because `vmlinux-to-elf` is unavailable.
 * GOALS 015–016 completed function-level patch audits: both CVE-2021-1905 fix themes are not observed, and the CVE-2020-11261 endpoint-check pattern remains present; runtime impact is unresolved.
 * GOALS 017–018 completed an independent audit and consolidated decision; no conclusion supports exploitability or temporary root.
+* GOAL 019 consolidated GOAL 011: one normal VMA lifecycle is verified, but individual callback execution and any lifetime failure are not independently proven.
+* GOAL 020 assessed CVE-2021-1905 as an exact-image pre-fix-shaped candidate with unresolved security impact.
+* GOAL 021 assessed CVE-2020-11261 as an exact-image endpoint-check candidate with unresolved security impact beyond normal behavior.
+* GOAL 022 classified both candidates as unresolved and found no justification to repeat GOAL 011 or escalate to a race, malformed input, corruption, or privilege test.
 
 ## Evidence-based feasibility assessment
 
@@ -75,7 +79,7 @@ Details and sources: [findings](docs/findings.md).
 - **Privilege boundary:** The exact compiled SELinux policy permits basic character-device operations from standard app and shell domains for `gpu_device`; runtime probes confirm both shell and ordinary-app open/map behavior. Privilege impact and escalation remain untested.
 - **Other candidates:** CVE-2018-5838 remains an advisory lead without target-specific binary proof. CVE-2020-11239 is not directly transferable from its analyzed 4.14/post-4.12 ION path. BBB100-2 and BBB100-3 reports remain different-build claims.
 
-The minimum additional evidence to change this conclusion is either (a) an exact ABG366 source/patch-bearing snapshot that resolves vendor deltas, or (b) a separately approved controlled test of the remaining mmap/VMA lifecycle behavior and its security impact. A valid one-page map is now verified from both `shell` and `untrusted_app`; the returned-address `mmap` and explicit free paths are rejected by the exact range gate, but no VMA race or privilege-impact test has been attempted.
+The minimum additional evidence to change this conclusion is either (a) an exact ABG366 source/patch-bearing snapshot that resolves vendor deltas, or (b) a newly justified, separately bounded observation of security-relevant lifecycle behavior. The normal VMA reachability test is complete and must not be repeated. A valid one-page map is verified from both `shell` and `untrusted_app`; the returned-address `mmap` and explicit free paths are rejected by the exact range gate, but no VMA race or privilege-impact test has been attempted.
 
 ## Completion criteria
 
@@ -92,5 +96,5 @@ Do not conflate lack of proof with proof of impossibility. Never declare root ac
 Development and documentation can proceed autonomously. Physical-device exploitation, aggressive fuzzing, partition changes, EDL/flashing, or bootloader changes require explicit approval. Public pushes must not disclose sensitive artifacts or unpublished actionable vulnerabilities.
 
 ## Next action
-- GOAL 011 is `COMPLETE` after one bounded permission-correct VMA execution under the owner standing physical-testing authorization dated 2026-12-15 (see `AGENTS.md`). Normal VMA reachability is verified; the result does not imply exploitability or root, and it does not override separately protected operations.
+- Phase III GOALS 019–022 are `COMPLETE`. Preserve the unresolved classification and continue only if exact ABG366 source/patch evidence or a newly documented, independently bounded non-destructive question appears. Do not repeat GOAL 011 or begin race, malformed-input, corruption, privilege, or root testing from the current evidence.
 

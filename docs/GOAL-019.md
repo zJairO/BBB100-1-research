@@ -1,6 +1,6 @@
 # GOAL 019 — Runtime evidence consolidation
 
-**Status:** `PLANNED`
+**Status:** `COMPLETE` — GOAL 011 is reconciled as normal VMA-path reachability; security impact remains unresolved.
 
 ## Technical question
 
@@ -49,3 +49,21 @@ device property, or evidence not present in the repository.
 
 An updated GOAL 019 record plus synchronized `GOAL.md`, `docs/findings.md`, and
 `docs/decisions.md` entries where required.
+
+## Consolidated result
+
+GOAL 011 completed one ordinary-app allocation, writable device `mmap`,
+`munmap`, ID-based free, and close on the exact ABG366 target. This verifies
+that the tested normal KGSL VMA path accepted the corrected descriptor mode and
+that ordinary teardown completed. The probe did not instrument or independently
+observe each `vm_open`, `vm_close`, or `vm_fault` callback. Static function
+pointer and disassembly evidence connects those callbacks to the path, but a
+successful mapping is not proof of a particular callback's individual
+execution, much less of a lifetime failure.
+
+The remaining questions are whether the shared-state sequence can produce a
+security-relevant lifetime failure under an untested schedule or VMA topology;
+whether the SVM endpoint-check asymmetry has a security consequence beyond the
+observed normal map; and whether either route yields memory corruption,
+arbitrary access, privilege escalation, or temporary root. None is answered by
+the existing observation.

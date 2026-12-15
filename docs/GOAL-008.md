@@ -1,6 +1,6 @@
 # GOAL 008 — Consolidated technical assessment
 
-**Status:** COMPLETE — temporary root remains unresolved.
+**Status:** COMPLETE — temporary root remains unresolved; GOAL 011 later verified one normal VMA lifecycle.
 
 | Route | Classification within this scope | Basis |
 | --- | --- | --- |
@@ -16,10 +16,10 @@
 - The exact target is BBB100-1 / ABG366 with the documented Android 8.1 and 3.18.71 profile.
 - `/dev/kgsl-3d0` is reachable by an ordinary `untrusted_app` under the observed policy.
 - One valid page-sized address/SVM `MAP_USER_MEM` request succeeds from that app.
-- The tested returned-address device `mmap` returns `EINVAL` before a VMA is created.
-- Exact-ELF analysis connects the handlers, range checks, VMA callbacks, and reference-state sequence.
+- The earlier returned-address device `mmap` returns `EINVAL` before a VMA is created for that SVM address; GOAL 011 separately verifies one valid ID-based VMA creation.
+- Exact-ELF analysis connects the handlers, range checks, VMA callbacks, and reference-state sequence; the successful VMA observation does not individually instrument callback execution.
 - No test produced `uid=0`, a privileged shell, arbitrary kernel memory access, or a persistent firmware change.
 
 ## Decision
 
-Temporary root has **not** been demonstrated. The justified next action is to keep physical validation at the GOAL 007 authorization gate and, if separately approved, execute only the minimum lifecycle test first. Documentation completion is not exploit completion.
+Temporary root has **not** been demonstrated. The justified next action is offline consolidation or a newly justified bounded question; GOAL 011 must not be repeated and documentation completion is not exploit completion.

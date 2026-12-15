@@ -1,6 +1,6 @@
 # GOAL 020 — CVE-2021-1905 security assessment
 
-**Status:** `PLANNED`
+**Status:** `COMPLETE` — pre-fix-shaped state and normal VMA reachability are confirmed; security impact is unresolved.
 
 ## Technical question
 
@@ -50,3 +50,19 @@ observation that was not collected.
 
 A target-specific CVE-2021-1905 assessment with a precise unresolved/rule-out
 boundary and any justified next evidence requirement.
+
+## Assessment result
+
+The exact image shows the two compared pre-fix themes: `vm_close` clears the
+shared `useraddr` state before dropping one entry reference, and the recovered
+shared-state reads/writes show no observed locking or shared-VMA accounting.
+The exact `kgsl_mmap` path installs the VMA operation table, and GOAL 011
+confirms one normal VMA creation and teardown from `untrusted_app_25`.
+
+Classification: **unresolved security impact**. The evidence does not establish
+a use-after-free, bad reference count, memory corruption, arbitrary access,
+privilege escalation, or root. It also does not prove individual callback
+execution beyond the indirect static connection and successful VMA outcome.
+The missing evidence is a safe, separately justified observation of the
+security-relevant lifetime behavior; no race or trigger is authorized by this
+assessment.

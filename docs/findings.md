@@ -222,11 +222,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Direct result:** The map succeeded; the device-file `mmap` returned `-1` with `errno=22 (EINVAL)`. The ordinary anonymous-page `munmap` and file `close` succeeded. The package and process were absent after uninstall; SELinux remained `Enforcing` and `/dev/kgsl-3d0` remained present with `gpu_device` context and mode `0666`.
 - **Assessment:** **The exact range gate is application-observable and rejects the returned CPU VA before a KGSL VMA is created.** This is consistent with F-027 and narrows the tested path; it neither rules out all valid KGSL mappings nor proves or disproves the separate CVE-2021-1905 lifecycle candidate.
 
-## F-030 — Exact ABG366 VMA lifecycle is connected but not runtime-exercised
+## F-030 — Exact ABG366 VMA lifecycle connection and callback-evidence limit
 
 - **Direct disassembly:** `get_mmap_entry` at `0xffffffc0005125d8` first tries `kgsl_sharedmem_find_id`, then falls back to `kgsl_sharedmem_find` on `pgoff << PAGE_SHIFT`; it checks memory callbacks, shared `useraddr`, and VMA length before returning a referenced entry. `kgsl_mmap` at `0xffffffc000512a04` stores the entry in VMA private data, installs the exact `kgsl_gpumem_vm_ops` table, and writes the VMA start to shared `useraddr`.
 - **Callback sequence:** `kgsl_gpumem_vm_open` at `0xffffffc00050f414` increments the entry reference; `kgsl_gpumem_vm_close` at `0xffffffc000511914` clears shared `useraddr` before decrementing and possibly destroying the entry. This is the target-specific pre-fix race-shaped sequence.
-- **Assessment:** **The lifecycle is statically connected and remains a plausible CVE-2021-1905 research candidate, but no VMA callback ran in the authorized app probe.** The returned CPU VA was rejected by the range gate first; multiple VMAs, timing, use-after-free, memory corruption, privilege escalation, and temporary root remain unverified.
+- **Assessment:** **The lifecycle is statically connected, and GOAL 011 later verified one valid ID-based VMA creation and teardown.** That probe did not individually instrument `vm_open`, `vm_close`, or `vm_fault`; callback execution is therefore not independently proven by telemetry. Multiple VMAs, timing, use-after-free, memory corruption, privilege escalation, and temporary root remain unverified.
 
 ## F-031 — GOAL 005 vulnerability and mitigation matrix
 
@@ -249,7 +249,7 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Method:** After read-only diagnostics showed no pending package session and a healthy target, one identical reinstall attempt was made with a 45-second host timeout. No APK parameter, device setting, or test operation was changed.
 - **Direct result:** The installer timed out with status `124`; `pm path`, package listing, and process checks showed no `com.zjairo.goal011`. The application did not launch and no KGSL request was issued.
 - **Health:** ADB remained usable; boot completion stayed `1`, SELinux stayed `Enforcing`, `/dev/kgsl-3d0` remained present, and uptime advanced normally.
-- **Assessment:** The installation/transport blocker is reproducible within two bounded attempts. GOAL 011 remains inconclusive for VMA reachability; no additional retry is justified without diagnosing the device-side prompt or package-installer path.
+- **Assessment at that stage:** The installation/transport blocker was reproducible within two bounded attempts. The later corrected run is recorded in F-044; no interpretation of this historical failed setup attempt overrides that completed result.
 
 ## F-043 — First launch failed before native code due to APK packaging
 
@@ -262,6 +262,18 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Direct result:** Allocation succeeded with `id=1`, `gpuaddr=0x300000`, and `mmapsize=4096`. The device `mmap` returned success, followed by successful `munmap`, free, and close. The UI capture completed and displayed the sanitized return values.
 - **Cleanup and health:** The app was force-stopped and uninstalled. Package/process absence was verified; the device remained boot-complete with SELinux `Enforcing`, `/dev/kgsl-3d0` present, and no bounded kernel-health indicator.
 - **Assessment:** **Normal KGSL VMA reachability is verified from an ordinary app.** This narrows the prior `EACCES`/`EINVAL` results to their tested parameters and confirms no failure at the normal VMA path under the corrected descriptor mode. It does not demonstrate the CVE-2021-1905 race, memory corruption, privilege escalation, or temporary root.
+
+## F-045 — GOALS 019–021 runtime and candidate assessments consolidated
+
+- **GOAL 019:** GOAL 011 establishes one normal allocation-to-VMA-to-teardown lifecycle from `untrusted_app_25`. It does not individually instrument VMA callbacks, and it does not establish a lifetime failure.
+- **GOAL 020:** The exact ABG366 image retains the compared pre-fix CVE-2021-1905 shared-state/reference pattern. Normal VMA reachability is verified, but security impact, race behavior, corruption, and privilege effect remain unresolved.
+- **GOAL 021:** The exact image retains the CVE-2020-11261-associated endpoint-check pattern. The normal map and range-gate observations do not establish a malformed-range consequence or security impact.
+- **Assessment:** Both exact-image candidates remain **unresolved**. No root, memory corruption, arbitrary access, or working exploit has been demonstrated.
+
+## F-046 — GOAL 022 technical decision
+
+- **Classification:** CVE-2021-1905 and CVE-2020-11261 remain unresolved with the evidence gaps stated in GOALS 020–021. CVE-2020-11239 remains ruled out only within the reviewed transfer scope; later/different-variant leads remain non-proof for BBB100-1.
+- **Research direction:** Further work is justified only after exact ABG366 source/patch evidence or a newly documented, independently bounded non-destructive question. The successful GOAL 011 test must not be repeated, and no race, malformed input, corruption, or privilege test is justified by the current evidence.
 
 ## F-032 — GOAL 006 alternative-route assessment
 
