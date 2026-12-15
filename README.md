@@ -37,6 +37,7 @@ Research into the feasibility of **temporary root from the running Android envir
 - [GOAL 029](docs/GOAL-029.md) — CVE-2021-1905 race won (fair barrier).
 - [GOAL 030](docs/GOAL-030.md) — CVE-2021-1905 UAF trigger attempt.
 - [GOAL 031](docs/GOAL-031.md) — CVE-2021-1905 multi-racer UAF trigger.
+- [CVE-2021-1905 root-cause review](docs/analysis/CVE-2021-1905-root-cause-review.md) — defensive upstream RCA, patch invariants, lifecycle accounting, mitigations, and ABG366 relevance.
 - [Agent instructions](AGENTS.md) — operational boundaries for autonomous work.
 - [Device profile](docs/device.md) — sanitized owner-provided ADB properties and remaining unknowns.
 - [Research findings](docs/findings.md) — public evidence and applicability assessments.
