@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 014–018 completed offline except for GOAL 014's explicitly blocked fresh converter rerun; GOAL 011 was attempted once under the owner standing device-test policy but stopped before launch when APK installation blocked. **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 014–018 completed offline except for GOAL 014's explicitly blocked fresh converter rerun; GOAL 011 had two bounded installation attempts, both stopped before launch when APK installation blocked. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -59,7 +59,7 @@ Details and sources: [findings](docs/findings.md).
 * The consolidated assessment preserves the unresolved root status.
 * One authorized lifecycle attempt was prepared but stopped before launch because APK installation blocked; the remaining permission-correct VMA question is still untested.
 * GOAL 010's offline permission assessment is complete; no new physical operation was performed.
-* GOAL 011 was attempted once under standing authorization but is `ABORTED / INCONCLUSIVE` because APK installation blocked before launch; no KGSL operation ran.
+* GOAL 011 is `ABORTED / INCONCLUSIVE` after two bounded installation attempts blocked before launch; no KGSL operation ran.
 * STAGE A for GOALS 014–018 is complete and published in the roadmap; all five new GOAL records are initially `PLANNED`.
 * GOAL 014 verified local artifact provenance and exact-ELF inspection; only fresh kernel-to-ELF reconstruction is `BLOCKED` because `vmlinux-to-elf` is unavailable.
 * GOALS 015–016 completed function-level patch audits: both CVE-2021-1905 fix themes are not observed, and the CVE-2020-11261 endpoint-check pattern remains present; runtime impact is unresolved.
@@ -92,5 +92,5 @@ Do not conflate lack of proof with proof of impossibility. Never declare root ac
 Development and documentation can proceed autonomously. Physical-device exploitation, aggressive fuzzing, partition changes, EDL/flashing, or bootloader changes require explicit approval. Public pushes must not disclose sensitive artifacts or unpublished actionable vulnerabilities.
 
 ## Next action
-- GOAL 011 is `ABORTED / INCONCLUSIVE` after one blocked APK installation under the owner standing physical-testing authorization dated 2026-12-15 (see `AGENTS.md`). The permission-correct VMA path remains untested; this does not imply VMA reachability or root, and it does not override separately protected operations.
+- GOAL 011 is `ABORTED / INCONCLUSIVE` after two bounded APK installation timeouts under the owner standing physical-testing authorization dated 2026-12-15 (see `AGENTS.md`). The permission-correct VMA path remains untested; this does not imply VMA reachability or root, and it does not override separately protected operations.
 

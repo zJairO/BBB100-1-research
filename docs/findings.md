@@ -244,6 +244,13 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Health:** The target remained connected and boot-complete, with the expected model/build, SELinux `Enforcing`, `/dev/kgsl-3d0` present, and no bounded kernel-log health indicator. No VMA was created.
 - **Assessment:** **Inconclusive for VMA reachability.** The stop condition is an installation/transport issue, not a driver result. Temporary root remains unverified.
 
+## F-042 — Repeated bounded installation attempts still do not reach GOAL 011
+
+- **Method:** After read-only diagnostics showed no pending package session and a healthy target, one identical reinstall attempt was made with a 45-second host timeout. No APK parameter, device setting, or test operation was changed.
+- **Direct result:** The installer timed out with status `124`; `pm path`, package listing, and process checks showed no `com.zjairo.goal011`. The application did not launch and no KGSL request was issued.
+- **Health:** ADB remained usable; boot completion stayed `1`, SELinux stayed `Enforcing`, `/dev/kgsl-3d0` remained present, and uptime advanced normally.
+- **Assessment:** The installation/transport blocker is reproducible within two bounded attempts. GOAL 011 remains inconclusive for VMA reachability; no additional retry is justified without diagnosing the device-side prompt or package-installer path.
+
 ## F-032 — GOAL 006 alternative-route assessment
 
 The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is tied to the published 4.14/post-4.12 ION path, CVE-2018-5838 lacks an ABG366 component/fix match, CVE-2023-33107 is a much later advisory with no ABG366 correspondence, and BBB100-2/BBB100-3 reports are different variants. The exact-image KGSL candidates remain unresolved; no payload or active test was performed.
