@@ -18,6 +18,18 @@ Public documentation research; repository maintenance; local static analysis; sa
 
 Read-only ADB interrogation is authorized **only when the current task needs the phone**. Review output for identifiers before storage.
 
+## Standing owner authorization — physical target research (2026-12-15)
+
+The owner explicitly authorizes **physical security research tests on their own BlackBerry KEYone BBB100-1 / ABG366**, including normal ADB diagnostics, disposable application probes, valid KGSL operations, and **bounded active security validation** where justified by a documented hypothesis. This standing authorization applies to current and future research GOALs on this exact device. A new owner permission request is **not required for each controlled, non-destructive test**, including the permission-correct GOAL 011 VMA test. Authorization is not proof that a test is technically safe or that root is feasible.
+
+Before **every** physical test, document the specific research question, affected device/build, expected operations, risk level, attempt/time bounds, stop conditions, and cleanup. Confirm the exact connected device, usable ADB, its baseline state, and a practical backup/recovery plan appropriate to the risk. Prefer the smallest reproducible operation; do not run unattended stress loops or silently widen a test after a failure.
+
+During testing, stop upon any unexpected crash, hang, reboot, disconnection, kernel warning, cross-process impact, or indication of data loss. Record the result and investigate offline before considering any new physical attempt.
+
+After **every** physical test — successful, negative, aborted, or inconclusive — update the relevant `docs/GOAL-NNN.md` with the date, sanitized device and app context, authorization scope, exact test limits, observations, cleanup, post-test health, and remaining uncertainty. Record meaningful conclusions in `docs/findings.md` and decisions in `docs/decisions.md`. Do not publish private identifiers, raw sensitive logs, payloads, or unreviewed exploit details. Never claim a test was run when it was only prepared.
+
+This standing approval supersedes earlier per-test `WAITING_FOR_APPROVAL` language **only for controlled tests within this scope**. It does not authorize unsafe expansion of a previously bounded test or operations on another device.
+
 ## Execution Reliability
 
 - **Verify tool outputs**: After each tool call, check the exit code and, if applicable, confirm that the output matches expected patterns or non-empty results. Do not proceed if verification fails.
@@ -28,16 +40,17 @@ Read-only ADB interrogation is authorized **only when the current task needs the
 
 These practices help maintain reproducibility, traceability, and safety throughout the development lifecycle.
 
-## Require explicit approval
+## Separately protected actions
 
-- Running any exploit or active fuzzing on the physical phone.
-- Firmware flashing, EDL, partition or bootloader changes.
-- Destructive, persistence-oriented, or device-instability-prone operations.
-- Publicly releasing sensitive dumps, private identifiers, credentials, unreviewed exploit code, or unpublished actionable vulnerability details.
+Standing physical-test authorization does **not** extend to:
 
-Do not copy third-party exploit source into this public repository by default. Use links and high-level assessments instead. Keep sensitive material outside Git or in ignored local paths.
+- Firmware flashing, EDL, bootloader unlocking, partition writes, factory resets, or intentional data erasure.
+- Persistent root installation, security-policy changes, or other permanent system modifications.
+- Unbounded fuzzing, uncontrolled crash loops, deliberate device damage, or operations with a material risk of irreversible loss.
+- Testing unrelated devices, third-party accounts, or accessing private user data outside the research scope.
+- Public release of private dumps, credentials, identifiers, unpublished actionable vulnerabilities, or unreviewed exploit material.
 
-Direct-`main` authorization never overrides these restrictions.
+These require a **separate, specific owner decision**. Do not copy third-party exploit source into this public repository by default. Use links and high-level assessments instead. Keep sensitive material outside Git or in ignored local paths. Direct-`main` authorization never overrides these restrictions.
 
 ## Maintain
 
