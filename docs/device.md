@@ -2,6 +2,8 @@
 
 **Evidence:** Owner-provided terminal transcript of read-only ADB output, recorded on **2026-12-09**. Information was supplied in conversation; the repository agent did **not** independently access the phone. The locally saved raw report remains on the owner's machine under the Git-ignored `private/` directory and is not uploaded here.
 
+**Additional evidence:** A direct read-only ADB interrogation of the owner's connected BBB100-1 was performed on **2026-12-15**. The device serial was used only for command targeting and is not recorded here. No ioctls, exploit code, fuzzing, or writes were performed.
+
 ## ADB-reported profile (sanitized)
 
 | Field | Reported value |
@@ -27,10 +29,25 @@
 
 - Exact matching public vendor kernel source tree, patch delta, and configuration.
 - Whether the confirmed pre-fix KGSL code patterns are exploitable or mitigated by runtime behavior/vendor changes outside the recovered functions.
+- Whether the relevant KGSL ioctls accept the required arguments and whether the mapped-VMA race or SVM range behavior has security impact on this build.
 - Verified Boot state beyond the reported flash-lock property.
 - Reproducible, authorized proof of any temporary root escalation.
 
 **Important:** Android release and kernel version alone do not establish vulnerability. Published BBB100-2 / BBB100-3 results use different builds and must not be treated as verified on ABG366.
+
+## Direct read-only ADB observations — 2026-12-15
+
+The connected device independently reported the same target identity: `BBB100-1`, `bbb100`, `ABG366`, Android `8.1.0` / API `27`, kernel `3.18.71-perf-ge4f181f` built **2018-08-30**, security patch `2018-09-01`, and SELinux `Enforcing`. `ro.boot.flash.locked` reported `1`; verified-boot state properties were blank and remain unknown.
+
+The KGSL device is present at runtime:
+
+- `/dev/kgsl-3d0` exists as a character device with mode `0666`, owner/group `system:system`, SELinux context `u:object_r:gpu_device:s0`, and major/minor `239,0`.
+- `/proc/devices` reports major `239` as `kgsl`.
+- `/sys/class/kgsl/kgsl-3d0` exists and links to the Qualcomm KGSL platform device.
+- `/dev/kgsl` and `/dev/dri/card0` were absent in the same shell listing. The KGSL target node is specifically `/dev/kgsl-3d0`.
+- Reading `/sys/class/kgsl/kgsl-3d0/dev` as the `shell` domain returned `Permission denied`; this does not affect the observed device-node metadata.
+
+These observations establish runtime node exposure and its mode/context, but not successful `open(2)`, ioctl argument acceptance, race behavior, memory corruption, privilege escalation, or temporary root.
 
 ## Read-only inspection when needed
 
