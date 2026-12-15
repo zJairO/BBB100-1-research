@@ -378,3 +378,10 @@ The independent audit confirms provenance, exact function identities, normal app
 - **Method:** A disposable static AArch64 probe repeated condition 1 plus the fair-barrier race up to 256 times and, on the first double-success, was designed to free the allocation in the parent before closing the parent VMAs while the child VMA was still alive.
 - **Direct result:** no iteration produced a double-success; each iteration had exactly one winner and the other side returned `EBUSY`. The process finished cleanly, post-test health remained normal, and the probe was removed.
 - **Assessment:** the UAF trigger was not reached because the race was not won in this run. The race is probabilistic (GOAL 029 won at iteration 29); more racers or more attempts would be needed. No kernel fault or root result was observed.
+
+## F-057 — CVE-2021-1905 exploitation primitive in the exact ABG366 image
+
+- **`kgsl_gpumem_vm_fault` (`0xffffffc00050f45c`):** loads `entry = vma->vm_private_data`, then `entry->memdesc.ops` at entry offset `0x58`, then `ops->vmfault` at ops offset `0x8`, and performs an indirect call (`blr`) to it. A freed and reallocated `kgsl_mem_entry` therefore yields a controlled indirect call through a fake `memdesc.ops` table.
+- **`kgsl_mem_entry_destroy` (`0xffffffc000511474`):** calls `kgsl_sharedmem_free(&entry->memdesc)` (memdesc at entry offset `0x8`) and then `kfree(entry)`, so the object is a reallocatable slab allocation.
+- **`kgsl_gpumem_vm_close` (`0xffffffc000511914`):** writes `entry->memdesc.useraddr = 0` at offset `0x20`, then atomically decrements the entry kref at offset `0x0`; an underflow traps with `brk #0x800` (kernel BUG).
+- **Primitive:** the race can free `kgsl_mem_entry` while a stale VMA still references it. Reclaiming the slab object with a controlled `memdesc.ops` and faulting the stale VMA reaches the `blr ops->vmfault` indirect call — the standard function-pointer hijack for kernel execution. This is identified from disassembly only and has not been weaponized.
