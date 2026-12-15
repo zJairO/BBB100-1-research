@@ -176,8 +176,9 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 ## F-023 — Exact map-user-memory handler separates address and DMA-BUF branches
 
 - **Direct disassembly:** The exact `kgsl_ioctl_map_user_mem` loads the user-memory type from the request, compares the normalized value against the address and ION/DMA-BUF cases, and conditionally calls `kgsl_setup_anon_useraddr` or `kgsl_setup_dmabuf_useraddr`. The address branch is the one that reaches the SVM path documented in F-018/F-019; the DMA-BUF branch follows a separate attachment/setup path.
+- **SVM condition:** The exact `kgsl_setup_anon_useraddr` rejects zero or non-page-aligned size/offset combinations. It tests the memory-descriptor CPU-map flag (the related ABY299 header names it `KGSL_MEMFLAGS_USE_CPU_MAP`) before calling `kgsl_mmu_set_svm_region`; when that flag is absent, it follows the anonymous-page setup path instead.
 - **Related-source interpretation:** The ABY299 public header names the corresponding user-memory enum values as `ADDR` and `ION`/`DMABUF`. This labels the branches for analysis only; it does not prove the entire ABG366 request structure or validation logic is source-identical to ABY299.
-- **Assessment:** **The exact binary now has a statically delimited SVM-entry branch, which is sufficient to define the scope of a future authorized behavior test.** No request was constructed or sent, and no conclusion about accepted arguments, memory corruption, or privilege escalation follows from branch presence alone.
+- **Assessment:** **The exact binary now has a statically delimited SVM-entry branch and its key validation gate, which is sufficient to define the scope of a future authorized behavior test.** No request was constructed or sent, and no conclusion about accepted arguments, memory corruption, or privilege escalation follows from branch presence alone.
 - **Safety boundary:** Offline disassembly and comparison with the already-held public header only. No device node was opened and no ioctl, mmap, exploit, or fuzzing was performed.
 
 ## Evidence rules
