@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** ACTIVE — owner-supplied read-only ADB profile reviewed (2026-12-09). **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOAL 003 continues the application-reachability investigation. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -11,7 +11,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 ## Verified progress
 
 - Created the public project repository documentation.
-- Owner-supplied ADB transcript confirms **BBB100-1**, **ABG366**, Android **8.1.0 / API 27**, kernel **3.18.71-perf-ge4f181f** (built **2018-08-30**), and Android security patch **2018-09-01**. The reported ADB session had SELinux **Enforcing** and `uid=2000(shell)`; the reported flash lock property was **1**. The verified-boot-state property was empty (status unknown). This project has **not independently run ADB**.
+- Owner-supplied and independently verified ADB evidence confirms **BBB100-1**, **ABG366**, Android **8.1.0 / API 27**, kernel **3.18.71-perf-ge4f181f** (built **2018-08-30**), and Android security patch **2018-09-01**. The target reports SELinux **Enforcing**, `uid=2000(shell)`, and flash-lock property **1**; the verified-boot-state property was empty (status unknown).
 - Located two separate third-party reports **claiming** temporary root on **BBB100-2**, using distinct vulnerability families. No independent replication was performed by this project.
 - Confirmed public vendor/Android bulletins for selected vulnerability identifiers.
 - Identified a separate public **BBB100-3 / Android 7.1.1** research project reporting a GPU driver issue, not a root result for our target.
@@ -27,10 +27,10 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Decoded the exact `kgsl_iommu_ops` table: its SVM operation entry points to `kgsl_iommu_set_svm_region`. This confirms the concrete IOMMU backend behind the indirect MMU dispatch in the ABG366 image; runtime initialization and caller-controlled conditions remain unverified.
 - Confirmed the exact mapping lifecycle: `kgsl_mmap` assigns the `kgsl_gpumem_vm_ops` table to the VMA, and that table contains `kgsl_gpumem_vm_open`, `kgsl_gpumem_vm_close`, and `kgsl_gpumem_vm_fault`. The CVE-2021-1905-related close function is therefore connected to the mapped-VMA route in the exact image, while race and exploitability remain unverified.
 - Recovered the shared-state sequence in the exact image: `get_mmap_entry` rejects a nonzero `entry->memdesc.useraddr` with `-EBUSY`, `kgsl_mmap` stores the entry in `vma->vm_private_data`, `vm_open` increments the entry reference, and `vm_close` clears the shared `useraddr` before dropping a reference. This confirms the pre-fix race-shaped state transition, but not a reproducible use-after-free or privilege escalation.
-- Direct read-only ADB now confirms the target runtime exposes `/dev/kgsl-3d0` as `0666`, SELinux `gpu_device`, major `239` (`kgsl`), with the exact ABG366 identity and enforcing SELinux profile. This resolves the device-node exposure question without testing `open`, ioctls, or exploit behavior.
+- Direct read-only ADB now confirms the target runtime exposes `/dev/kgsl-3d0` as `0666`, SELinux `gpu_device`, major `239` (`kgsl`), with the exact ABG366 identity and enforcing SELinux profile. F-024/F-025 add controlled shell-domain open/ioctl/map evidence; no exploit behavior was tested.
 - The exact `map_user_mem` handler is now statically delimited into address/SVM and ION/DMA-BUF branches; the address branch is the relevant SVM route. This defines the scope of any future authorized behavior test without sending a request to the device.
 - The exact anonymous-user-memory helper validates nonzero page-aligned size/offset and gates the SVM call on the CPU-map memory flag. This identifies the relevant static preconditions without constructing or sending a device request.
-- After explicit authorization, a temporary self-written helper successfully opened `/dev/kgsl-3d0`, completed the benign `DEVICE_GETPROPERTY` ioctl, and closed the node as `shell`; cleanup was verified. No memory-management ioctl or mmap was attempted.
+- After explicit authorization, a temporary self-written helper successfully opened `/dev/kgsl-3d0`, completed the benign `DEVICE_GETPROPERTY` ioctl, and closed the node as `shell`; cleanup was verified.
 - After explicit authorization, one page-sized valid address/SVM `MAP_USER_MEM` request succeeded as `shell`; `munmap` and `close` succeeded, while the immediate `SHAREDMEM_FREE` returned `EINVAL`. The helper exited and was removed; no malformed input, repetition, concurrency, or race was attempted.
 - Offline disassembly of the exact ABG366 image explains the `EINVAL` path: `SHAREDMEM_FREE` calls `kgsl_sharedmem_find`, which first rejects addresses failing `kgsl_mmu_gpuaddr_in_range`. The result is consistent with the returned SVM user address and does not prove a failed map or incomplete process cleanup.
 - Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
@@ -48,15 +48,11 @@ Details and sources: [findings](docs/findings.md).
 
 ## Next concrete action
 
-**Resolve the remaining ABG366 reachability and source-delta questions**:
+**GOAL 003 continuation**:
 
-* Target: Android 8.1.0, build **ABG366**, kernel **3.18.71‑perf‑ge4f181f** (built 2018‑08‑30).
-* Search remaining public vendor download/archive sources for a source archive matching ABG366 and the 2018-08-30 kernel build.
-* Compare the recovered exact-binary functions against the public patch diffs and determine which runtime reachability, race, allocation, and mitigation facts remain necessary for a feasibility assessment.
-* Treat the SELinux result as static policy evidence only; do not infer that the device node exists or that an unprivileged app can successfully trigger the paths without authorized read-only device inspection.
-* Continue searching for the exact ABG366 vendor source or a patch-bearing source snapshot; do not infer source equivalence from model, build label, or kernel version alone.
-* Do not infer source equivalence from model, build label, or kernel version alone; pursue only new public source/archive evidence or a reproducible function-level binary comparison.
-* No device interaction or code execution is required for this step.
+* Reconstruct the exact VA/SVM ranges offline, then perform one explicitly authorized valid mapping test from an ordinary application process.
+* Do not infer ordinary-app reachability from the SELinux policy or from the earlier shell-domain probes.
+* Preserve the unresolved root assessment and stop before any lifecycle, race, malformed-input, or exploit test.
 
 ## Evidence-based feasibility assessment
 
@@ -65,7 +61,7 @@ Details and sources: [findings](docs/findings.md).
 - **Exact source:** Not found in the public search. The authenticated official `msm8953/ABY299` tree is the closest vendor-family baseline, not an ABG366 substitute. The exact ABG366 boot artifact and recovered ELF are the authoritative target-specific static evidence.
 - **CVE-2021-1905 candidate:** The exact image contains the pre-fix `useraddr` state transition, the mapped-VMA callback table, the `mmap` assignment, the busy check, and the reference-count sequence. The route is connected in code, but scheduling, multiple-VMA behavior, memory lifetime, and any privilege primitive were not reproduced.
 - **CVE-2020-11261 candidate:** The exact image contains the relevant SVM endpoint-check pattern, and the generic `IOCTL_KGSL_MAP_USER_MEM` route is statically connected through the IOMMU backend. A benign property ioctl and one valid page-sized address/SVM map succeed as `shell`; the relevant range condition and security impact remain unverified.
-- **Privilege boundary:** The exact compiled SELinux policy permits basic character-device operations from standard app and shell domains for `gpu_device`; read-only ADB confirms the node and a controlled benign probe confirms shell-domain open/ioctl/close. Ordinary-app behavior and privilege impact remain untested.
+- **Privilege boundary:** The exact compiled SELinux policy permits basic character-device operations from standard app and shell domains for `gpu_device`; read-only ADB confirms the node and controlled shell-domain probes confirm open/ioctl/map/close behavior. Ordinary-app behavior and privilege impact remain untested.
 - **Other candidates:** CVE-2018-5838 remains an advisory lead without target-specific binary proof. CVE-2020-11239 is not directly transferable from its analyzed 4.14/post-4.12 ION path. BBB100-2 and BBB100-3 reports remain different-build claims.
 
 The minimum additional evidence to change this conclusion is either (a) an exact ABG366 source/patch-bearing snapshot that resolves vendor deltas, or (b) a controlled, approved test of the relevant mmap lifecycle/range behavior and its security impact. A valid one-page shell-domain map is now verified; its explicit free result is statically explained as a range-gate rejection, but no workaround or race test has been attempted.

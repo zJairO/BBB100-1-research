@@ -202,4 +202,10 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **The unexpected free result now has a target-specific static explanation, but not a complete runtime proof of the configured bounds or post-exit resource state.** This explains why the result must not be treated as a confirmed vulnerability or as evidence that an alternative free path is required. No additional device operation was performed.
 - **Safety boundary:** The test was one-shot and bounded to a page-sized valid mapping. No malformed range, repeated allocation, concurrent operation, exploit, or fuzzing was performed.
 
+## F-027 — Exact ABG366 pagetable intervals place the returned SVM address outside the generic lookup ranges
+
+- **Direct disassembly:** In the exact ELF, `_alloc_pt` initializes the normal 64-bit per-process IOMMU pagetable with `[0x500000000, 0x600000000)` for the ordinary VA interval, `[0x700000000, 0x800000000)` for 64-bit SVM, and `[0x300000, 0xbf000000)` for the compatible interval. `kgsl_iommu_addr_in_range` tests those stored intervals as half-open ranges.
+- **Address comparison:** The valid shell-domain map returned `gpuaddr=0x4cfe621000`, a CPU user virtual address outside all three intervals. The exact `kgsl_iommu_set_svm_region` endpoint checks do not enforce the stored upper SVM bound, so the map can accept/register this address; `kgsl_sharedmem_find` later rejects it at the generic range gate.
+- **Assessment:** **The `EINVAL` is explained by a target-specific map/free asymmetry consistent with the observed result.** This is driver-behavior evidence, not evidence of corruption, exploitability, or root. The interval reconstruction is static; no runtime pagetable dump was collected.
+
 ## Evidence rules

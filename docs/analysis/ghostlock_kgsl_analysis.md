@@ -12,8 +12,12 @@ This document is a research-status note, not an exploit analysis. No exploit imp
 
 ## Assessment
 
-CVE-2021-1905’s relevant pre-fix code pattern is confirmed in the exact ABG366 image, and the affected mapping lifecycle is statically connected. Exploitability and temporary-root impact remain unresolved because runtime scheduling, memory lifetime, device-node exposure, and privilege impact were not tested. Kernel version, security-patch date, configuration, and a related source tree are not sufficient on their own. BBB100-2/BBB100-3 reports remain separate, build-specific leads.
+CVE-2021-1905’s relevant pre-fix code pattern is confirmed in the exact ABG366 image, and the affected mapping lifecycle is statically connected. Exploitability and temporary-root impact remain unresolved because ordinary-app reachability, runtime scheduling, memory lifetime, and privilege impact were not tested. The exact target accepted one valid page-sized map from the ADB `shell` domain; the explicit free result is explained by the exact range gate in F-026. Kernel version, security-patch date, configuration, and a related source tree are not sufficient on their own. BBB100-2/BBB100-3 reports remain separate, build-specific leads.
 
 ## Next evidence required
 
-Find an exact ABG366 kernel source archive or patch-bearing source snapshot, or obtain authorized runtime evidence for the device node and a controlled, approved reproduction. Physical-device testing and exploit execution remain outside the current authorization.
+Find an exact ABG366 kernel source archive or patch-bearing source snapshot, or obtain the authorized ordinary-application reachability evidence defined in GOAL 003. Physical-device exploitation, races, fuzzing, and exploit execution remain outside the current authorization.
+
+## GOAL 003 handoff
+
+The offline VA/SVM phase is complete. The exact image reconstructs the normal 64-bit per-process intervals as `[0x500000000, 0x600000000)`, the SVM interval `[0x700000000, 0x800000000)`, and the 32-bit-compatible interval `[0x300000, 0xbf000000)`. The successful shell-domain map returned the CPU user address `0x4cfe621000`, outside those intervals. The exact `kgsl_iommu_set_svm_region` checks accept this high address because they do not enforce the stored upper SVM bound; `kgsl_sharedmem_find` later rejects it through `kgsl_mmu_gpuaddr_in_range`, explaining `SHAREDMEM_FREE` `EINVAL`. The configured range values are static reconstruction; no runtime pagetable dump was taken.
