@@ -329,3 +329,9 @@ The independent audit confirms provenance, exact function identities, normal app
 - **Method:** A disposable static AArch64 probe ran once as the ADB `shell` domain. It opened `/dev/kgsl-3d0` `O_RDWR|O_CLOEXEC`, made one 4096-byte `GPUMEM_ALLOC_ID` allocation (`id=1`, `gpuaddr=0x300000`, `mmapsize=4096`), made one valid writable shared `mmap`, called `fork()` once, closed the descriptor and exited in the child, then made exactly one second `mmap` of the same allocation from the parent.
 - **Direct result:** `mmap1=0`, `fork_rc` child pid and 0, `child_status=0x0`, `mmap2=-1` with `errno=16 (EBUSY)`, `free_rc=0`. Post-test health remained normal and the probe was removed.
 - **Assessment:** The post-exit second mapping was rejected by the busy gate. The sequential fork trigger did not reproduce the shared-VMA accounting anomaly; the CVE-2021-1905 race shape still requires a concurrent close/map window and remains unresolved. No corruption, privilege change, crash, or root result was observed.
+
+## F-049 — GOAL 025 cross-process close/map race returns EBUSY across 128 iterations
+
+- **Method:** A disposable static AArch64 probe ran once as `shell`. For each of 128 iterations it made one 4096-byte `GPUMEM_ALLOC_ID` allocation, one valid `mmap`, and one `fork`; the child `munmap`ped its inherited mapping and exited, while the parent immediately attempted one second `mmap` of the same allocation.
+- **Direct result:** every second `mmap` returned `errno=16 (EBUSY)`; `wins=0`. The process completed cleanly, the probe was removed, and post-test health remained normal (SELinux `Enforcing`, `/dev/kgsl-3d0` present, boot complete).
+- **Assessment:** The bounded cross-process trigger did not defeat the shared `useraddr` busy gate. CVE-2021-1905 remains unresolved; the result does not establish or rule out a different race window. No corruption, privilege change, crash, or root result was observed.

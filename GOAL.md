@@ -29,6 +29,7 @@
 | 022 | COMPLETE | Consolidated technical decision |
 | 023 | COMPLETE | Exact source/patch discovery (negative) |
 | 024 | COMPLETE | CVE-2021-1905 sequential fork/VMA probe (post-exit second map EBUSY) |
+| 025 | COMPLETE | CVE-2021-1905 cross-process race probe (128 iterations EBUSY) |
 
 ## Canonical candidate classification
 

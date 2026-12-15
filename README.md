@@ -30,6 +30,7 @@ Research into the feasibility of **temporary root from the running Android envir
 - [GOAL 022](docs/GOAL-022.md) — consolidated technical decision.
 - [GOAL 023](docs/GOAL-023.md) — exact source and patch discovery.
 - [GOAL 024](docs/GOAL-024.md) — CVE-2021-1905 bounded fork/VMA observation.
+- [GOAL 025](docs/GOAL-025.md) — CVE-2021-1905 cross-process close/map race.
 - [Agent instructions](AGENTS.md) — operational boundaries for autonomous work.
 - [Device profile](docs/device.md) — sanitized owner-provided ADB properties and remaining unknowns.
 - [Research findings](docs/findings.md) — public evidence and applicability assessments.
