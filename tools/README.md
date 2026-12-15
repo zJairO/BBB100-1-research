@@ -13,6 +13,7 @@ code is included and no device identifiers are present.
 - `goal028-probe.c` — GOAL 028: two-process close/map race attempt (condition 2).
 - `goal029-probe.c` — GOAL 029: fair-barrier two-process race (condition 2 won).
 - `goal030-probe.c` — GOAL 030: free-before-close UAF trigger attempt.
+- `goal031-probe.c` — GOAL 031: multi-racer UAF trigger attempt.
 
 Both build as static-pie AArch64 executables with
 `aarch64-linux-gnu-gcc -static-pie -O2 -Wall`. They are diagnostics, not

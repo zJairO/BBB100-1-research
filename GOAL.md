@@ -35,6 +35,7 @@
 | 028 | COMPLETE | CVE-2021-1905 two-process race (biased barrier; parent always won) |
 | 029 | COMPLETE | CVE-2021-1905 race won (both processes mapped same entry) |
 | 030 | COMPLETE | CVE-2021-1905 UAF trigger attempt (race not won in run) |
+| 031 | COMPLETE | CVE-2021-1905 multi-racer UAF trigger (2 winners, no visible fault) |
 
 ## Canonical candidate classification
 

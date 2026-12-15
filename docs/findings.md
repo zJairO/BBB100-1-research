@@ -385,3 +385,9 @@ The independent audit confirms provenance, exact function identities, normal app
 - **`kgsl_mem_entry_destroy` (`0xffffffc000511474`):** calls `kgsl_sharedmem_free(&entry->memdesc)` (memdesc at entry offset `0x8`) and then `kfree(entry)`, so the object is a reallocatable slab allocation.
 - **`kgsl_gpumem_vm_close` (`0xffffffc000511914`):** writes `entry->memdesc.useraddr = 0` at offset `0x20`, then atomically decrements the entry kref at offset `0x0`; an underflow traps with `brk #0x800` (kernel BUG).
 - **Primitive:** the race can free `kgsl_mem_entry` while a stale VMA still references it. Reclaiming the slab object with a controlled `memdesc.ops` and faulting the stale VMA reaches the `blr ops->vmfault` indirect call — the standard function-pointer hijack for kernel execution. This is identified from disassembly only and has not been weaponized.
+
+## F-058 — GOAL 031 multi-racer win and free-before-close with no visible fault
+
+- **Method:** A disposable static AArch64 probe raced four processes (parent plus three children) on the same entry after condition 1 and, on the first iteration with at least two winners, freed the allocation in the parent while the children delayed their unmap.
+- **Direct result:** iteration 86 produced two winners; `GPUMEM_FREE_ID` returned 0, the trigger ran, and the probe completed with no crash, hang, or reboot. Post-test health normal (boot complete, SELinux `Enforcing`, node present, uptime unchanged).
+- **Assessment:** the free-before-close sequence executed but produced no observable kernel fault. The use-after-free did not demonstrably fault in this order; converting it to the `vm_fault` indirect-call primitive requires a reliable reclaim, which is not yet demonstrated.
