@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–009 completed; GOAL 009's single test was inconclusive at a file-permission boundary. **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–010 completed; GOAL 010 explains GOAL 009's permission limitation and leaves physical rerun approval-gated. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -52,12 +52,13 @@ Details and sources: [findings](docs/findings.md).
 
 ## Next concrete action
 
-**GOALS 006–009 completed**:
+**GOALS 006–010 completed**:
 
 * Alternative routes were reviewed and excluded or prioritized by exact-target evidence.
 * A bounded physical validation proposal was prepared but not executed.
 * The consolidated assessment preserves the unresolved root status.
 * One authorized lifecycle attempt was performed once; the remaining permission-correct VMA question requires new approval.
+* GOAL 010's offline permission assessment is complete; no new physical operation was performed.
 
 ## Evidence-based feasibility assessment
 
@@ -86,5 +87,5 @@ Do not conflate lack of proof with proof of impossibility. Never declare root ac
 Development and documentation can proceed autonomously. Physical-device exploitation, aggressive fuzzing, partition changes, EDL/flashing, or bootloader changes require explicit approval. Public pushes must not disclose sensitive artifacts or unpublished actionable vulnerabilities.
 
 ## Next action
-- Treat GOAL 009 as inconclusive and seek new authorization only if a permission-correct single VMA attempt is still justified. Do not infer root from this result or execute third-party exploit code.
+- Keep the GOAL 010 permission-correct single VMA proposal at `WAITING_FOR_APPROVAL`; do not execute it without separate owner authorization.
 

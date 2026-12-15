@@ -14,6 +14,7 @@ Research into the feasibility of **temporary root from the running Android envir
 - [GOAL 007](docs/GOAL-007.md) — bounded validation proposal and authorization gate.
 - [GOAL 008](docs/GOAL-008.md) — consolidated technical assessment.
 - [GOAL 009](docs/GOAL-009.md) — one bounded KGSL allocation/VMA validation result.
+- [GOAL 010](docs/GOAL-010.md) — offline permission assessment and gated validation proposal.
 - [Agent instructions](AGENTS.md) — operational boundaries for autonomous work.
 - [Device profile](docs/device.md) — sanitized owner-provided ADB properties and remaining unknowns.
 - [Research findings](docs/findings.md) — public evidence and applicability assessments.
