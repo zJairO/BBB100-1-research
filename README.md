@@ -2,7 +2,7 @@
 
 Research into the feasibility of **temporary root from the running Android environment** on a BlackBerry KEYone **BBB100-1**, without unlocking the bootloader or permanently modifying firmware.
 
-**Status (2026-12-15):** The KGSL route is **APPLICATION-REACHABLE** under the observed conditions but temporary-root feasibility remains **UNRESOLVED**: Phase II verified artifact hashes and strengthened function-level patch-state assessments, while no VMA, exploitability, privilege impact, or temporary root has been demonstrated. GOAL 011 remains authorization-gated. Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**.
+**Status (2026-12-15):** The KGSL route is **APPLICATION-REACHABLE** under the observed conditions but temporary-root feasibility remains **UNRESOLVED**: Phase II verified artifact hashes and strengthened function-level patch-state assessments, while no VMA, exploitability, privilege impact, or temporary root has been demonstrated. GOAL 011 is owner-authorized as a bounded physical test but has not been executed. Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**.
 
 ## Project documents
 
@@ -37,6 +37,6 @@ Related public research exists for **BBB100-2** and **BBB100-3**, but findings f
 
 ## Safety and publication
 
-Only validated, non-sensitive material is committed to public `main`. Physical-device exploitation, destructive testing, firmware flashing, and bootloader modifications require explicit authorization. Do not publish secrets, device identifiers, private firmware dumps, or unreviewed actionable vulnerability material.
+Only validated, non-sensitive material is committed to public `main`. The owner granted standing authorization on 2026-12-15 for documented, bounded physical testing on their own BBB100-1. Each test must be recorded with scope, outcome, cleanup, and device-health checks under `AGENTS.md`. Destructive, irreversible, persistent-system, or out-of-scope operations still require separate approval. Do not publish secrets, device identifiers, private firmware dumps, or unreviewed actionable vulnerability material.
 
 Research reports should distinguish **vendor-confirmed advisories**, **third-party reports**, **local observations**, and **unverified hypotheses**.
