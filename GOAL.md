@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–005 completed; GOAL 006 is next. **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–008 completed; physical validation remains approval-gated. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -52,11 +52,11 @@ Details and sources: [findings](docs/findings.md).
 
 ## Next concrete action
 
-**GOAL 006 continuation**:
+**GOALS 006–008 completed**:
 
-* Review alternative vulnerability routes and public advisories relevant to the exact device family.
-* Exclude candidates without credible ABG366 evidence and prioritize remaining uncertainty.
-* Preserve the unresolved root assessment and do not develop or run exploitation payloads.
+* Alternative routes were reviewed and excluded or prioritized by exact-target evidence.
+* A bounded physical validation proposal was prepared but not executed.
+* The consolidated assessment preserves the unresolved root status.
 
 ## Evidence-based feasibility assessment
 

@@ -236,3 +236,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Conclusion:** The target-specific posture is **reachable candidates with unresolved security impact**, not a root demonstration or a proof of safety.
 
 ## Evidence rules
+
+## F-032 — GOAL 006 alternative-route assessment
+
+The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is tied to the published 4.14/post-4.12 ION path, CVE-2018-5838 lacks an ABG366 component/fix match, CVE-2023-33107 is a much later advisory with no ABG366 correspondence, and BBB100-2/BBB100-3 reports are different variants. The exact-image KGSL candidates remain unresolved; no payload or active test was performed.
+
+## F-033 — GOAL 007–008 bounded decision
+
+The minimum useful physical follow-up is a separately approved valid in-range VMA lifecycle observation. GOAL 007 does not authorize execution. Consolidated classification remains unresolved for CVE-2021-1905 and CVE-2020-11261, and temporary root was not demonstrated.
