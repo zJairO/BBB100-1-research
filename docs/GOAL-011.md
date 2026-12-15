@@ -1,6 +1,6 @@
 # GOAL 011 — Permission-correct VMA verification
 
-**Status:** `AUTHORIZED_NOT_RUN` — offline preparation complete; the owner granted standing authorization for controlled physical research on this BBB100-1 on 2026-12-15. This single bounded test has not been executed.
+**Status:** `ABORTED / INCONCLUSIVE` — the disposable APK build was verified, but installation blocked before the application launched. No KGSL operation or VMA attempt ran.
 
 ## Offline preparation
 
@@ -16,7 +16,7 @@ All other parameters remain unchanged: ordinary `untrusted_app` process, one 409
 
 ## Physical execution authorization
 
-The owner's standing authorization, recorded in `AGENTS.md` and `docs/decisions.md` on 2026-12-15, covers this **single permission-correct VMA test** on the owned BBB100-1 / ABG366. No per-test permission request is required. **Authorization does not mean execution**: no new application, ADB operation, or VMA probe was performed by this documentation update.
+The owner's standing authorization, recorded in `AGENTS.md` and `docs/decisions.md` on 2026-12-15, covered this **single permission-correct VMA test** on the owned BBB100-1 / ABG366. No per-test permission request was required. The test was attempted once on 2026-12-15; the installer blocked before launch and the operation was aborted.
 
 Before running, verify the actual device identity, read the standing test policy, check an appropriate backup/recovery plan, record the bounded test plan and stop conditions, then use only the single previously proposed operation. Do not infer authorization for parameter changes, retries after an unexpected result, stress loops, uncontrolled race/fuzz operations, persistence or destructive changes. Log the result and post-test device health, including negative and aborted results.
 
@@ -27,6 +27,16 @@ Before running, verify the actual device identity, read the standing test policy
 - Any unexpected error, crash, hang, warning/oops, disconnect, reboot, cross-process effect, or need for a changed parameter/retry ends the session immediately.
 
 In every outcome, collect only sanitized return statuses, whether a VMA was created, ordinary teardown status, process/package cleanup, and minimal device-health indicators. No broad memory inspection or private identifiers are permitted.
+
+## Execution record — 2026-12-15
+
+- **Authorization and bounds:** Used the standing owner authorization in `AGENTS.md`, with the exact ABG366 target selected by its ADB serial. The only intended device operation was one install, one launch, one 4096-byte allocation, one `O_RDWR | O_CLOEXEC` open, one writable shared `mmap` using the returned allocation ID offset, normal teardown, and immediate cleanup. No loop, retry, race, malformed input, privilege change, or persistence operation was authorized or attempted.
+- **Preflight:** ADB reported the intended BBB100-1 only; model/build/kernel matched the documented target, SELinux was `Enforcing`, boot completion was `1`, and `/dev/kgsl-3d0` was present with `gpu_device` context and mode `0666`. The package was absent.
+- **Build:** The self-written disposable APK passed `apksigner verify` with v2/v3 signatures. A local packaging error was corrected before any device action.
+- **Observed stop condition:** `adb install` did not return after approximately 90 seconds and was interrupted. The activity was never launched, no process was created, and no allocation, `mmap`, free, or close ioctl was issued by this test. No retry was made.
+- **Cleanup and health:** Package/process absence was verified. The device remained connected, boot-complete, SELinux `Enforcing`, with `/dev/kgsl-3d0` present; uptime advanced normally and the bounded kernel-log check showed no panic, oops, BUG, fatal, watchdog, or GPU/KGSL indicator.
+- **Classification:** **Inconclusive for VMA reachability.** This result identifies an ADB/package-installation blocker, not a KGSL rejection and not evidence for or against CVE-2021-1905, privilege escalation, or temporary root.
+- **Remaining uncertainty:** The permission-correct VMA path remains untested. Any future attempt must first diagnose the installation transport issue offline or with ordinary read-only ADB diagnostics; it must not silently retry the physical probe or alter its parameters.
 
 ## Cleanup
 

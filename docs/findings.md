@@ -237,6 +237,13 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 
 ## Evidence rules
 
+## F-041 — GOAL 011 stopped before the physical KGSL operation
+
+- **Authorization and scope:** The owner standing authorization in `AGENTS.md` covered one bounded permission-correct VMA test on the owned BBB100-1 / ABG366. The disposable APK was built to use `O_RDWR | O_CLOEXEC`, while retaining the previously documented one-allocation/one-mmap parameters.
+- **Direct result:** The APK passed local signature verification, but `adb install` blocked for approximately 90 seconds and was interrupted before launch. The package and process were absent afterward; no allocation, device `mmap`, free, close ioctl, race, malformed input, or exploit operation ran.
+- **Health:** The target remained connected and boot-complete, with the expected model/build, SELinux `Enforcing`, `/dev/kgsl-3d0` present, and no bounded kernel-log health indicator. No VMA was created.
+- **Assessment:** **Inconclusive for VMA reachability.** The stop condition is an installation/transport issue, not a driver result. Temporary root remains unverified.
+
 ## F-032 — GOAL 006 alternative-route assessment
 
 The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is tied to the published 4.14/post-4.12 ION path, CVE-2018-5838 lacks an ABG366 component/fix match, CVE-2023-33107 is a much later advisory with no ABG366 correspondence, and BBB100-2/BBB100-3 reports are different variants. The exact-image KGSL candidates remain unresolved; no payload or active test was performed.
@@ -279,4 +286,4 @@ The exact `kgsl_iommu_set_svm_region` retains the endpoint-check pattern and lac
 
 ## F-040 — GOALS 017–018 independent decision
 
-The independent audit confirms provenance, exact function identities, normal app reachability, and static patch-state observations, while correcting any implication that those facts prove exploitability. CVE-2021-1905 and CVE-2020-11261 remain unresolved; other reviewed routes stay excluded within defined scopes. GOAL 011 remains `WAITING_FOR_APPROVAL`, and temporary root remains unverified.
+The independent audit confirms provenance, exact function identities, normal app reachability, and static patch-state observations, while correcting any implication that those facts prove exploitability. CVE-2021-1905 and CVE-2020-11261 remain unresolved; other reviewed routes stay excluded within defined scopes. At the time of this audit GOAL 011 had not yet been authorized; the later controlled attempt and its blocked-install result are recorded in F-041.
