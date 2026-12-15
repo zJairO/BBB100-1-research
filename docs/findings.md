@@ -359,3 +359,9 @@ The independent audit confirms provenance, exact function identities, normal app
 - **Method:** A disposable static AArch64 probe ran 256 bounded iterations of condition 1 plus a forked child and parent `mmap` of the full allocation, synchronized by a go pipe.
 - **Direct result:** every iteration reported `parent=1(0) child=0`; no double-success and no crash. Post-test health remained normal and the probe was removed.
 - **Assessment:** The go-signal ordering biased the race toward the parent, which re-set the shared `useraddr` before the child's lookup; the child errno was not recorded. The two-process race window was not fairly exercised, so condition 2 remains unresolved.
+
+## F-054 — GOAL 029 wins the CVE-2021-1905 two-process race
+
+- **Method:** A disposable static AArch64 probe ran up to 256 bounded iterations of condition 1 plus a fair shared-counter barrier, after which the parent and child `mmap`ed the full allocation concurrently; the child errno was captured.
+- **Direct result:** iterations 0–28 reported `parent=1(0) child=0(16)` (child `EBUSY`), and iteration 29 reported `parent=1(0) child=1(0)`: both processes mapped the same entry. The loop stopped immediately; post-test health remained normal and the probe was removed.
+- **Assessment:** The two-process race in `kgsl_get_unmapped_area` is winnable on ABG366. With GOAL 027, the full documented CVE-2021-1905 trigger (state error plus cross-process race) is reproduced. This establishes the use-after-free precondition but not a privilege primitive or root.

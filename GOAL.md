@@ -33,6 +33,7 @@
 | 026 | COMPLETE | CVE-2020-11261 SVM overlap probe (out-of-range accepted, same-page ENOMEM) |
 | 027 | COMPLETE | CVE-2021-1905 condition 1 reproduced (split+close clears useraddr) |
 | 028 | COMPLETE | CVE-2021-1905 two-process race (biased barrier; parent always won) |
+| 029 | COMPLETE | CVE-2021-1905 race won (both processes mapped same entry) |
 
 ## Canonical candidate classification
 
