@@ -18,6 +18,12 @@ Research into the feasibility of **temporary root from the running Android envir
 - [GOAL 011](docs/GOAL-011.md) — permission-correct VMA test gate.
 - [GOAL 012](docs/GOAL-012.md) — conditional KGSL feasibility decision.
 - [GOAL 013](docs/GOAL-013.md) — research direction and root-feasibility decision.
+- [ROADMAP 014–018](docs/ROADMAP-014-018.md) — Phase II dependency order and checkpoints.
+- [GOAL 014](docs/GOAL-014.md) — exact-binary reproducibility (planned).
+- [GOAL 015](docs/GOAL-015.md) — CVE-2021-1905 patch audit (planned).
+- [GOAL 016](docs/GOAL-016.md) — CVE-2020-11261 patch audit (planned).
+- [GOAL 017](docs/GOAL-017.md) — independent evidence audit (planned).
+- [GOAL 018](docs/GOAL-018.md) — feasibility decision (planned).
 - [Agent instructions](AGENTS.md) — operational boundaries for autonomous work.
 - [Device profile](docs/device.md) — sanitized owner-provided ADB properties and remaining unknowns.
 - [Research findings](docs/findings.md) — public evidence and applicability assessments.

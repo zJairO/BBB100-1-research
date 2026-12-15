@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–013 reviewed; GOAL 011 physical execution remains approval-gated. **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–013 reviewed; GOALS 014–018 are planned; GOAL 011 physical execution remains approval-gated. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -60,6 +60,7 @@ Details and sources: [findings](docs/findings.md).
 * One authorized lifecycle attempt was performed once; the remaining permission-correct VMA question requires new approval.
 * GOAL 010's offline permission assessment is complete; no new physical operation was performed.
 * GOAL 011 is prepared but `WAITING_FOR_APPROVAL`; GOALS 012–013 provide conditional feasibility and research-direction decisions without new device activity.
+* STAGE A for GOALS 014–018 is complete and published in the roadmap; all five new GOAL records are initially `PLANNED`.
 
 ## Evidence-based feasibility assessment
 
@@ -88,5 +89,5 @@ Do not conflate lack of proof with proof of impossibility. Never declare root ac
 Development and documentation can proceed autonomously. Physical-device exploitation, aggressive fuzzing, partition changes, EDL/flashing, or bootloader changes require explicit approval. Public pushes must not disclose sensitive artifacts or unpublished actionable vulnerabilities.
 
 ## Next action
-- Keep GOAL 011 at `WAITING_FOR_APPROVAL`; do not execute the permission-correct test without separate owner authorization.
+- Execute GOAL 014 offline from the published roadmap; do not execute GOAL 011 or any physical-device operation.
 
