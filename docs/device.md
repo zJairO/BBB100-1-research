@@ -59,6 +59,14 @@ Observed result: `open_rc=0`, `ioctl_rc=0`, `close_rc=0`. The returned property 
 
 This proves that the `shell` domain can open the target node and receive a benign KGSL property response. It does not prove that an ordinary app can do the same, that `MAP_USER_MEM` accepts a request, or that any vulnerability, race, privilege escalation, or temporary root exists.
 
+## Authorized single valid `MAP_USER_MEM` probe — 2026-12-15
+
+After the benign property probe, an explicitly authorized helper made one valid address/SVM request using a single 4096-byte anonymous page, zero offset, page-aligned size, and the CPU-map flag. It then called `SHAREDMEM_FREE`, `munmap`, and `close` once. No malformed values, repetition, concurrency, or race was used.
+
+Observed result: `map_rc=0`, returned `gpuaddr=0x4cfe621000`, `free_rc=-1` with `errno=22 (EINVAL)`, `munmap_rc=0`, and `close_rc=0`. The helper process exited; its temporary file and process were verified absent afterward, and the device remained `Enforcing` with `/dev/kgsl-3d0` present. The explicit free failure is recorded as an unresolved cleanup behavior; no alternative cleanup ioctl was attempted.
+
+This proves acceptance of one valid `MAP_USER_MEM` request from the ADB shell domain and materially strengthens runtime reachability of the address/SVM route. It does not prove a vulnerable range condition, memory corruption, race, privilege escalation, or temporary root.
+
 ## Read-only inspection when needed
 
 Connect and authorize **only the owner's** device. These commands query properties without changing it:

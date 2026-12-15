@@ -189,4 +189,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **The exact target accepts a benign KGSL open and property ioctl from the ADB shell domain.** This confirms runtime file-operation entry and a working generic ioctl response, strengthening the static dispatch result. It does not establish ordinary-app reachability, `MAP_USER_MEM` argument acceptance, SVM behavior, the VMA race, memory corruption, privilege escalation, or temporary root. The raw property fields are not treated as independently validated hardware identity.
 - **Safety boundary:** The probe was narrowly scoped and reversible. No memory was allocated or mapped through KGSL, no exploit code was used, and the temporary helper was cleaned up.
 
+## F-025 — One valid `MAP_USER_MEM` request succeeds; explicit free returns `EINVAL`
+
+- **Method:** After explicit authorization, a self-written static AArch64 helper made one valid address/SVM request through `IOCTL_KGSL_MAP_USER_MEM` (`0xc0300915`) using one 4096-byte anonymous page, zero offset, page-aligned size, the address memory type, and the CPU-map flag. It immediately attempted `IOCTL_KGSL_SHAREDMEM_FREE`, then called `munmap` and `close`. No malformed input, repetition, concurrency, or race was used.
+- **Direct result:** `map_rc=0`, returned `gpuaddr=0x4cfe621000`, `free_rc=-1`, `free_errno=22 (EINVAL)`, `munmap_rc=0`, and `close_rc=0`. The helper process and file were absent after cleanup verification; the device remained SELinux `Enforcing` with `/dev/kgsl-3d0` present.
+- **Assessment:** **A valid `MAP_USER_MEM` address/SVM request is accepted by the exact target from the ADB shell domain.** This confirms runtime argument acceptance past the initial route for one normal request and materially strengthens the static SVM reachability result. The explicit legacy free failure is an unresolved cleanup behavior; no alternative cleanup ioctl or workaround was attempted. This does not establish the CVE-2020-11261 range condition, memory corruption, race behavior, privilege escalation, or temporary root.
+- **Safety boundary:** The test was one-shot and bounded to a page-sized valid mapping. No malformed range, repeated allocation, concurrent operation, exploit, or fuzzing was performed.
+
 ## Evidence rules
