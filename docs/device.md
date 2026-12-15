@@ -49,7 +49,15 @@ The KGSL device is present at runtime:
 - Shell-domain `access(2)` checks returned success for read and write access to `/dev/kgsl-3d0` and failure for execute access; the node itself was not opened.
 - Reading `/sys/class/kgsl/kgsl-3d0/dev` as the `shell` domain returned `Permission denied`; this does not affect the observed device-node metadata.
 
-These observations establish runtime node exposure and its mode/context, but not successful `open(2)`, ioctl argument acceptance, race behavior, memory corruption, privilege escalation, or temporary root.
+These observations establish runtime node exposure and its mode/context, but not memory-management ioctl argument acceptance, race behavior, memory corruption, privilege escalation, or temporary root.
+
+## Authorized controlled KGSL probe — 2026-12-15
+
+After explicit authorization, a self-written temporary static AArch64 helper was pushed to `/data/local/tmp`, run once as the ADB `shell` domain, and removed. It performed only `open(O_RDONLY)` on `/dev/kgsl-3d0`, `IOCTL_KGSL_DEVICE_GETPROPERTY` (`0xc0180902`), and `close`; it did not allocate/map memory or issue a memory-management ioctl.
+
+Observed result: `open_rc=0`, `ioctl_rc=0`, `close_rc=0`. The returned property structure contained `device_id=1`, `chip_id=0x05000600`, `mmu_enabled=256`, `gpu_id=0`, `gmem_base=0x0`, and `gmem_size=139264`. These raw fields are recorded as driver output; no hardware interpretation is asserted from them. Device-side cleanup was verified with `test ! -e`.
+
+This proves that the `shell` domain can open the target node and receive a benign KGSL property response. It does not prove that an ordinary app can do the same, that `MAP_USER_MEM` accepts a request, or that any vulnerability, race, privilege escalation, or temporary root exists.
 
 ## Read-only inspection when needed
 

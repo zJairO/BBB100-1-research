@@ -30,6 +30,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Direct read-only ADB now confirms the target runtime exposes `/dev/kgsl-3d0` as `0666`, SELinux `gpu_device`, major `239` (`kgsl`), with the exact ABG366 identity and enforcing SELinux profile. This resolves the device-node exposure question without testing `open`, ioctls, or exploit behavior.
 - The exact `map_user_mem` handler is now statically delimited into address/SVM and ION/DMA-BUF branches; the address branch is the relevant SVM route. This defines the scope of any future authorized behavior test without sending a request to the device.
 - The exact anonymous-user-memory helper validates nonzero page-aligned size/offset and gates the SVM call on the CPU-map memory flag. This identifies the relevant static preconditions without constructing or sending a device request.
+- After explicit authorization, a temporary self-written helper successfully opened `/dev/kgsl-3d0`, completed the benign `DEVICE_GETPROPERTY` ioctl, and closed the node as `shell`; cleanup was verified. No memory-management ioctl or mmap was attempted.
 - Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
 - Reviewed additional authoritative vulnerability records. ABY299 matches the published pre-fix SVM range-check pattern for CVE-2020-11261; CVE-2020-11239 is not directly transferable because its published analysis is tied to the 4.14/post-4.12 ION path. Both remain unverified for ABG366.
 - Extracted additional provenance from the exact ABG366 kernel: internal Code Aurora/TCL MSM8953 source-path strings, KALLSYMS enabled, and global KGSL names. Public searches found no matching source snapshot; no function addresses were recoverable with the available host tools.
@@ -40,7 +41,7 @@ Details and sources: [findings](docs/findings.md).
 
 - **Exact vendor kernel source missing, exact kernel binary now available**: The public ABG366 boot artifact verifies the target kernel release/date and build number, but no public source tree or patch delta for that exact binary was verified. The local `blackberry-kernel.tar.gz` is a 9-byte `Not Found` placeholder, not a kernel archive.
 - Verified Boot state is unknown because the queried property returned an empty value; do not interpret it as disabled.
-- Whether the confirmed code paths accept the required runtime arguments and can produce the necessary race or memory conditions. The exact device node is now observed; no ioctl, mmap, race, or code-execution test has been performed.
+- Whether an ordinary application can reach the node and whether `MAP_USER_MEM` accepts the required runtime arguments or can produce the necessary race or memory conditions. Only a benign shell-domain property ioctl has been tested.
 - No authorized test or independently replicated temporary root result on the target.
 
 ## Next concrete action
@@ -61,11 +62,11 @@ Details and sources: [findings](docs/findings.md).
 
 - **Exact source:** Not found in the public search. The authenticated official `msm8953/ABY299` tree is the closest vendor-family baseline, not an ABG366 substitute. The exact ABG366 boot artifact and recovered ELF are the authoritative target-specific static evidence.
 - **CVE-2021-1905 candidate:** The exact image contains the pre-fix `useraddr` state transition, the mapped-VMA callback table, the `mmap` assignment, the busy check, and the reference-count sequence. The route is connected in code, but scheduling, multiple-VMA behavior, memory lifetime, and any privilege primitive were not reproduced.
-- **CVE-2020-11261 candidate:** The exact image contains the relevant SVM endpoint-check pattern, and the generic `IOCTL_KGSL_MAP_USER_MEM` route is statically connected through the IOMMU backend. Runtime argument acceptance, device exposure, and impact remain unverified.
-- **Privilege boundary:** The exact compiled SELinux policy permits basic character-device operations from standard app and shell domains for `gpu_device`, and read-only ADB confirms `/dev/kgsl-3d0` exists with mode `0666` and that context. Ioctl behavior and privilege impact remain untested.
+- **CVE-2020-11261 candidate:** The exact image contains the relevant SVM endpoint-check pattern, and the generic `IOCTL_KGSL_MAP_USER_MEM` route is statically connected through the IOMMU backend. A benign property ioctl succeeds as `shell`, but `MAP_USER_MEM` argument acceptance and impact remain unverified.
+- **Privilege boundary:** The exact compiled SELinux policy permits basic character-device operations from standard app and shell domains for `gpu_device`; read-only ADB confirms the node and a controlled benign probe confirms shell-domain open/ioctl/close. Ordinary-app behavior and privilege impact remain untested.
 - **Other candidates:** CVE-2018-5838 remains an advisory lead without target-specific binary proof. CVE-2020-11239 is not directly transferable from its analyzed 4.14/post-4.12 ION path. BBB100-2 and BBB100-3 reports remain different-build claims.
 
-The minimum additional evidence to change this conclusion is either (a) an exact ABG366 source/patch-bearing snapshot that resolves vendor deltas, or (b) explicit approval for a controlled runtime test of the relevant ioctl/mmap behavior. The node and configuration are now verified; no such behavior test was authorized or performed.
+The minimum additional evidence to change this conclusion is either (a) an exact ABG366 source/patch-bearing snapshot that resolves vendor deltas, or (b) a controlled test of the relevant memory-management ioctl/mmap behavior and its security impact. The benign shell-domain property path is now verified; no memory-management request or race test has been performed.
 
 ## Completion criteria
 

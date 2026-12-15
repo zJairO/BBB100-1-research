@@ -182,4 +182,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Assessment:** **The exact binary now has a statically delimited SVM-entry branch and its key validation gate, which is sufficient to define the scope of a future authorized behavior test.** No request was constructed or sent, and no conclusion about accepted arguments, memory corruption, or privilege escalation follows from branch presence alone.
 - **Safety boundary:** Offline disassembly and comparison with the already-held public header only. No device node was opened and no ioctl, mmap, exploit, or fuzzing was performed.
 
+## F-024 — Authorized benign KGSL open and property ioctl succeed as `shell`
+
+- **Method:** After explicit authorization, a self-written static AArch64 helper was copied temporarily to `/data/local/tmp` and executed once through ADB as `uid=2000(shell)`. The helper performed `open(O_RDONLY, "/dev/kgsl-3d0")`, `IOCTL_KGSL_DEVICE_GETPROPERTY` (`0xc0180902`, property `KGSL_PROP_DEVICE_INFO`), and `close`. No memory-management ioctl, mmap, malformed input, exploit, or fuzzing was used.
+- **Direct result:** `open_rc=0 ioctl_rc=0 close_rc=0`. The returned fields were `device_id=1`, `chip_id=0x05000600`, `mmu_enabled=256`, `gpu_id=0`, `gmem_base=0x0`, and `gmem_size=139264`. The helper was removed and device-side absence was verified.
+- **Assessment:** **The exact target accepts a benign KGSL open and property ioctl from the ADB shell domain.** This confirms runtime file-operation entry and a working generic ioctl response, strengthening the static dispatch result. It does not establish ordinary-app reachability, `MAP_USER_MEM` argument acceptance, SVM behavior, the VMA race, memory corruption, privilege escalation, or temporary root. The raw property fields are not treated as independently validated hardware identity.
+- **Safety boundary:** The probe was narrowly scoped and reversible. No memory was allocated or mapped through KGSL, no exploit code was used, and the temporary helper was cleaned up.
+
 ## Evidence rules
