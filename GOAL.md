@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 014–018 completed offline except for GOAL 014's explicitly blocked fresh converter rerun; GOAL 011 physical execution remains approval-gated. **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 014–018 completed offline except for GOAL 014's explicitly blocked fresh converter rerun; GOAL 011 is authorized for one bounded physical verification under the owner standing device-test policy, but has not been executed. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -92,5 +92,5 @@ Do not conflate lack of proof with proof of impossibility. Never declare root ac
 Development and documentation can proceed autonomously. Physical-device exploitation, aggressive fuzzing, partition changes, EDL/flashing, or bootloader changes require explicit approval. Public pushes must not disclose sensitive artifacts or unpublished actionable vulnerabilities.
 
 ## Next action
-- Keep GOAL 011 at `WAITING_FOR_APPROVAL`; further offline work is limited to exact ABG366 source/patch evidence, not exploit development or physical testing.
+- GOAL 011 is `AUTHORIZED_NOT_RUN` under the owner standing physical-testing authorization dated 2026-12-15 (see `AGENTS.md`). Before running, apply the documented test plan, risk assessment, limits, cleanup, and post-test record. This authorization does not imply VMA reachability or root, and it does not override separately protected operations.
 
