@@ -1,6 +1,6 @@
 # Roadmap — GOALS 014–018
 
-**Status:** STAGE A COMPLETE — roadmap and planned GOAL records published before execution.
+**Status:** COMPLETE — STAGE A was published before execution; GOALS 014–018 are now assessed offline, with the GOAL 014 converter rerun explicitly `BLOCKED`.
 
 ## Dependency order
 

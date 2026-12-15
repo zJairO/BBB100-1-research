@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–013 reviewed; GOALS 014–018 are planned; GOAL 011 physical execution remains approval-gated. **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 014–018 completed offline except for GOAL 014's explicitly blocked fresh converter rerun; GOAL 011 physical execution remains approval-gated. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -52,7 +52,7 @@ Details and sources: [findings](docs/findings.md).
 
 ## Next concrete action
 
-**GOALS 006–013 reviewed**:
+**GOALS 006–018 reviewed**:
 
 * Alternative routes were reviewed and excluded or prioritized by exact-target evidence.
 * A bounded physical validation proposal was prepared but not executed.
@@ -61,6 +61,9 @@ Details and sources: [findings](docs/findings.md).
 * GOAL 010's offline permission assessment is complete; no new physical operation was performed.
 * GOAL 011 is prepared but `WAITING_FOR_APPROVAL`; GOALS 012–013 provide conditional feasibility and research-direction decisions without new device activity.
 * STAGE A for GOALS 014–018 is complete and published in the roadmap; all five new GOAL records are initially `PLANNED`.
+* GOAL 014 verified local artifact provenance and exact-ELF inspection; only fresh kernel-to-ELF reconstruction is `BLOCKED` because `vmlinux-to-elf` is unavailable.
+* GOALS 015–016 completed function-level patch audits: both CVE-2021-1905 fix themes are not observed, and the CVE-2020-11261 endpoint-check pattern remains present; runtime impact is unresolved.
+* GOALS 017–018 completed an independent audit and consolidated decision; no conclusion supports exploitability or temporary root.
 
 ## Evidence-based feasibility assessment
 
@@ -89,5 +92,5 @@ Do not conflate lack of proof with proof of impossibility. Never declare root ac
 Development and documentation can proceed autonomously. Physical-device exploitation, aggressive fuzzing, partition changes, EDL/flashing, or bootloader changes require explicit approval. Public pushes must not disclose sensitive artifacts or unpublished actionable vulnerabilities.
 
 ## Next action
-- Execute GOAL 014 offline from the published roadmap; do not execute GOAL 011 or any physical-device operation.
+- Keep GOAL 011 at `WAITING_FOR_APPROVAL`; further offline work is limited to exact ABG366 source/patch evidence, not exploit development or physical testing.
 

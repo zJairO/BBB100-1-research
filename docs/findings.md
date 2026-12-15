@@ -262,3 +262,21 @@ The minimum useful physical follow-up is a separately approved valid in-range VM
 - **Offline decision:** The only proposed correction to GOAL 009 is `O_RDWR|O_CLOEXEC`; allocation size, flags, ID offset, mapping protection, mapping count, cleanup, and app security context remain unchanged.
 - **Conditional scope:** A successful future mapping would demonstrate ordinary VMA-path reachability only. A driver rejection would classify that specific boundary. Neither outcome alone would demonstrate CVE-2021-1905 impact, memory corruption, privilege escalation, or root.
 - **Research direction:** CVE-2021-1905 and CVE-2020-11261 remain unresolved target-specific candidates; CVE-2020-11239 and later/different-variant routes remain excluded within their documented scopes. No new physical operation was authorized or performed for GOALS 011–013.
+
+## F-037 — GOAL 014 artifact provenance reproduced
+
+- **Hashes:** The local archive MD5, boot-image SHA-256, compressed/decompressed kernel SHA-256 values, and recovered-ELF SHA-256 match the previously recorded values. Local `readelf` identifies the recovered artifact as AArch64 and reproduces 128,492 symbol rows.
+- **Identity:** Local boot-image strings reproduce `ABG366`, `BBB100-1`, `3.18.71-perf-ge4f181f`, and the 2018-08-30 build timestamp. Relevant KGSL symbols reappear at the recorded addresses.
+- **Limit:** `vmlinux-to-elf` is not installed, so a fresh kernel-to-ELF reconstruction is explicitly blocked; no substitute tool was treated as equivalent.
+
+## F-038 — GOAL 015 CVE-2021-1905 patch-state audit
+
+The authoritative Project Zero analysis identifies two relevant patch themes: shared-VMA accounting in `kgsl_gpumem_vm_close()` and locking of shared memory-descriptor state. The exact ABG366 close/read/write sequence remains pre-fix-shaped, with no corresponding accounting or lock operation observed in the recovered functions. This supports **fix not observed in the compared sequence**, not a demonstrated use-after-free or root primitive.
+
+## F-039 — GOAL 016 CVE-2020-11261 patch-state audit
+
+The exact `kgsl_iommu_set_svm_region` retains the endpoint-check pattern and lacks an identified full-interval/global-overlap validation step. The GHSL advisory's later clarification limits the original exploit interpretation, so the result is **pre-fix pattern observed; security impact unresolved**, not confirmed code execution or root.
+
+## F-040 — GOALS 017–018 independent decision
+
+The independent audit confirms provenance, exact function identities, normal app reachability, and static patch-state observations, while correcting any implication that those facts prove exploitability. CVE-2021-1905 and CVE-2020-11261 remain unresolved; other reviewed routes stay excluded within defined scopes. GOAL 011 remains `WAITING_FOR_APPROVAL`, and temporary root remains unverified.
