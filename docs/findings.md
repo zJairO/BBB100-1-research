@@ -372,6 +372,7 @@ The independent audit confirms provenance, exact function identities, normal app
 - **UAF path:** after the two-process race maps the same entry, freeing the entry in one process (or its exit) drops the reference to zero and runs `kgsl_mem_entry_destroy` → `kgsl_sharedmem_free` → `kgsl_mmu_put_gpuaddr`, then `kfree(entry)`. The other process still holds a live VMA whose `vm_private_data` points to the freed entry; its later `kgsl_gpumem_vm_close` writes `memdesc.useraddr` and calls `kgsl_mem_entry_put` on freed memory.
 - **ABY299 error path:** `kgsl_get_unmapped_area` puts the entry on its error branches after `get_mmap_entry`, matching Project Zero's hint about an error path calling `kgsl_iommu_put_gpuaddr` on a successfully allocated mapping; `kgsl_iommu_put_gpuaddr` calls `BUG()` when `_remove_gpuaddr` cannot find the address.
 - **Device-test conclusion:** the smallest observable UAF is to win the race, free the allocation in the parent, and have the child `munmap` its still-live VMA; the observable is a kernel warning/oops, crash, or reboot.
+- See also `docs/analysis/CVE-2021-1905-root-cause-review.md`, which frames the defect as object-lifetime versus mapping-lifetime versus shared-state conflation rather than a single missing reference.
 
 ## F-056 — GOAL 030 UAF trigger not reached in 256 attempts
 
@@ -385,6 +386,7 @@ The independent audit confirms provenance, exact function identities, normal app
 - **`kgsl_mem_entry_destroy` (`0xffffffc000511474`):** calls `kgsl_sharedmem_free(&entry->memdesc)` (memdesc at entry offset `0x8`) and then `kfree(entry)`, so the object is a reallocatable slab allocation.
 - **`kgsl_gpumem_vm_close` (`0xffffffc000511914`):** writes `entry->memdesc.useraddr = 0` at offset `0x20`, then atomically decrements the entry kref at offset `0x0`; an underflow traps with `brk #0x800` (kernel BUG).
 - **Primitive:** the race can free `kgsl_mem_entry` while a stale VMA still references it. Reclaiming the slab object with a controlled `memdesc.ops` and faulting the stale VMA reaches the `blr ops->vmfault` indirect call — the standard function-pointer hijack for kernel execution. This is identified from disassembly only and has not been weaponized.
+- This primitive is downstream of the root cause documented in `docs/analysis/CVE-2021-1905-root-cause-review.md`.
 
 ## F-058 — GOAL 031 multi-racer win and free-before-close with no visible fault
 
