@@ -1,6 +1,6 @@
 # GOAL 011 — Permission-correct VMA verification
 
-**Status:** `WAITING_FOR_APPROVAL` — offline preparation complete; the previous physical-test authorization was consumed by GOAL 009.
+**Status:** `AUTHORIZED_NOT_RUN` — offline preparation complete; the owner granted standing authorization for controlled physical research on this BBB100-1 on 2026-12-15. This single bounded test has not been executed.
 
 ## Offline preparation
 
@@ -14,9 +14,11 @@ openat(AT_FDCWD, "/dev/kgsl-3d0", O_RDWR | O_CLOEXEC, 0)
 
 All other parameters remain unchanged: ordinary `untrusted_app` process, one 4096-byte `GPUMEM_ALLOC_ID` allocation without the CPU-map flag, the returned allocation ID as `id << PAGE_SHIFT`, the returned `mmapsize`, one `PROT_READ | PROT_WRITE`/`MAP_SHARED` mapping attempt, normal ID-based free, close, uninstall, and device-health verification. The Linux `mmap(2)` contract likewise states that requested protection must not conflict with the file's open mode: https://man7.org/linux/man-pages/man2/mmap.2.html.
 
-## Physical execution gate
+## Physical execution authorization
 
-No application has been installed or launched for GOAL 011. A new explicit owner authorization is required for exactly one session. The authorization must not be interpreted to permit races, concurrency, VMA splitting, malformed input, changed allocation parameters, fuzzing, exploitation, privilege escalation, or root attempts.
+The owner's standing authorization, recorded in `AGENTS.md` and `docs/decisions.md` on 2026-12-15, covers this **single permission-correct VMA test** on the owned BBB100-1 / ABG366. No per-test permission request is required. **Authorization does not mean execution**: no new application, ADB operation, or VMA probe was performed by this documentation update.
+
+Before running, verify the actual device identity, read the standing test policy, check an appropriate backup/recovery plan, record the bounded test plan and stop conditions, then use only the single previously proposed operation. Do not infer authorization for parameter changes, retries after an unexpected result, stress loops, uncontrolled race/fuzz operations, persistence or destructive changes. Log the result and post-test device health, including negative and aborted results.
 
 ## Expected outcomes
 
