@@ -38,6 +38,11 @@ In every outcome, collect only sanitized return statuses, whether a VMA was crea
 - **Classification:** **Inconclusive for VMA reachability.** Two bounded identical installer attempts identify an unresolved ADB/package-installation blocker, not a KGSL rejection and not evidence for or against CVE-2021-1905, privilege escalation, or temporary root.
 - **Remaining uncertainty:** The permission-correct VMA path remains untested. Any future attempt must first diagnose the installation transport issue offline or with ordinary read-only ADB diagnostics; it must not silently retry the physical probe or alter its parameters.
 
+## Follow-up launch record — 2026-12-15
+
+- The APK eventually installed successfully after the bounded installer timeout, but its first launch terminated immediately with `UnsatisfiedLinkError` because the native library was packaged at the wrong APK path. No native probe code ran and no KGSL request was issued.
+- A corrected APK was built and locally verified with the library at `lib/arm64-v8a/libgoal011probe.so`. It has not yet been installed or launched.
+
 ## Cleanup
 
 Stop the disposable process if necessary, remove the application, verify package/process absence, confirm ADB connectivity, SELinux `Enforcing`, `/dev/kgsl-3d0` presence, boot health, and absence of relevant kernel/ANR indicators. Do not repair, reboot, reconfigure, or modify persistent device state.

@@ -251,6 +251,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Health:** ADB remained usable; boot completion stayed `1`, SELinux stayed `Enforcing`, `/dev/kgsl-3d0` remained present, and uptime advanced normally.
 - **Assessment:** The installation/transport blocker is reproducible within two bounded attempts. GOAL 011 remains inconclusive for VMA reachability; no additional retry is justified without diagnosing the device-side prompt or package-installer path.
 
+## F-043 — First launch failed before native code due to APK packaging
+
+- **Direct result:** The package eventually installed, but launch terminated with Android `UnsatisfiedLinkError`: `libgoal011probe.so` was not found in the native library directory. The process exited before `probe()` ran.
+- **Assessment:** This is a test-artifact packaging failure, not a KGSL or device result. No allocation, `mmap`, privilege operation, or root test occurred. A corrected APK was built and verified offline with the native library under `lib/arm64-v8a/`; it remains uninstalled.
+
 ## F-032 — GOAL 006 alternative-route assessment
 
 The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is tied to the published 4.14/post-4.12 ION path, CVE-2018-5838 lacks an ABG366 component/fix match, CVE-2023-33107 is a much later advisory with no ABG366 correspondence, and BBB100-2/BBB100-3 reports are different variants. The exact-image KGSL candidates remain unresolved; no payload or active test was performed.
