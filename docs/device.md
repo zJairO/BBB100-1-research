@@ -75,6 +75,10 @@ The app opened `/dev/kgsl-3d0` successfully and completed one valid page-sized a
 
 This establishes application reachability for one valid map under the observed conditions. It does not establish a vulnerable range condition, VMA race, memory corruption, privilege escalation, or temporary root.
 
+## Authorized ordinary-application range-gate probe — 2026-12-15
+
+In a fresh disposable app process, the valid map was followed by one KGSL file `mmap` using the returned `gpuaddr` as the page offset. The operation returned `-1` with `errno=22 (EINVAL)`, as predicted by the exact range gate; no device VMA was created. Ordinary anonymous-page `munmap` and file `close` succeeded, and package/process cleanup was verified. The device remained `Enforcing` with `/dev/kgsl-3d0` present and unchanged.
+
 ## Read-only inspection when needed
 
 Connect and authorize **only the owner's** device. These commands query properties without changing it:

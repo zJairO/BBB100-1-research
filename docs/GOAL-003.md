@@ -1,6 +1,6 @@
 # GOAL 003 — KGSL application reachability and VA/SVM analysis
 
-**Status:** COMPLETE — application reachability established; lifecycle/range validation remains separately gated.
+**Status:** COMPLETE — application reachability and one bounded range-gate behavior established; VMA lifecycle/race validation remains separately gated.
 
 ## Scope
 
@@ -49,9 +49,13 @@ No retries, loops, malformed requests, mmap/VMA lifecycle tests, races, fuzzing,
 
 The disposable APK ran in the actual application process with UID `10197` and SELinux domain `u:r:untrusted_app:s0:c512,c768`. It opened `/dev/kgsl-3d0` successfully and completed the same one-page, well-formed address/SVM `MAP_USER_MEM` operation. The sanitized application log reported `open_rc=42`, `map_rc=0`, `gpuaddr_present=true`, `munmap_rc=0`, and `close_rc=0`; no `SHAREDMEM_FREE` request was issued. The package and process were absent after uninstall, and the device remained SELinux `Enforcing` with `/dev/kgsl-3d0` present and labeled `gpu_device`.
 
+### Bounded range-gate validation — 2026-12-15
+
+With the same one-page map in a fresh disposable application process, the app made one `mmap` request on the KGSL file using the returned `gpuaddr` as the page offset. The result was `device_mmap_rc=-1` with `device_mmap_errno=22 (EINVAL)`, matching the exact `kgsl_sharedmem_find` range gate. No device VMA was created and therefore no device-VMA unmap was attempted; ordinary anonymous-page `munmap` and file `close` both returned success. The package and process were again absent after uninstall, and the device condition was unchanged.
+
 ## Phase 3 — assessment gate
 
-**Classification: Application-reachable under the observed ABG366 conditions.** A normal `untrusted_app` process can open the node and complete one valid page-sized map. This does not establish a vulnerable range condition, memory corruption, privilege escalation, temporary root, or ordinary-app access to any separate VMA/race path. Any future lifecycle/range validation requires a separate authorization gate.
+**Classification: Application-reachable under the observed ABG366 conditions, with the tested returned-address `mmap` path rejected by the range gate.** A normal `untrusted_app` process can open the node and complete one valid page-sized map, but the returned CPU VA cannot be used as a KGSL device-file mapping offset under the observed exact code path. This does not establish a vulnerable range condition, memory corruption, privilege escalation, temporary root, or the CVE-2021-1905 VMA race. Any future lifecycle/race validation requires a separate authorization gate.
 
 ### Next authorization gate
 

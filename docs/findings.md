@@ -216,4 +216,10 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Cleanup:** The package and process were absent after uninstall. The device remained SELinux `Enforcing`, and `/dev/kgsl-3d0` remained present with `gpu_device` context and mode `0666`.
 - **Assessment:** **The KGSL route is application-reachable under the observed ABG366 conditions.** This proves only one valid map from an ordinary app domain; it does not prove the CVE-2020-11261 range impact, the CVE-2021-1905 VMA race, memory corruption, privilege escalation, or temporary root.
 
+## F-029 — Returned SVM address is rejected by one ordinary-app KGSL `mmap` request
+
+- **Method:** In a fresh disposable `untrusted_app` process, the helper opened the node, repeated one valid page-sized address/SVM map, and made exactly one KGSL file `mmap` request using the returned `gpuaddr` as its page offset. It did not access the mapped address, repeat the request, issue `SHAREDMEM_FREE`, or perform VMA splitting, concurrency, or race operations.
+- **Direct result:** The map succeeded; the device-file `mmap` returned `-1` with `errno=22 (EINVAL)`. The ordinary anonymous-page `munmap` and file `close` succeeded. The package and process were absent after uninstall; SELinux remained `Enforcing` and `/dev/kgsl-3d0` remained present with `gpu_device` context and mode `0666`.
+- **Assessment:** **The exact range gate is application-observable and rejects the returned CPU VA before a KGSL VMA is created.** This is consistent with F-027 and narrows the tested path; it neither rules out all valid KGSL mappings nor proves or disproves the separate CVE-2021-1905 lifecycle candidate.
+
 ## Evidence rules
