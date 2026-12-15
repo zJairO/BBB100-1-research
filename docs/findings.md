@@ -256,6 +256,13 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Direct result:** The package eventually installed, but launch terminated with Android `UnsatisfiedLinkError`: `libgoal011probe.so` was not found in the native library directory. The process exited before `probe()` ran.
 - **Assessment:** This is a test-artifact packaging failure, not a KGSL or device result. No allocation, `mmap`, privilege operation, or root test occurred. A corrected APK was built and verified offline with the native library under `lib/arm64-v8a/`; it remains uninstalled.
 
+## F-044 — Permission-correct KGSL VMA path completes from untrusted_app
+
+- **Method:** After correcting the APK packaging, one disposable `untrusted_app_25` process performed exactly one `O_RDWR | O_CLOEXEC` open, one 4096-byte `GPUMEM_ALLOC_ID` allocation, one writable shared device `mmap` using the returned ID offset, ordinary `munmap`, ID-based free, and close. No retry, loop, malformed input, concurrency, VMA split, race, or exploit operation was used.
+- **Direct result:** Allocation succeeded with `id=1`, `gpuaddr=0x300000`, and `mmapsize=4096`. The device `mmap` returned success, followed by successful `munmap`, free, and close. The UI capture completed and displayed the sanitized return values.
+- **Cleanup and health:** The app was force-stopped and uninstalled. Package/process absence was verified; the device remained boot-complete with SELinux `Enforcing`, `/dev/kgsl-3d0` present, and no bounded kernel-health indicator.
+- **Assessment:** **Normal KGSL VMA reachability is verified from an ordinary app.** This narrows the prior `EACCES`/`EINVAL` results to their tested parameters and confirms no failure at the normal VMA path under the corrected descriptor mode. It does not demonstrate the CVE-2021-1905 race, memory corruption, privilege escalation, or temporary root.
+
 ## F-032 — GOAL 006 alternative-route assessment
 
 The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is tied to the published 4.14/post-4.12 ION path, CVE-2018-5838 lacks an ABG366 component/fix match, CVE-2023-33107 is a much later advisory with no ABG366 correspondence, and BBB100-2/BBB100-3 reports are different variants. The exact-image KGSL candidates remain unresolved; no payload or active test was performed.

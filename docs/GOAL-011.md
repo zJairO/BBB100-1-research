@@ -1,6 +1,6 @@
 # GOAL 011 — Permission-correct VMA verification
 
-**Status:** `ABORTED / INCONCLUSIVE` — the disposable APK build was verified, but installation blocked before the application launched. No KGSL operation or VMA attempt ran.
+**Status:** `COMPLETE` — one permission-correct VMA attempt reached and completed the normal KGSL mapping lifecycle; no privilege escalation or root was demonstrated.
 
 ## Offline preparation
 
@@ -42,6 +42,15 @@ In every outcome, collect only sanitized return statuses, whether a VMA was crea
 
 - The APK eventually installed successfully after the bounded installer timeout, but its first launch terminated immediately with `UnsatisfiedLinkError` because the native library was packaged at the wrong APK path. No native probe code ran and no KGSL request was issued.
 - A corrected APK was built and locally verified with the library at `lib/arm64-v8a/libgoal011probe.so`. It has not yet been installed or launched.
+
+## Final controlled execution — 2026-12-15
+
+- The corrected APK launched once as `u:r:untrusted_app_25:s0:c512,c768`, UID `10202`.
+- The one page-sized allocation succeeded: `alloc_rc=0`, `id=1`, `gpuaddr=0x300000`, `mmapsize=4096`.
+- The permission-correct device mapping succeeded: `device_mmap_rc=0`; ordinary `munmap`, ID-based free, and close all returned success.
+- The UI capture completed and was removed from the device. The app was force-stopped and uninstalled; package and process absence were verified.
+- Post-test health remained normal: ADB connected, boot completion `1`, SELinux `Enforcing`, and `/dev/kgsl-3d0` present with the expected `gpu_device` label. No bounded kernel-log check showed panic, oops, BUG, fatal, watchdog, or GPU/KGSL indicator.
+- **Classification:** The normal allocation-to-VMA-to-teardown path is **verified reachable** from an ordinary untrusted application under ABG366. This does not demonstrate the CVE-2021-1905 race, memory corruption, privilege escalation, `uid=0`, or temporary root.
 
 ## Cleanup
 

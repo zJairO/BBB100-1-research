@@ -2,7 +2,7 @@
 
 Research into the feasibility of **temporary root from the running Android environment** on a BlackBerry KEYone **BBB100-1**, without unlocking the bootloader or permanently modifying firmware.
 
-**Status (2026-12-15):** The KGSL route is **APPLICATION-REACHABLE** under the observed conditions but temporary-root feasibility remains **UNRESOLVED**: Phase II verified artifact hashes and strengthened function-level patch-state assessments, while no VMA, exploitability, privilege impact, or temporary root has been demonstrated. GOAL 011 was attempted once under owner authorization but stopped at a blocked APK installation before launch; no new KGSL operation ran. Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**.
+**Status (2026-12-15):** The KGSL route is **APPLICATION-REACHABLE** and the normal permission-correct VMA lifecycle is now verified under the observed conditions, but temporary-root feasibility remains **UNRESOLVED**: Phase II verified artifact hashes and strengthened function-level patch-state assessments, while no race, exploitability, privilege impact, or temporary root has been demonstrated. Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**.
 
 ## Project documents
 
