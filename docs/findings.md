@@ -275,6 +275,13 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Classification:** CVE-2021-1905 and CVE-2020-11261 remain unresolved with the evidence gaps stated in GOALS 020–021. CVE-2020-11239 remains ruled out only within the reviewed transfer scope; later/different-variant leads remain non-proof for BBB100-1.
 - **Research direction:** Further work is justified only after exact ABG366 source/patch evidence or a newly documented, independently bounded non-destructive question. The successful GOAL 011 test must not be repeated, and no race, malformed input, corruption, or privilege test is justified by the current evidence.
 
+## F-047 — GOAL 023 exact-source discovery result
+
+- **Authenticated Git evidence:** Current refs for the official `blackberry/android-linux-kernel` repository expose `msm8953/ABY299` at `a3ca3a86bcbb541083c47743cd26dd2be15f23e8`; the filtered MSM8953/ABG366 check returned no `ABG366` branch. The same result was observed in three public mirrors/forks queried over SSH.
+- **Public documentation evidence:** The official README describes the branch convention as `[platform]/[build number]`, and the repository's issue index includes the historical “No sources for KEYone/Motion/Aurora” issue. Neither establishes that no private or unindexed archive exists.
+- **Artifact distinction:** Public ABG366 listings at HalabTech and AndroidFileHost are firmware/autoloader records. They do not provide a source tree or vendor patch manifest; the exact binary hashes and disassembly already recorded remain separate target-specific evidence.
+- **Assessment:** No exact public ABG366 source snapshot or patch delta was verified. This narrows the source question but does not change either CVE assessment or prove non-exploitability.
+
 ## F-032 — GOAL 006 alternative-route assessment
 
 The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is tied to the published 4.14/post-4.12 ION path, CVE-2018-5838 lacks an ABG366 component/fix match, CVE-2023-33107 is a much later advisory with no ABG366 correspondence, and BBB100-2/BBB100-3 reports are different variants. The exact-image KGSL candidates remain unresolved; no payload or active test was performed.
