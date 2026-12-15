@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOAL 003 continues the application-reachability investigation. **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–004 completed; GOAL 005 is next. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -35,6 +35,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - Offline disassembly of the exact ABG366 image explains the `EINVAL` path: `SHAREDMEM_FREE` calls `kgsl_sharedmem_find`, which first rejects addresses failing `kgsl_mmu_gpuaddr_in_range`. The result is consistent with the returned SVM user address and does not prove a failed map or incomplete process cleanup.
 - GOAL 003 Phase 2 established that a normal `untrusted_app` process (UID `10197`, domain `u:r:untrusted_app:s0:c512,c768`) can open `/dev/kgsl-3d0` and complete one valid page-sized address/SVM `MAP_USER_MEM` request; `munmap`/`close` and uninstall cleanup succeeded. No `SHAREDMEM_FREE`, lifecycle, race, malformed-input, exploit, or root test was performed.
 - The authorized bounded range-gate follow-up repeated the valid map from `untrusted_app` and made one KGSL file `mmap` using its returned `gpuaddr`; it returned `EINVAL` before creating a device VMA. No VMA split, lifecycle race, malformed input, exploit, or root test was performed.
+- GOAL 004 offline reconstruction confirms `get_mmap_entry` performs ID/address lookup, range, callback, shared-`useraddr`, and length gates before `kgsl_mmap` installs VMA state; the exact `vm_open`/`vm_close` callbacks retain the pre-fix shared-state/reference pattern. The app-domain `EINVAL` occurs before those callbacks.
 - Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
 - Reviewed additional authoritative vulnerability records. ABY299 matches the published pre-fix SVM range-check pattern for CVE-2020-11261; CVE-2020-11239 is not directly transferable because its published analysis is tied to the 4.14/post-4.12 ION path. Both remain unverified for ABG366.
 - Extracted additional provenance from the exact ABG366 kernel: internal Code Aurora/TCL MSM8953 source-path strings, KALLSYMS enabled, and global KGSL names. Public searches found no matching source snapshot; no function addresses were recoverable with the available host tools.
@@ -50,11 +51,11 @@ Details and sources: [findings](docs/findings.md).
 
 ## Next concrete action
 
-**GOAL 003 continuation**:
+**GOAL 005 continuation**:
 
-* Reconstruct the exact VA/SVM ranges offline, then perform one explicitly authorized valid mapping test from an ordinary application process.
-* Do not infer ordinary-app reachability from the SELinux policy or from the earlier shell-domain probes.
-* Preserve the unresolved root assessment and stop before any lifecycle, race, malformed-input, or exploit test.
+* Compare the exact ABG366 binary and configuration with documented KGSL fixes and the official ABY299 reference.
+* Build a vulnerability/mitigation evidence matrix without new device tests.
+* Preserve the unresolved root assessment and do not infer exploitability from reachable interfaces.
 
 ## Evidence-based feasibility assessment
 
@@ -63,7 +64,7 @@ Details and sources: [findings](docs/findings.md).
 - **Exact source:** Not found in the public search. The authenticated official `msm8953/ABY299` tree is the closest vendor-family baseline, not an ABG366 substitute. The exact ABG366 boot artifact and recovered ELF are the authoritative target-specific static evidence.
 - **CVE-2021-1905 candidate:** The exact image contains the pre-fix `useraddr` state transition, the mapped-VMA callback table, the `mmap` assignment, the busy check, and the reference-count sequence. The route is connected in code, but scheduling, multiple-VMA behavior, memory lifetime, and any privilege primitive were not reproduced.
 - **CVE-2020-11261 candidate:** The exact image contains the relevant SVM endpoint-check pattern, and the generic `IOCTL_KGSL_MAP_USER_MEM` route is statically connected through the IOMMU backend. A benign property ioctl and one valid page-sized address/SVM map succeed as `shell`; the relevant range condition and security impact remain unverified.
-- **Privilege boundary:** The exact compiled SELinux policy permits basic character-device operations from standard app and shell domains for `gpu_device`; read-only ADB confirms the node and controlled shell-domain probes confirm open/ioctl/map/close behavior. Ordinary-app behavior and privilege impact remain untested.
+- **Privilege boundary:** The exact compiled SELinux policy permits basic character-device operations from standard app and shell domains for `gpu_device`; runtime probes confirm both shell and ordinary-app open/map behavior. Privilege impact and escalation remain untested.
 - **Other candidates:** CVE-2018-5838 remains an advisory lead without target-specific binary proof. CVE-2020-11239 is not directly transferable from its analyzed 4.14/post-4.12 ION path. BBB100-2 and BBB100-3 reports remain different-build claims.
 
 The minimum additional evidence to change this conclusion is either (a) an exact ABG366 source/patch-bearing snapshot that resolves vendor deltas, or (b) a separately approved controlled test of the remaining mmap/VMA lifecycle behavior and its security impact. A valid one-page map is now verified from both `shell` and `untrusted_app`; the returned-address `mmap` and explicit free paths are rejected by the exact range gate, but no VMA race or privilege-impact test has been attempted.

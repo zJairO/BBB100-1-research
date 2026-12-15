@@ -8,6 +8,7 @@ Research into the feasibility of **temporary root from the running Android envir
 
 - [GOAL 001](GOAL.md) — objective, progress, blockers, and completion criteria.
 - [GOAL 003](docs/GOAL-003.md) — KGSL application reachability and exact VA/SVM reconstruction.
+- [GOAL 004](docs/GOAL-004.md) — exact KGSL mapping and VMA semantics.
 - [Agent instructions](AGENTS.md) — operational boundaries for autonomous work.
 - [Device profile](docs/device.md) — sanitized owner-provided ADB properties and remaining unknowns.
 - [Research findings](docs/findings.md) — public evidence and applicability assessments.

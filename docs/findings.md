@@ -222,4 +222,10 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Direct result:** The map succeeded; the device-file `mmap` returned `-1` with `errno=22 (EINVAL)`. The ordinary anonymous-page `munmap` and file `close` succeeded. The package and process were absent after uninstall; SELinux remained `Enforcing` and `/dev/kgsl-3d0` remained present with `gpu_device` context and mode `0666`.
 - **Assessment:** **The exact range gate is application-observable and rejects the returned CPU VA before a KGSL VMA is created.** This is consistent with F-027 and narrows the tested path; it neither rules out all valid KGSL mappings nor proves or disproves the separate CVE-2021-1905 lifecycle candidate.
 
+## F-030 — Exact ABG366 VMA lifecycle is connected but not runtime-exercised
+
+- **Direct disassembly:** `get_mmap_entry` at `0xffffffc0005125d8` first tries `kgsl_sharedmem_find_id`, then falls back to `kgsl_sharedmem_find` on `pgoff << PAGE_SHIFT`; it checks memory callbacks, shared `useraddr`, and VMA length before returning a referenced entry. `kgsl_mmap` at `0xffffffc000512a04` stores the entry in VMA private data, installs the exact `kgsl_gpumem_vm_ops` table, and writes the VMA start to shared `useraddr`.
+- **Callback sequence:** `kgsl_gpumem_vm_open` at `0xffffffc00050f414` increments the entry reference; `kgsl_gpumem_vm_close` at `0xffffffc000511914` clears shared `useraddr` before decrementing and possibly destroying the entry. This is the target-specific pre-fix race-shaped sequence.
+- **Assessment:** **The lifecycle is statically connected and remains a plausible CVE-2021-1905 research candidate, but no VMA callback ran in the authorized app probe.** The returned CPU VA was rejected by the range gate first; multiple VMAs, timing, use-after-free, memory corruption, privilege escalation, and temporary root remain unverified.
+
 ## Evidence rules

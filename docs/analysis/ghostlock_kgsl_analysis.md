@@ -21,3 +21,7 @@ Find an exact ABG366 kernel source archive or patch-bearing source snapshot, or 
 ## GOAL 003 handoff
 
 The offline VA/SVM phase is complete. The exact image reconstructs the normal 64-bit per-process intervals as `[0x500000000, 0x600000000)`, the SVM interval `[0x700000000, 0x800000000)`, and the 32-bit-compatible interval `[0x300000, 0xbf000000)`. The successful shell-domain map returned the CPU user address `0x4cfe621000`, outside those intervals. The exact `kgsl_iommu_set_svm_region` checks accept this high address because they do not enforce the stored upper SVM bound; `kgsl_sharedmem_find` later rejects it through `kgsl_mmu_gpuaddr_in_range`, explaining `SHAREDMEM_FREE` `EINVAL`. The configured range values are static reconstruction; no runtime pagetable dump was taken.
+
+## GOAL 004 mapping/VMA assessment
+
+The exact `get_mmap_entry` path first tries a memory ID and then an address lookup, with the latter gated by `kgsl_mmu_gpuaddr_in_range`. `kgsl_mmap` installs the recovered VMA callbacks only after that lookup, operation validation, shared-`useraddr` busy check, and length checks succeed. The exact `vm_open`/`vm_close` sequence retains the pre-fix shared-state/reference-count pattern associated with CVE-2021-1905. The ordinary-app returned-address `mmap` failed at the range gate, so no VMA callback was exercised. The candidate remains statically plausible but runtime race, memory-corruption, privilege, and root impact remain unresolved.
