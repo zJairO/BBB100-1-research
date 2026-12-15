@@ -228,4 +228,11 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Callback sequence:** `kgsl_gpumem_vm_open` at `0xffffffc00050f414` increments the entry reference; `kgsl_gpumem_vm_close` at `0xffffffc000511914` clears shared `useraddr` before decrementing and possibly destroying the entry. This is the target-specific pre-fix race-shaped sequence.
 - **Assessment:** **The lifecycle is statically connected and remains a plausible CVE-2021-1905 research candidate, but no VMA callback ran in the authorized app probe.** The returned CPU VA was rejected by the range gate first; multiple VMAs, timing, use-after-free, memory corruption, privilege escalation, and temporary root remain unverified.
 
+## F-031 — GOAL 005 vulnerability and mitigation matrix
+
+- **Exact-target candidates:** CVE-2021-1905 and CVE-2020-11261 have target-specific pre-fix code-pattern evidence and reachable map-interface evidence, but neither has a demonstrated race, memory-corruption effect, privilege primitive, or root result. The returned-address device `mmap` is rejected before VMA creation.
+- **Non-transferable or weak leads:** CVE-2020-11239 is tied by its public analysis to a different 4.14/post-4.12 ION ABI; CVE-2018-5838 lacks exact ABG366 component/fix proof; BBB100-2 reports target different builds. No exploit code was copied or run.
+- **Mitigations:** Exact configuration confirms PAN, hardened usercopy, SELinux, IOMMU, Grsecurity hardening, forced module signatures, disabled user namespaces, and compatibility support. These may constrain impact but do not substitute for the missing KGSL fixes or prove exploitability is impossible.
+- **Conclusion:** The target-specific posture is **reachable candidates with unresolved security impact**, not a root demonstration or a proof of safety.
+
 ## Evidence rules

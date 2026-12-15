@@ -25,3 +25,7 @@ The offline VA/SVM phase is complete. The exact image reconstructs the normal 64
 ## GOAL 004 mapping/VMA assessment
 
 The exact `get_mmap_entry` path first tries a memory ID and then an address lookup, with the latter gated by `kgsl_mmu_gpuaddr_in_range`. `kgsl_mmap` installs the recovered VMA callbacks only after that lookup, operation validation, shared-`useraddr` busy check, and length checks succeed. The exact `vm_open`/`vm_close` sequence retains the pre-fix shared-state/reference-count pattern associated with CVE-2021-1905. The ordinary-app returned-address `mmap` failed at the range gate, so no VMA callback was exercised. The candidate remains statically plausible but runtime race, memory-corruption, privilege, and root impact remain unresolved.
+
+## GOAL 005 vulnerability and mitigation assessment
+
+The exact image confirms the pre-fix code patterns associated with CVE-2021-1905 and CVE-2020-11261, while the ordinary-app map is reachable and the returned-address device `mmap` is rejected before VMA creation. PAN, hardened usercopy, SELinux, IOMMU, Grsecurity, module-signature enforcement, and disabled user namespaces are meaningful defenses but do not prove either exploitability or impossibility. The 4.14/post-4.12 CVE-2020-11239 analysis and BBB100-2 reports are not directly transferable to ABG366. See `docs/GOAL-005.md` and F-031.

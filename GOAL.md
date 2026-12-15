@@ -1,6 +1,6 @@
 # GOAL 001 — BBB100-1 Android-level temporary root research
 
-**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–004 completed; GOAL 005 is next. **No root access has been demonstrated on the target BBB100-1.**
+**Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 003–005 completed; GOAL 006 is next. **No root access has been demonstrated on the target BBB100-1.**
 
 ## Objective
 
@@ -36,6 +36,7 @@ A successful report must refer to the **exact** model, build, kernel, security p
 - GOAL 003 Phase 2 established that a normal `untrusted_app` process (UID `10197`, domain `u:r:untrusted_app:s0:c512,c768`) can open `/dev/kgsl-3d0` and complete one valid page-sized address/SVM `MAP_USER_MEM` request; `munmap`/`close` and uninstall cleanup succeeded. No `SHAREDMEM_FREE`, lifecycle, race, malformed-input, exploit, or root test was performed.
 - The authorized bounded range-gate follow-up repeated the valid map from `untrusted_app` and made one KGSL file `mmap` using its returned `gpuaddr`; it returned `EINVAL` before creating a device VMA. No VMA split, lifecycle race, malformed input, exploit, or root test was performed.
 - GOAL 004 offline reconstruction confirms `get_mmap_entry` performs ID/address lookup, range, callback, shared-`useraddr`, and length gates before `kgsl_mmap` installs VMA state; the exact `vm_open`/`vm_close` callbacks retain the pre-fix shared-state/reference pattern. The app-domain `EINVAL` occurs before those callbacks.
+- GOAL 005's matrix classifies CVE-2021-1905 and CVE-2020-11261 as target-specific static candidates with unresolved security impact; CVE-2020-11239 is not directly transferable, and the remaining leads lack exact-target proof. PAN, hardened usercopy, SELinux, IOMMU, Grsecurity, module signatures, and disabled user namespaces are confirmed mitigations, not exploitability verdicts.
 - Rechecked the official repository refs and rejected an alleged separate KEYone kernel repository. No public `ABG366` source branch or verified `ge4f181f` commit was found; the negative result is recorded as a search result, not proof of nonexistence.
 - Reviewed additional authoritative vulnerability records. ABY299 matches the published pre-fix SVM range-check pattern for CVE-2020-11261; CVE-2020-11239 is not directly transferable because its published analysis is tied to the 4.14/post-4.12 ION path. Both remain unverified for ABG366.
 - Extracted additional provenance from the exact ABG366 kernel: internal Code Aurora/TCL MSM8953 source-path strings, KALLSYMS enabled, and global KGSL names. Public searches found no matching source snapshot; no function addresses were recoverable with the available host tools.
@@ -51,11 +52,11 @@ Details and sources: [findings](docs/findings.md).
 
 ## Next concrete action
 
-**GOAL 005 continuation**:
+**GOAL 006 continuation**:
 
-* Compare the exact ABG366 binary and configuration with documented KGSL fixes and the official ABY299 reference.
-* Build a vulnerability/mitigation evidence matrix without new device tests.
-* Preserve the unresolved root assessment and do not infer exploitability from reachable interfaces.
+* Review alternative vulnerability routes and public advisories relevant to the exact device family.
+* Exclude candidates without credible ABG366 evidence and prioritize remaining uncertainty.
+* Preserve the unresolved root assessment and do not develop or run exploitation payloads.
 
 ## Evidence-based feasibility assessment
 
