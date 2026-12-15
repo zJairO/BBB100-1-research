@@ -31,6 +31,7 @@
 | 024 | COMPLETE | CVE-2021-1905 sequential fork/VMA probe (post-exit second map EBUSY) |
 | 025 | COMPLETE | CVE-2021-1905 cross-process race probe (128 iterations EBUSY) |
 | 026 | COMPLETE | CVE-2020-11261 SVM overlap probe (out-of-range accepted, same-page ENOMEM) |
+| 027 | COMPLETE | CVE-2021-1905 condition 1 reproduced (split+close clears useraddr) |
 
 ## Canonical candidate classification
 

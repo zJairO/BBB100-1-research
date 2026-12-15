@@ -341,3 +341,15 @@ The independent audit confirms provenance, exact function identities, normal app
 - **Method:** A disposable static AArch64 probe ran once as `shell`. It opened `/dev/kgsl-3d0`, mapped two 4096-byte anonymous pages, and issued `IOCTL_KGSL_MAP_USER_MEM` with `KGSL_USER_MEM_TYPE_ADDR` and `KGSL_MEMFLAGS_USE_CPU_MAP` for page1, page1 again, and page2.
 - **Direct result:** `map1_rc=0 gpuaddr=0xf1636e000`; `map2_same_rc=-1 errno=12 (ENOMEM)`; `map3_other_rc=0 gpuaddr=0xf1636d000`. Post-test health remained normal and the probe was removed.
 - **Assessment:** Distinct out-of-interval pages are accepted, consistent with the missing interval validation, while re-mapping the same page is rejected with `ENOMEM`. No overlap primitive, corruption, privilege change, crash, or root result was observed.
+
+## F-051 — Primary-source study of the exact CVE-2021-1905 and CVE-2020-11261 triggers
+
+- **CVE-2021-1905 (Project Zero RCA):** two conditions. (1) State error: create a GPU shared mapping with multiple VMAs (e.g. by splitting a larger mapping), close one VMA so `kgsl_gpumem_vm_close` clears the shared `entry->memdesc.useraddr` while the other VMA remains; afterward `get_mmap_entry` returns the entry again in both `kgsl_mmap` and `kgsl_get_unmapped_area`. (2) Race: two processes sharing the GPU address space (e.g. a forked child after the KGSL fd is opened) map the same entry concurrently in `kgsl_get_unmapped_area`, which holds no lock on the shared entry.
+- **CVE-2020-11261 (GHSL-2020-374):** the only check in `kgsl_iommu_set_svm_region` is `ADDR_IN_GLOBAL` on the start and end points; a request larger than the 20MB global region (`0xf8000000` / `0xfc000000`) can span that region and still pass, and the general lack of range checks allows overlapping IOMMU regions, exploitable like CVE-2023-33107. The GOAL 026 same-page overlap was therefore not the right vector.
+- **CVE-2020-11239 (GHSL-2020-375):** confirmed tied to the 4.14/post-4.12 ION ABI (`kgsl_ioctl_gpuobj_import` ADDR path with dma-buf), so it remains not directly transferable to the 3.18 ABG366 tree.
+
+## F-052 — GOAL 027 reproduces CVE-2021-1905 condition 1
+
+- **Method:** A disposable static AArch64 probe ran once as `shell`. It made one three-page `GPUMEM_ALLOC_ID` allocation, one full `mmap`, split the VMA by unmapping the middle page, closed the left VMA, then re-mapped the full allocation.
+- **Direct result:** the first follow-up used one page and returned `ERANGE` (probe length error); the corrected full-length follow-up returned `0` (success), and `free_rc=0`. Post-test health remained normal and the probe was removed.
+- **Assessment:** The split-and-close sequence cleared the shared `entry->memdesc.useraddr` while a sibling VMA still referenced the entry, allowing a second mapping. This reproduces the documented CVE-2021-1905 state error (condition 1). It is not yet the two-process race and demonstrates no privilege primitive or root.
