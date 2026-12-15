@@ -323,3 +323,9 @@ The independent audit confirms provenance, exact function identities, normal app
 - **Public documentation evidence:** The official README describes the branch convention as `[platform]/[build number]`, and the repository's issue index includes the historical “No sources for KEYone/Motion/Aurora” issue. Neither establishes that no private or unindexed archive exists.
 - **Artifact distinction:** Public ABG366 listings at HalabTech and AndroidFileHost are firmware/autoloader records. They do not provide a source tree or vendor patch manifest; the exact binary hashes and disassembly already recorded remain separate target-specific evidence.
 - **Assessment:** No exact public ABG366 source snapshot or patch delta was verified. This narrows the source question but does not change either CVE assessment or prove non-exploitability.
+
+## F-048 — GOAL 024 sequential fork/VMA probe returns EBUSY
+
+- **Method:** A disposable static AArch64 probe ran once as the ADB `shell` domain. It opened `/dev/kgsl-3d0` `O_RDWR|O_CLOEXEC`, made one 4096-byte `GPUMEM_ALLOC_ID` allocation (`id=1`, `gpuaddr=0x300000`, `mmapsize=4096`), made one valid writable shared `mmap`, called `fork()` once, closed the descriptor and exited in the child, then made exactly one second `mmap` of the same allocation from the parent.
+- **Direct result:** `mmap1=0`, `fork_rc` child pid and 0, `child_status=0x0`, `mmap2=-1` with `errno=16 (EBUSY)`, `free_rc=0`. Post-test health remained normal and the probe was removed.
+- **Assessment:** The post-exit second mapping was rejected by the busy gate. The sequential fork trigger did not reproduce the shared-VMA accounting anomaly; the CVE-2021-1905 race shape still requires a concurrent close/map window and remains unresolved. No corruption, privilege change, crash, or root result was observed.

@@ -28,6 +28,7 @@
 | 021 | COMPLETE | CVE-2020-11261 SVM assessment |
 | 022 | COMPLETE | Consolidated technical decision |
 | 023 | COMPLETE | Exact source/patch discovery (negative) |
+| 024 | COMPLETE | CVE-2021-1905 sequential fork/VMA probe (post-exit second map EBUSY) |
 
 ## Canonical candidate classification
 
