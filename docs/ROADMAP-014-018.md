@@ -7,10 +7,10 @@
 ```text
 GOAL 014 → GOAL 015 ─┐
           GOAL 016 ──┼→ GOAL 017 → GOAL 018
-GOAL 011 remains an independent physical-validation gate.
+GOAL 011 was the independent physical-validation gate (now complete).
 ```
 
-All five goals begin as `PLANNED`. GOAL 011 remains `WAITING_FOR_APPROVAL`; this roadmap authorizes no physical operation. The exact ABG366 binary is authoritative, and ABY299 is only a related source.
+All five goals are now `COMPLETE`. The standing owner authorization recorded on 2026-12-15 superseded the earlier per-test approval gate, and GOAL 011 later completed the permission-correct VMA test. This roadmap authorizes no physical operation. The exact ABG366 binary is authoritative, and ABY299 is only a related source.
 
 | Goal | Question | Evidence required | Execution boundary | Deliverable |
 | --- | --- | --- | --- | --- |
@@ -22,4 +22,4 @@ All five goals begin as `PLANNED`. GOAL 011 remains `WAITING_FOR_APPROVAL`; this
 
 ## Publication and checkpoint
 
-This roadmap and the five `PLANNED` records are the required pre-execution checkpoint. After publication, execute 014, then 015/016, 017, and 018 in order. Preserve `kernel_aby299/` and `temp_kernel/`.
+This roadmap and its five GOAL records were the required pre-execution checkpoint. The goals were executed in order 014, then 015/016, 017, and 018, and are now `COMPLETE`. Preserve `kernel_aby299/` and `temp_kernel/`.

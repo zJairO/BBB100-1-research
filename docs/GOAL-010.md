@@ -1,6 +1,6 @@
 # GOAL 010 — KGSL VMA permission verification
 
-**Status:** COMPLETE — offline limitation explained and a permission-correct validation proposal prepared; physical execution is `WAITING_FOR_APPROVAL`.
+**Status:** COMPLETE — offline limitation explained and the permission-correct validation proposal prepared; it was later executed under the standing owner authorization (2026-12-15) as GOAL 011.
 
 ## Offline verification
 
@@ -20,7 +20,7 @@ The allocation remains one 4096-byte `GPUMEM_ALLOC_ID` request with no CPU-map f
 
 ## Bounded validation proposal — authorization gate
 
-`WAITING_FOR_APPROVAL`: a future session may perform exactly one permission-correct test only after separate explicit owner authorization.
+The proposal originally required separate explicit owner authorization. It was subsequently covered by the standing owner authorization recorded on 2026-12-15 and executed once as GOAL 011, which completed the permission-correct VMA path. No further rerun is authorized.
 
 1. Run a disposable ordinary `untrusted_app` diagnostic and verify its UID/domain.
 2. Open `/dev/kgsl-3d0` with `O_RDWR | O_CLOEXEC`.

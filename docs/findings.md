@@ -1,6 +1,6 @@
 # Security research findings
 
-**Snapshot date:** 2026-12-14. Public-source findings plus **owner-provided read-only ADB profile** for the actual BBB100-1. The repository agent has not independently connected to or exploited the phone. The root outcome is **unverified**.
+**Snapshot date:** 2026-12-15. Public-source findings, the owner-provided ADB profile, direct read-only ADB observations, and bounded authorized KGSL probes on the actual BBB100-1. No exploit or root test has been performed, and the root outcome remains **unresolved**.
 
 ## F-001 — BBB100-2 temporary root report (GhostLock)
 
@@ -235,7 +235,49 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Mitigations:** Exact configuration confirms PAN, hardened usercopy, SELinux, IOMMU, Grsecurity hardening, forced module signatures, disabled user namespaces, and compatibility support. These may constrain impact but do not substitute for the missing KGSL fixes or prove exploitability is impossible.
 - **Conclusion:** The target-specific posture is **reachable candidates with unresolved security impact**, not a root demonstration or a proof of safety.
 
-## Evidence rules
+## F-032 — GOAL 006 alternative-route assessment
+
+The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is tied to the published 4.14/post-4.12 ION path, CVE-2018-5838 lacks an ABG366 component/fix match, CVE-2023-33107 is a much later advisory with no ABG366 correspondence, and BBB100-2/BBB100-3 reports are different variants. The exact-image KGSL candidates remain unresolved; no payload or active test was performed.
+
+## F-033 — GOAL 007–008 bounded decision
+
+The minimum useful physical follow-up was a valid in-range VMA lifecycle observation, later completed as GOAL 011 under the standing owner authorization. GOAL 007 itself did not authorize execution. Consolidated classification remains unresolved for CVE-2021-1905 and CVE-2020-11261, and temporary root was not demonstrated.
+
+## F-034 — GOAL 009 allocation succeeds; single VMA attempt stops at EACCES
+
+- **Method:** Under the explicit one-session GOAL 009 authorization, a disposable `untrusted_app_25` process performed exactly one documented 4096-byte `IOCTL_KGSL_GPUMEM_ALLOC_ID` request, one file-backed writable `mmap` attempt using the returned ID offset, normal ID-based free, and close. No retry, malformed input, race, or exploit operation was used.
+- **Direct result:** Allocation succeeded with `id=1`, `gpuaddr=0x300000`, and `mmapsize=4096`; the address is in the exact reconstructed compatible interval. The one `mmap` returned `EACCES` (`errno=13`), and no device VMA was established. ID free and close succeeded.
+- **Assessment:** The allocation route is application-reachable and accepts a valid in-range request. The VMA lifecycle is **inconclusive**, because the diagnostic opened the descriptor read-only while requesting a writable mapping; the result is consistent with a generic file-permission boundary before driver VMA creation. The app was removed and post-test device health was verified. The permission-correct rerun was later covered by the standing owner authorization and completed as GOAL 011.
+
+## F-035 — GOAL 010 explains EACCES before KGSL mmap
+
+- **Offline source evidence:** The related 3.18 `do_mmap_pgoff()` checks `(prot & PROT_WRITE) && !(file->f_mode & FMODE_WRITE)` for `MAP_SHARED` and returns `-EACCES` before testing `file->f_op->mmap`. The GOAL 009 source opened the node without `O_RDWR` and requested `PROT_READ|PROT_WRITE` with `MAP_SHARED`.
+- **Exact-target connection:** The ABG366 ELF contains `get_mmap_entry`, `kgsl_get_unmapped_area`, and `kgsl_mmap`; the related KGSL route resolves an ID offset and installs VMA state only after the generic mmap stage. The observed `EACCES` is strongly consistent with a pre-driver permission rejection, while the exact target's generic call boundary was not runtime-traced.
+- **Decision:** A future single test may change only the open flags to `O_RDWR|O_CLOEXEC`, retaining the same ordinary app, 4096-byte allocation, ID offset, `mmapsize`, cleanup, and stop conditions. Physical execution was later covered by the standing owner authorization (2026-12-15) and completed as GOAL 011.
+
+## F-036 — GOAL 011–013 correction and direction
+
+- **Offline decision:** The only proposed correction to GOAL 009 is `O_RDWR|O_CLOEXEC`; allocation size, flags, ID offset, mapping protection, mapping count, cleanup, and app security context remain unchanged.
+- **Conditional scope:** A successful future mapping would demonstrate ordinary VMA-path reachability only. A driver rejection would classify that specific boundary. Neither outcome alone would demonstrate CVE-2021-1905 impact, memory corruption, privilege escalation, or root.
+- **Research direction:** CVE-2021-1905 and CVE-2020-11261 remain unresolved target-specific candidates; CVE-2020-11239 and later/different-variant routes remain excluded within their documented scopes. GOAL 011 later completed the corrected permission-correct VMA test under the standing owner authorization.
+
+## F-037 — GOAL 014 artifact provenance reproduced
+
+- **Hashes:** The local archive MD5, boot-image SHA-256, compressed/decompressed kernel SHA-256 values, and recovered-ELF SHA-256 match the previously recorded values. Local `readelf` identifies the recovered artifact as AArch64 and reproduces 128,492 symbol rows.
+- **Identity:** Local boot-image strings reproduce `ABG366`, `BBB100-1`, `3.18.71-perf-ge4f181f`, and the 2018-08-30 build timestamp. Relevant KGSL symbols reappear at the recorded addresses.
+- **Limit:** `vmlinux-to-elf` is not installed, so a fresh kernel-to-ELF reconstruction is explicitly blocked; no substitute tool was treated as equivalent.
+
+## F-038 — GOAL 015 CVE-2021-1905 patch-state audit
+
+The authoritative Project Zero analysis identifies two relevant patch themes: shared-VMA accounting in `kgsl_gpumem_vm_close()` and locking of shared memory-descriptor state. The exact ABG366 close/read/write sequence remains pre-fix-shaped, with no corresponding accounting or lock operation observed in the recovered functions. This supports **fix not observed in the compared sequence**, not a demonstrated use-after-free or root primitive.
+
+## F-039 — GOAL 016 CVE-2020-11261 patch-state audit
+
+The exact `kgsl_iommu_set_svm_region` retains the endpoint-check pattern and lacks an identified full-interval/global-overlap validation step. The GHSL advisory's later clarification limits the original exploit interpretation, so the result is **pre-fix pattern observed; security impact unresolved**, not confirmed code execution or root.
+
+## F-040 — GOALS 017–018 independent decision
+
+The independent audit confirms provenance, exact function identities, normal app reachability, and static patch-state observations, while correcting any implication that those facts prove exploitability. CVE-2021-1905 and CVE-2020-11261 remain unresolved; other reviewed routes stay excluded within defined scopes. At the time of this audit GOAL 011 had not yet been authorized; the later controlled attempt and its blocked-install result are recorded in F-041.
 
 ## F-041 — GOAL 011 stopped before the physical KGSL operation
 
@@ -281,47 +323,3 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Public documentation evidence:** The official README describes the branch convention as `[platform]/[build number]`, and the repository's issue index includes the historical “No sources for KEYone/Motion/Aurora” issue. Neither establishes that no private or unindexed archive exists.
 - **Artifact distinction:** Public ABG366 listings at HalabTech and AndroidFileHost are firmware/autoloader records. They do not provide a source tree or vendor patch manifest; the exact binary hashes and disassembly already recorded remain separate target-specific evidence.
 - **Assessment:** No exact public ABG366 source snapshot or patch delta was verified. This narrows the source question but does not change either CVE assessment or prove non-exploitability.
-
-## F-032 — GOAL 006 alternative-route assessment
-
-The reviewed alternatives do not add a target-specific route: CVE-2020-11239 is tied to the published 4.14/post-4.12 ION path, CVE-2018-5838 lacks an ABG366 component/fix match, CVE-2023-33107 is a much later advisory with no ABG366 correspondence, and BBB100-2/BBB100-3 reports are different variants. The exact-image KGSL candidates remain unresolved; no payload or active test was performed.
-
-## F-033 — GOAL 007–008 bounded decision
-
-The minimum useful physical follow-up is a separately approved valid in-range VMA lifecycle observation. GOAL 007 does not authorize execution. Consolidated classification remains unresolved for CVE-2021-1905 and CVE-2020-11261, and temporary root was not demonstrated.
-
-## F-034 — GOAL 009 allocation succeeds; single VMA attempt stops at EACCES
-
-- **Method:** Under the explicit one-session GOAL 009 authorization, a disposable `untrusted_app_25` process performed exactly one documented 4096-byte `IOCTL_KGSL_GPUMEM_ALLOC_ID` request, one file-backed writable `mmap` attempt using the returned ID offset, normal ID-based free, and close. No retry, malformed input, race, or exploit operation was used.
-- **Direct result:** Allocation succeeded with `id=1`, `gpuaddr=0x300000`, and `mmapsize=4096`; the address is in the exact reconstructed compatible interval. The one `mmap` returned `EACCES` (`errno=13`), and no device VMA was established. ID free and close succeeded.
-- **Assessment:** The allocation route is application-reachable and accepts a valid in-range request. The VMA lifecycle is **inconclusive**, because the diagnostic opened the descriptor read-only while requesting a writable mapping; the result is consistent with a generic file-permission boundary before driver VMA creation. The app was removed and post-test device health was verified. A permission-correct rerun requires new authorization.
-
-## F-035 — GOAL 010 explains EACCES before KGSL mmap
-
-- **Offline source evidence:** The related 3.18 `do_mmap_pgoff()` checks `(prot & PROT_WRITE) && !(file->f_mode & FMODE_WRITE)` for `MAP_SHARED` and returns `-EACCES` before testing `file->f_op->mmap`. The GOAL 009 source opened the node without `O_RDWR` and requested `PROT_READ|PROT_WRITE` with `MAP_SHARED`.
-- **Exact-target connection:** The ABG366 ELF contains `get_mmap_entry`, `kgsl_get_unmapped_area`, and `kgsl_mmap`; the related KGSL route resolves an ID offset and installs VMA state only after the generic mmap stage. The observed `EACCES` is strongly consistent with a pre-driver permission rejection, while the exact target's generic call boundary was not runtime-traced.
-- **Decision:** A future single test may change only the open flags to `O_RDWR|O_CLOEXEC`, retaining the same ordinary app, 4096-byte allocation, ID offset, `mmapsize`, cleanup, and stop conditions. Physical execution is waiting for separate authorization.
-
-## F-036 — GOAL 011–013 direction remains approval-gated and unresolved
-
-- **Offline decision:** The only proposed correction to GOAL 009 is `O_RDWR|O_CLOEXEC`; allocation size, flags, ID offset, mapping protection, mapping count, cleanup, and app security context remain unchanged.
-- **Conditional scope:** A successful future mapping would demonstrate ordinary VMA-path reachability only. A driver rejection would classify that specific boundary. Neither outcome alone would demonstrate CVE-2021-1905 impact, memory corruption, privilege escalation, or root.
-- **Research direction:** CVE-2021-1905 and CVE-2020-11261 remain unresolved target-specific candidates; CVE-2020-11239 and later/different-variant routes remain excluded within their documented scopes. No new physical operation was authorized or performed for GOALS 011–013.
-
-## F-037 — GOAL 014 artifact provenance reproduced
-
-- **Hashes:** The local archive MD5, boot-image SHA-256, compressed/decompressed kernel SHA-256 values, and recovered-ELF SHA-256 match the previously recorded values. Local `readelf` identifies the recovered artifact as AArch64 and reproduces 128,492 symbol rows.
-- **Identity:** Local boot-image strings reproduce `ABG366`, `BBB100-1`, `3.18.71-perf-ge4f181f`, and the 2018-08-30 build timestamp. Relevant KGSL symbols reappear at the recorded addresses.
-- **Limit:** `vmlinux-to-elf` is not installed, so a fresh kernel-to-ELF reconstruction is explicitly blocked; no substitute tool was treated as equivalent.
-
-## F-038 — GOAL 015 CVE-2021-1905 patch-state audit
-
-The authoritative Project Zero analysis identifies two relevant patch themes: shared-VMA accounting in `kgsl_gpumem_vm_close()` and locking of shared memory-descriptor state. The exact ABG366 close/read/write sequence remains pre-fix-shaped, with no corresponding accounting or lock operation observed in the recovered functions. This supports **fix not observed in the compared sequence**, not a demonstrated use-after-free or root primitive.
-
-## F-039 — GOAL 016 CVE-2020-11261 patch-state audit
-
-The exact `kgsl_iommu_set_svm_region` retains the endpoint-check pattern and lacks an identified full-interval/global-overlap validation step. The GHSL advisory's later clarification limits the original exploit interpretation, so the result is **pre-fix pattern observed; security impact unresolved**, not confirmed code execution or root.
-
-## F-040 — GOALS 017–018 independent decision
-
-The independent audit confirms provenance, exact function identities, normal app reachability, and static patch-state observations, while correcting any implication that those facts prove exploitability. CVE-2021-1905 and CVE-2020-11261 remain unresolved; other reviewed routes stay excluded within defined scopes. At the time of this audit GOAL 011 had not yet been authorized; the later controlled attempt and its blocked-install result are recorded in F-041.

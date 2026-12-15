@@ -2,6 +2,46 @@
 
 **Status:** COMPLETE — evidence-based assessment remains **UNRESOLVED** (2026-12-15). GOALS 014–018 completed offline except for GOAL 014's explicitly blocked fresh converter rerun; GOAL 011 completed one permission-correct normal VMA lifecycle after bounded installation diagnostics. **No root access has been demonstrated on the target BBB100-1.**
 
+## Canonical status
+
+| Goal | Status | Result |
+| --- | --- | --- |
+| 001 | COMPLETE | Evidence-based assessment; temporary root UNRESOLVED |
+| 003 | COMPLETE | KGSL application reachability and exact VA/SVM reconstruction |
+| 004 | COMPLETE | Exact KGSL mapping and VMA semantics |
+| 005 | COMPLETE | Vulnerability and mitigation matrix |
+| 006 | COMPLETE | Alternative-route assessment |
+| 007 | COMPLETE | Bounded validation proposal (gate later superseded) |
+| 008 | COMPLETE | Consolidated technical assessment |
+| 009 | COMPLETE | Allocation succeeded; VMA attempt stopped at EACCES |
+| 010 | COMPLETE | Offline permission assessment |
+| 011 | COMPLETE | Permission-correct VMA lifecycle verified |
+| 012 | COMPLETE | Conditional KGSL feasibility decision |
+| 013 | COMPLETE | Research direction and root-feasibility decision |
+| 014 | COMPLETE (converter rerun BLOCKED) | Exact-binary reproducibility |
+| 015 | COMPLETE | CVE-2021-1905 patch audit |
+| 016 | COMPLETE | CVE-2020-11261 patch audit |
+| 017 | COMPLETE | Independent evidence audit |
+| 018 | COMPLETE | Feasibility decision |
+| 019 | COMPLETE | Runtime evidence consolidation |
+| 020 | COMPLETE | CVE-2021-1905 security assessment |
+| 021 | COMPLETE | CVE-2020-11261 SVM assessment |
+| 022 | COMPLETE | Consolidated technical decision |
+| 023 | COMPLETE | Exact source/patch discovery (negative) |
+
+## Canonical candidate classification
+
+| Candidate | Classification | Minimum missing evidence |
+| --- | --- | --- |
+| CVE-2021-1905 / KGSL VMA lifetime | Unresolved | Security-relevant lifetime behavior beyond one normal lifecycle |
+| CVE-2020-11261 / KGSL SVM range | Unresolved | Exact vendor patch delta or a bounded target-specific impact observation |
+| CVE-2020-11239 / KGSL ION | Ruled out within reviewed transfer scope | Exact ABG366 match to the published 4.14/post-4.12 ION sequence |
+| CVE-2018-5838 / OpenGL ES | Unresolved, low priority | Target-specific component and patch correspondence |
+| CVE-2023-33107 / later display | Ruled out within reviewed target scope | ABG366 correspondence |
+| BBB100-2 / BBB100-3 reports | Ruled out as proof for this target | Exact variant/build compatibility |
+
+**Next action:** Preserve the UNRESOLVED classification. Continue only if a new exact-source lead or a newly justified, bounded, non-destructive question appears; do not repeat GOAL 011 or escalate to race, malformed-input, corruption, privilege, or root testing from current evidence.
+
 ## Objective
 
 Determine whether temporary root access is technically feasible from the running Android environment on the owner's BlackBerry KEYone **BBB100-1**, without unlocking its bootloader or permanently altering firmware.
@@ -57,10 +97,10 @@ Details and sources: [findings](docs/findings.md).
 * Alternative routes were reviewed and excluded or prioritized by exact-target evidence.
 * A bounded physical validation proposal was prepared but not executed.
 * The consolidated assessment preserves the unresolved root status.
-* One authorized lifecycle attempt was prepared but stopped before launch because APK installation blocked; the remaining permission-correct VMA question is still untested.
+* An early GOAL 011 install attempt was prepared but stopped before launch because APK installation blocked; the corrected run later completed the permission-correct VMA test.
 * GOAL 010's offline permission assessment is complete; no new physical operation was performed.
 * GOAL 011 is `COMPLETE`: one ordinary-app allocation, device `mmap`, teardown, cleanup, and post-health check succeeded. This verifies normal VMA reachability only.
-* STAGE A for GOALS 014–018 is complete and published in the roadmap; all five new GOAL records are initially `PLANNED`.
+* STAGE A for GOALS 014–018 is complete and published in the roadmap; all five GOAL records are now `COMPLETE`.
 * GOAL 014 verified local artifact provenance and exact-ELF inspection; only fresh kernel-to-ELF reconstruction is `BLOCKED` because `vmlinux-to-elf` is unavailable.
 * GOALS 015–016 completed function-level patch audits: both CVE-2021-1905 fix themes are not observed, and the CVE-2020-11261 endpoint-check pattern remains present; runtime impact is unresolved.
 * GOALS 017–018 completed an independent audit and consolidated decision; no conclusion supports exploitability or temporary root.

@@ -1,6 +1,6 @@
 # GOAL 007 — Controlled validation planning
 
-**Status:** COMPLETE — proposal prepared; physical execution remains `WAITING_FOR_APPROVAL`.
+**Status:** COMPLETE — proposal prepared; the bounded test was later covered by the standing owner authorization (2026-12-15) and completed as GOAL 011.
 
 ## Questions offline analysis cannot answer
 
@@ -20,4 +20,4 @@ Can a valid in-range KGSL allocation reach one ordinary VMA lifecycle on ABG366,
 
 ## Authorization gate
 
-`WAITING_FOR_APPROVAL`: do not execute this proposal until the owner separately approves that exact activity and risks. Races, repeated allocation, VMA splitting, malformed ranges, use-after-free triggers, privilege escalation, fuzzing, and exploit payloads require separate approval.
+The proposal originally required separate owner approval. The standing owner authorization recorded on 2026-12-15 in `AGENTS.md` and `docs/decisions.md` later superseded that gate for controlled, non-destructive tests, and the permission-correct VMA test was completed as GOAL 011. Races, repeated allocation, VMA splitting, malformed ranges, use-after-free triggers, privilege escalation, fuzzing, and exploit payloads remain separately protected.

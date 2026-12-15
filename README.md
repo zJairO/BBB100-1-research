@@ -19,11 +19,16 @@ Research into the feasibility of **temporary root from the running Android envir
 - [GOAL 012](docs/GOAL-012.md) — conditional KGSL feasibility decision.
 - [GOAL 013](docs/GOAL-013.md) — research direction and root-feasibility decision.
 - [ROADMAP 014–018](docs/ROADMAP-014-018.md) — Phase II dependency order and checkpoints.
-- [GOAL 014](docs/GOAL-014.md) — exact-binary reproducibility (planned).
-- [GOAL 015](docs/GOAL-015.md) — CVE-2021-1905 patch audit (planned).
-- [GOAL 016](docs/GOAL-016.md) — CVE-2020-11261 patch audit (planned).
-- [GOAL 017](docs/GOAL-017.md) — independent evidence audit (planned).
-- [GOAL 018](docs/GOAL-018.md) — feasibility decision (planned).
+- [GOAL 014](docs/GOAL-014.md) — exact-binary reproducibility.
+- [GOAL 015](docs/GOAL-015.md) — CVE-2021-1905 patch audit.
+- [GOAL 016](docs/GOAL-016.md) — CVE-2020-11261 patch audit.
+- [GOAL 017](docs/GOAL-017.md) — independent evidence audit.
+- [GOAL 018](docs/GOAL-018.md) — feasibility decision.
+- [GOAL 019](docs/GOAL-019.md) — runtime evidence consolidation.
+- [GOAL 020](docs/GOAL-020.md) — CVE-2021-1905 security assessment.
+- [GOAL 021](docs/GOAL-021.md) — CVE-2020-11261 SVM assessment.
+- [GOAL 022](docs/GOAL-022.md) — consolidated technical decision.
+- [GOAL 023](docs/GOAL-023.md) — exact source and patch discovery.
 - [Agent instructions](AGENTS.md) — operational boundaries for autonomous work.
 - [Device profile](docs/device.md) — sanitized owner-provided ADB properties and remaining unknowns.
 - [Research findings](docs/findings.md) — public evidence and applicability assessments.
