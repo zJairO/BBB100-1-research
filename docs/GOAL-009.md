@@ -6,7 +6,7 @@
 
 The repository, GOALS 003–008, exact ABG366 ELF assessment, and GOAL 007 proposal were reviewed before device interaction. The working tree retained the pre-existing untracked `kernel_aby299/` and `temp_kernel/` directories. GOAL 008 was complete and temporary root remained unresolved.
 
-The verified AI-PEF policy snapshot used for this session was `3a3797cf086d273d3ea705c352a316a3b0f2eb1d`. The target was selected explicitly by its local ADB serial; the unrelated connected emulator was not used or modified.
+The target was selected explicitly by its local ADB serial; the unrelated connected emulator was not used or modified.
 
 ## Offline test design
 

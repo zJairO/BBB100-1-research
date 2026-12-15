@@ -22,4 +22,4 @@ All five goals begin as `PLANNED`. GOAL 011 remains `WAITING_FOR_APPROVAL`; this
 
 ## Publication and checkpoint
 
-This roadmap and the five `PLANNED` records are the required pre-execution checkpoint. The verified AI-PEF policy snapshot for this task is `3a3797cf086d273d3ea705c352a316a3b0f2eb1d`. After publication, execute 014, then 015/016, 017, and 018 in order. Preserve `kernel_aby299/` and `temp_kernel/`.
+This roadmap and the five `PLANNED` records are the required pre-execution checkpoint. After publication, execute 014, then 015/016, 017, and 018 in order. Preserve `kernel_aby299/` and `temp_kernel/`.
