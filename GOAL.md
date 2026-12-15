@@ -34,6 +34,7 @@
 | 027 | COMPLETE | CVE-2021-1905 condition 1 reproduced (split+close clears useraddr) |
 | 028 | COMPLETE | CVE-2021-1905 two-process race (biased barrier; parent always won) |
 | 029 | COMPLETE | CVE-2021-1905 race won (both processes mapped same entry) |
+| 030 | COMPLETE | CVE-2021-1905 UAF trigger attempt (race not won in run) |
 
 ## Canonical candidate classification
 

@@ -365,3 +365,16 @@ The independent audit confirms provenance, exact function identities, normal app
 - **Method:** A disposable static AArch64 probe ran up to 256 bounded iterations of condition 1 plus a fair shared-counter barrier, after which the parent and child `mmap`ed the full allocation concurrently; the child errno was captured.
 - **Direct result:** iterations 0–28 reported `parent=1(0) child=0(16)` (child `EBUSY`), and iteration 29 reported `parent=1(0) child=1(0)`: both processes mapped the same entry. The loop stopped immediately; post-test health remained normal and the probe was removed.
 - **Assessment:** The two-process race in `kgsl_get_unmapped_area` is winnable on ABG366. With GOAL 027, the full documented CVE-2021-1905 trigger (state error plus cross-process race) is reproduced. This establishes the use-after-free precondition but not a privilege primitive or root.
+
+## F-055 — CVE-2021-1905 teardown path and cleanest UAF trigger
+
+- **Reference accounting:** `kgsl_sharedmem_find_id` returns a referenced entry; the reference taken in `get_mmap_entry` is held until `kgsl_gpumem_vm_close` calls `kgsl_mem_entry_put`. `kgsl_gpumem_vm_close` also clears `entry->memdesc.useraddr` unconditionally.
+- **UAF path:** after the two-process race maps the same entry, freeing the entry in one process (or its exit) drops the reference to zero and runs `kgsl_mem_entry_destroy` → `kgsl_sharedmem_free` → `kgsl_mmu_put_gpuaddr`, then `kfree(entry)`. The other process still holds a live VMA whose `vm_private_data` points to the freed entry; its later `kgsl_gpumem_vm_close` writes `memdesc.useraddr` and calls `kgsl_mem_entry_put` on freed memory.
+- **ABY299 error path:** `kgsl_get_unmapped_area` puts the entry on its error branches after `get_mmap_entry`, matching Project Zero's hint about an error path calling `kgsl_iommu_put_gpuaddr` on a successfully allocated mapping; `kgsl_iommu_put_gpuaddr` calls `BUG()` when `_remove_gpuaddr` cannot find the address.
+- **Device-test conclusion:** the smallest observable UAF is to win the race, free the allocation in the parent, and have the child `munmap` its still-live VMA; the observable is a kernel warning/oops, crash, or reboot.
+
+## F-056 — GOAL 030 UAF trigger not reached in 256 attempts
+
+- **Method:** A disposable static AArch64 probe repeated condition 1 plus the fair-barrier race up to 256 times and, on the first double-success, was designed to free the allocation in the parent before closing the parent VMAs while the child VMA was still alive.
+- **Direct result:** no iteration produced a double-success; each iteration had exactly one winner and the other side returned `EBUSY`. The process finished cleanly, post-test health remained normal, and the probe was removed.
+- **Assessment:** the UAF trigger was not reached because the race was not won in this run. The race is probabilistic (GOAL 029 won at iteration 29); more racers or more attempts would be needed. No kernel fault or root result was observed.
