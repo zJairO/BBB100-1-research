@@ -256,3 +256,9 @@ The minimum useful physical follow-up is a separately approved valid in-range VM
 - **Offline source evidence:** The related 3.18 `do_mmap_pgoff()` checks `(prot & PROT_WRITE) && !(file->f_mode & FMODE_WRITE)` for `MAP_SHARED` and returns `-EACCES` before testing `file->f_op->mmap`. The GOAL 009 source opened the node without `O_RDWR` and requested `PROT_READ|PROT_WRITE` with `MAP_SHARED`.
 - **Exact-target connection:** The ABG366 ELF contains `get_mmap_entry`, `kgsl_get_unmapped_area`, and `kgsl_mmap`; the related KGSL route resolves an ID offset and installs VMA state only after the generic mmap stage. The observed `EACCES` is strongly consistent with a pre-driver permission rejection, while the exact target's generic call boundary was not runtime-traced.
 - **Decision:** A future single test may change only the open flags to `O_RDWR|O_CLOEXEC`, retaining the same ordinary app, 4096-byte allocation, ID offset, `mmapsize`, cleanup, and stop conditions. Physical execution is waiting for separate authorization.
+
+## F-036 — GOAL 011–013 direction remains approval-gated and unresolved
+
+- **Offline decision:** The only proposed correction to GOAL 009 is `O_RDWR|O_CLOEXEC`; allocation size, flags, ID offset, mapping protection, mapping count, cleanup, and app security context remain unchanged.
+- **Conditional scope:** A successful future mapping would demonstrate ordinary VMA-path reachability only. A driver rejection would classify that specific boundary. Neither outcome alone would demonstrate CVE-2021-1905 impact, memory corruption, privilege escalation, or root.
+- **Research direction:** CVE-2021-1905 and CVE-2020-11261 remain unresolved target-specific candidates; CVE-2020-11239 and later/different-variant routes remain excluded within their documented scopes. No new physical operation was authorized or performed for GOALS 011–013.
