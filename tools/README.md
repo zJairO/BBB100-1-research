@@ -8,6 +8,7 @@ code is included and no device identifiers are present.
   one post-exit second mapping of the same allocation.
 - `goal025-probe.c` — GOAL 025: bounded cross-process close/map race (up to 128
   iterations).
+- `goal026-probe.c` — GOAL 026: bounded SVM range/overlap acceptance probe.
 
 Both build as static-pie AArch64 executables with
 `aarch64-linux-gnu-gcc -static-pie -O2 -Wall`. They are diagnostics, not

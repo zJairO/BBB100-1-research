@@ -335,3 +335,9 @@ The independent audit confirms provenance, exact function identities, normal app
 - **Method:** A disposable static AArch64 probe ran once as `shell`. For each of 128 iterations it made one 4096-byte `GPUMEM_ALLOC_ID` allocation, one valid `mmap`, and one `fork`; the child `munmap`ped its inherited mapping and exited, while the parent immediately attempted one second `mmap` of the same allocation.
 - **Direct result:** every second `mmap` returned `errno=16 (EBUSY)`; `wins=0`. The process completed cleanly, the probe was removed, and post-test health remained normal (SELinux `Enforcing`, `/dev/kgsl-3d0` present, boot complete).
 - **Assessment:** The bounded cross-process trigger did not defeat the shared `useraddr` busy gate. CVE-2021-1905 remains unresolved; the result does not establish or rule out a different race window. No corruption, privilege change, crash, or root result was observed.
+
+## F-050 — GOAL 026 CVE-2020-11261 SVM overlap probe
+
+- **Method:** A disposable static AArch64 probe ran once as `shell`. It opened `/dev/kgsl-3d0`, mapped two 4096-byte anonymous pages, and issued `IOCTL_KGSL_MAP_USER_MEM` with `KGSL_USER_MEM_TYPE_ADDR` and `KGSL_MEMFLAGS_USE_CPU_MAP` for page1, page1 again, and page2.
+- **Direct result:** `map1_rc=0 gpuaddr=0xf1636e000`; `map2_same_rc=-1 errno=12 (ENOMEM)`; `map3_other_rc=0 gpuaddr=0xf1636d000`. Post-test health remained normal and the probe was removed.
+- **Assessment:** Distinct out-of-interval pages are accepted, consistent with the missing interval validation, while re-mapping the same page is rejected with `ENOMEM`. No overlap primitive, corruption, privilege change, crash, or root result was observed.
