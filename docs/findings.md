@@ -208,4 +208,12 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 - **Address comparison:** The valid shell-domain map returned `gpuaddr=0x4cfe621000`, a CPU user virtual address outside all three intervals. The exact `kgsl_iommu_set_svm_region` endpoint checks do not enforce the stored upper SVM bound, so the map can accept/register this address; `kgsl_sharedmem_find` later rejects it at the generic range gate.
 - **Assessment:** **The `EINVAL` is explained by a target-specific map/free asymmetry consistent with the observed result.** This is driver-behavior evidence, not evidence of corruption, exploitability, or root. The interval reconstruction is static; no runtime pagetable dump was collected.
 
+## F-028 — Ordinary `untrusted_app` reaches the node and completes one valid map
+
+- **Method:** A disposable, minimally signed APK ran its driver operation inside its own application process. It used no root permission, privileged signature, system-app installation, `run-as`, SELinux change, helper process, retry, loop, malformed input, or alternative cleanup request.
+- **Identity:** The process reported UID `10197` and SELinux domain `u:r:untrusted_app:s0:c512,c768`.
+- **Direct result:** The application opened `/dev/kgsl-3d0` (`open_rc=42`), completed the previously validated one-page address/SVM `MAP_USER_MEM` request (`map_rc=0`, `gpuaddr_present=true`), then returned successfully from `munmap` and `close`. It did not issue `SHAREDMEM_FREE`.
+- **Cleanup:** The package and process were absent after uninstall. The device remained SELinux `Enforcing`, and `/dev/kgsl-3d0` remained present with `gpu_device` context and mode `0666`.
+- **Assessment:** **The KGSL route is application-reachable under the observed ABG366 conditions.** This proves only one valid map from an ordinary app domain; it does not prove the CVE-2020-11261 range impact, the CVE-2021-1905 VMA race, memory corruption, privilege escalation, or temporary root.
+
 ## Evidence rules

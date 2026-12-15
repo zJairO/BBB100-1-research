@@ -1,6 +1,6 @@
 # GOAL 003 — KGSL application reachability and VA/SVM analysis
 
-**Status:** ACTIVE — Phase 1 complete; Phase 2 is the next authorized action.
+**Status:** COMPLETE — application reachability established; lifecycle/range validation remains separately gated.
 
 ## Scope
 
@@ -45,9 +45,17 @@ The owner authorizes one disposable, minimal application-context test:
 
 No retries, loops, malformed requests, mmap/VMA lifecycle tests, races, fuzzing, exploit code, privilege payloads, or root attempts are in scope. If ordinary access fails, record it and stop.
 
+### Result — 2026-12-15
+
+The disposable APK ran in the actual application process with UID `10197` and SELinux domain `u:r:untrusted_app:s0:c512,c768`. It opened `/dev/kgsl-3d0` successfully and completed the same one-page, well-formed address/SVM `MAP_USER_MEM` operation. The sanitized application log reported `open_rc=42`, `map_rc=0`, `gpuaddr_present=true`, `munmap_rc=0`, and `close_rc=0`; no `SHAREDMEM_FREE` request was issued. The package and process were absent after uninstall, and the device remained SELinux `Enforcing` with `/dev/kgsl-3d0` present and labeled `gpu_device`.
+
 ## Phase 3 — assessment gate
 
-Classify the result as application-reachable, application-inaccessible under observed conditions, or inconclusive. If reachable, prepare a separate proposal for any future lifecycle/range validation; do not execute it under GOAL 003.
+**Classification: Application-reachable under the observed ABG366 conditions.** A normal `untrusted_app` process can open the node and complete one valid page-sized map. This does not establish a vulnerable range condition, memory corruption, privilege escalation, temporary root, or ordinary-app access to any separate VMA/race path. Any future lifecycle/range validation requires a separate authorization gate.
+
+### Next authorization gate
+
+If pursued, the next proposal must specify one bounded lifecycle/range question, the exact operations and stop conditions, device-instability risks, evidence collection, and cleanup. GOAL 003 does not authorize that validation, races, malformed requests, fuzzing, exploit automation, privilege payloads, or root attempts.
 
 ## Completion criteria
 

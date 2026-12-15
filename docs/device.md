@@ -67,6 +67,14 @@ Observed result: `map_rc=0`, returned `gpuaddr=0x4cfe621000`, `free_rc=-1` with 
 
 This proves acceptance of one valid `MAP_USER_MEM` request from the ADB shell domain and materially strengthens runtime reachability of the address/SVM route. It does not prove a vulnerable range condition, memory corruption, race, privilege escalation, or temporary root.
 
+## Authorized ordinary-application KGSL probe — 2026-12-15
+
+A disposable minimally signed APK ran the driver operation in its own process, without root permissions, privileged signature, system-app status, `run-as`, SELinux changes, helper process, retries, loops, malformed values, or alternative cleanup. The process reported UID `10197` and SELinux domain `u:r:untrusted_app:s0:c512,c768`.
+
+The app opened `/dev/kgsl-3d0` successfully and completed one valid page-sized address/SVM `MAP_USER_MEM` request. Its sanitized result was `open_rc=42`, `map_rc=0`, `gpuaddr_present=true`, `munmap_rc=0`, and `close_rc=0`; it did not issue `SHAREDMEM_FREE`. The package and process were absent after uninstall. The device remained SELinux `Enforcing`, with `/dev/kgsl-3d0` present and labeled `gpu_device` with mode `0666`.
+
+This establishes application reachability for one valid map under the observed conditions. It does not establish a vulnerable range condition, VMA race, memory corruption, privilege escalation, or temporary root.
+
 ## Read-only inspection when needed
 
 Connect and authorize **only the owner's** device. These commands query properties without changing it:

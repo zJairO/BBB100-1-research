@@ -2,7 +2,7 @@
 
 Research into the feasibility of **temporary root from the running Android environment** on a BlackBerry KEYone **BBB100-1**, without unlocking the bootloader or permanently modifying firmware.
 
-**Status (2026-12-15):** Static assessment plus controlled runtime probes is complete but **UNRESOLVED**: the exact ABG366 kernel binary confirms code patterns and connected KGSL routes associated with CVE-2020-11261 and CVE-2021-1905, `/dev/kgsl-3d0` is present with mode `0666` and `gpu_device` context, a benign property ioctl succeeds as `shell`, and one valid page-sized `MAP_USER_MEM` request succeeds. The explicit free path returned `EINVAL`; exploitability, privilege impact, and temporary root remain unverified. The closest official source is ABY299. Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**.
+**Status (2026-12-15):** The KGSL route is **APPLICATION-REACHABLE** under the observed conditions but temporary-root feasibility remains **UNRESOLVED**: the exact ABG366 kernel binary confirms code patterns and connected KGSL routes associated with CVE-2020-11261 and CVE-2021-1905, and a normal `untrusted_app` process opened `/dev/kgsl-3d0` and completed one valid page-sized `MAP_USER_MEM` request. The explicit shell-domain free path returned `EINVAL`; exploitability, privilege impact, and temporary root remain unverified. The closest official source is ABY299. Target build: **ABG366**, Android **8.1.0**, kernel **3.18.71-perf-ge4f181f**, security patch **2018-09-01**.
 
 ## Project documents
 
