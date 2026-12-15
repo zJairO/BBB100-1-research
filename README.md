@@ -33,6 +33,7 @@ Research into the feasibility of **temporary root from the running Android envir
 - [GOAL 025](docs/GOAL-025.md) — CVE-2021-1905 cross-process close/map race.
 - [GOAL 026](docs/GOAL-026.md) — CVE-2020-11261 SVM range/overlap probe.
 - [GOAL 027](docs/GOAL-027.md) — CVE-2021-1905 condition 1 (split mapping).
+- [GOAL 028](docs/GOAL-028.md) — CVE-2021-1905 condition 2 (two-process race).
 - [Agent instructions](AGENTS.md) — operational boundaries for autonomous work.
 - [Device profile](docs/device.md) — sanitized owner-provided ADB properties and remaining unknowns.
 - [Research findings](docs/findings.md) — public evidence and applicability assessments.

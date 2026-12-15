@@ -10,6 +10,7 @@ code is included and no device identifiers are present.
   iterations).
 - `goal026-probe.c` — GOAL 026: bounded SVM range/overlap acceptance probe.
 - `goal027-probe.c` — GOAL 027: split mapping plus close/re-map (condition 1).
+- `goal028-probe.c` — GOAL 028: two-process close/map race attempt (condition 2).
 
 Both build as static-pie AArch64 executables with
 `aarch64-linux-gnu-gcc -static-pie -O2 -Wall`. They are diagnostics, not

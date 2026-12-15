@@ -353,3 +353,9 @@ The independent audit confirms provenance, exact function identities, normal app
 - **Method:** A disposable static AArch64 probe ran once as `shell`. It made one three-page `GPUMEM_ALLOC_ID` allocation, one full `mmap`, split the VMA by unmapping the middle page, closed the left VMA, then re-mapped the full allocation.
 - **Direct result:** the first follow-up used one page and returned `ERANGE` (probe length error); the corrected full-length follow-up returned `0` (success), and `free_rc=0`. Post-test health remained normal and the probe was removed.
 - **Assessment:** The split-and-close sequence cleared the shared `entry->memdesc.useraddr` while a sibling VMA still referenced the entry, allowing a second mapping. This reproduces the documented CVE-2021-1905 state error (condition 1). It is not yet the two-process race and demonstrates no privilege primitive or root.
+
+## F-053 — GOAL 028 two-process race: parent always wins, child always rejected
+
+- **Method:** A disposable static AArch64 probe ran 256 bounded iterations of condition 1 plus a forked child and parent `mmap` of the full allocation, synchronized by a go pipe.
+- **Direct result:** every iteration reported `parent=1(0) child=0`; no double-success and no crash. Post-test health remained normal and the probe was removed.
+- **Assessment:** The go-signal ordering biased the race toward the parent, which re-set the shared `useraddr` before the child's lookup; the child errno was not recorded. The two-process race window was not fairly exercised, so condition 2 remains unresolved.
