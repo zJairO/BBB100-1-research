@@ -169,7 +169,7 @@ The existence of [CVE-2026-43499 / GhostLock](https://access.redhat.com/security
 ## F-022 — Direct read-only ADB confirms runtime KGSL node exposure
 
 - **Evidence:** On 2026-12-15, the connected device selected by its USB-target serial reported `BBB100-1`, build `ABG366`, kernel `3.18.71-perf-ge4f181f`, Android `8.1.0` / API `27`, security patch `2018-09-01`, and SELinux `Enforcing`. The serial is not stored in the repository.
-- **KGSL node:** `ls -lZ` reported `/dev/kgsl-3d0` as character device mode `0666`, owner/group `system:system`, context `u:object_r:gpu_device:s0`, major/minor `239,0`; `/proc/devices` reported major `239 kgsl`. `/sys/class/kgsl/kgsl-3d0` also existed. `/dev/kgsl` and `/dev/dri/card0` were absent in the same listing.
+- **KGSL node:** `ls -lZ` reported `/dev/kgsl-3d0` as character device mode `0666`, owner/group `system:system`, context `u:object_r:gpu_device:s0`, major/minor `239,0`; `/proc/devices` reported major `239 kgsl`. `/sys/class/kgsl/kgsl-3d0` existed and resolved to `/sys/devices/soc/1c00000.qcom,kgsl-3d0/kgsl/kgsl-3d0`. The `shell` domain was denied reads of the listed GPU model, clock, `dev`, and timestamp attributes. `/dev/kgsl` and `/dev/dri/card0` were absent in the same listing.
 - **Assessment:** **The exact target exposes the KGSL node required by the statically connected routes, and its mode/context are consistent with the compiled policy.** This materially strengthens runtime reachability, but no `open`, ioctl, mmap, race, or privilege test was performed. Root feasibility remains unresolved.
 - **Safety boundary:** Only read-only ADB property, identity, metadata, and path-listing commands were used. No device node was opened, no ioctl was issued, and no firmware or persistent state was changed.
 

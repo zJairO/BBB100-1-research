@@ -44,6 +44,7 @@ The KGSL device is present at runtime:
 - `/dev/kgsl-3d0` exists as a character device with mode `0666`, owner/group `system:system`, SELinux context `u:object_r:gpu_device:s0`, and major/minor `239,0`.
 - `/proc/devices` reports major `239` as `kgsl`.
 - `/sys/class/kgsl/kgsl-3d0` exists and links to the Qualcomm KGSL platform device.
+- The resolved platform path is `/sys/devices/soc/1c00000.qcom,kgsl-3d0/kgsl/kgsl-3d0`; the `shell` domain received `Permission denied` when reading the exposed `gpu_model`, clock, `dev`, and timestamp attributes.
 - `/dev/kgsl` and `/dev/dri/card0` were absent in the same shell listing. The KGSL target node is specifically `/dev/kgsl-3d0`.
 - Reading `/sys/class/kgsl/kgsl-3d0/dev` as the `shell` domain returned `Permission denied`; this does not affect the observed device-node metadata.
 
